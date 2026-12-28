@@ -11,7 +11,7 @@ namespace martini {
 // Não use /dev_hdd0/tmp: o sistema esvazia essa pasta ao ligar, e a retomada se perderia.
 const char kPastaParciais[] = "/dev_hdd0/game/MARTINI00/USRDIR/baixando";
 
-bool IniciarRede();
+void IniciarRede();
 // Texto ou imagem pequena, na memória.
 bool Buscar(const std::string &url, std::string &corpo, std::string &urlFinal, std::string &erro, u32 limite, int *http = 0);
 std::string CaminhoDeEspera(const std::string &url);  // base dos nomes de um download em kPastaParciais

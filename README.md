@@ -16,6 +16,7 @@
 | Abre os detalhes de um título | Capa, banner, estúdio, ano, gênero, horas jogadas e troféus |
 | Abre os Troféus | Todos os jogos com troféus, a porcentagem de cada um e o que falta |
 | Escolhe um item na Loja | O arquivo é baixado, conferido e instalado; dá para abrir em seguida |
+| Abre a Loja sem internet | Os homebrews essenciais já vêm dentro do Martini e são instalados na hora, menos o ManaGunZ, que é baixado |
 | Adiciona uma loja | Uma lista sua, por endereço de internet ou por arquivo no console |
 | Abre o Martini quando saiu versão nova | Um aviso, e a atualização em um botão, sem pendrive |
 | Fecha no meio de um download | Ele continua de onde parou quando você voltar |
@@ -158,6 +159,9 @@ GPLv3, em [`LICENSE`](LICENSE). O Martini reaproveita ou segue o trabalho de:
 - [PSL1GHT](https://github.com/ps3dev/PSL1GHT), [tiny3D](https://github.com/wargio/tiny3D), [cURL](https://curl.se),
   [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) e [stb](https://github.com/nothings/stb).
 - [Apollo Save Tool](https://github.com/bucanero/apollo-ps3): receita do ambiente de compilação e formato dos troféus.
+- Homebrews que vão no pacote, sem mudança, cada um com a sua licença: [Apollo Save Tool](https://github.com/bucanero/apollo-ps3) (GPLv3),
+  [Artemis PS3](https://github.com/bucanero/ArtemisPS3) (MIT), [PKGi PS3](https://github.com/bucanero/pkgi-ps3) (GPLv2),
+  [IRISMAN](https://github.com/aldostools/IRISMAN) (GPLv3) e [prepISO](https://github.com/aldostools/webMAN-MOD) (GPLv3).
 - Fonte [Source Sans 3](https://github.com/adobe-fonts/source-sans), licença OFL.
 
 Sem relação com a Sony. Use com jogos que são seus.

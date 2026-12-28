@@ -131,6 +131,8 @@ void Mudar(int id, EstadoItem e, const std::string &msg = "") {
     SalvarFila();
 }
 
+std::string Junto(const ItemLoja &it) { return Local("loja/") + NomeSeguro(it.titulo_id) + ".pkg"; }
+
 void Processar(const Transferencia &t) {
     const std::string ext = Extensao(t.item.arquivo);
     const bool pkg = ext == "pkg", iso = ext == "iso";
@@ -149,7 +151,9 @@ void Processar(const Transferencia &t) {
     };
     CriarPastas(pasta);
     if(!pkg && Existe(destino)) { Mudar(t.id, Falhou, "Já existe um arquivo com este nome em " + pasta + "."); return; }
-    bool ok = pkg && Existe(destino), estragado = false;  // pacote já baixado, de uma instalação que não terminou
+    // O pacote que veio dentro do Martini dispensa a internet, desde que seja mesmo o anunciado pela loja.
+    const std::string junto = pkg && VemJunto(t.item) && SomaDoArquivo(Junto(t.item)) == t.item.sha256 ? Junto(t.item) : "";
+    bool ok = pkg && (Existe(destino) || !junto.empty()), estragado = false;  // pacote já baixado, de uma instalação que não terminou
     std::string aviso = pkg ? "Instalado" : "Salvo em " + pasta;
     if(!ok) {
         const u64 ja = TamanhoDe(espera + ".parcial");
@@ -165,12 +169,13 @@ void Processar(const Transferencia &t) {
         }
         Mudar(t.id, Instalando);
         m = Medidor();
-        const ResultadoPkg r = InstalarPkg(destino, andar, titulo, erro);
+        const ResultadoPkg r = InstalarPkg(junto.empty() ? destino : junto, andar, titulo, erro);
         ok = r == PkgInstalado || r == PkgPeloMenu;
         estragado = r == PkgInvalido;
         if(r == PkgPeloMenu) aviso = "Este só o PS3 instala. O pacote está em " + pasta + ".";
         if(r == PkgInstalado) { Guarda g(*g_t); Transferencia *x = PorId(t.id); if(x) x->titulo = titulo; }
-        if(ok && (r == PkgPeloMenu || !g_config.apagarPkg)) { if(!Renomear(destino, NomeLivre(pasta, t.item.arquivo))) aviso += ", mas não consegui guardar o pacote"; }
+        if(!junto.empty()) ;  // é do Martini: fica onde está
+        else if(ok && (r == PkgPeloMenu || !g_config.apagarPkg)) { if(!Renomear(destino, NomeLivre(pasta, t.item.arquivo))) aviso += ", mas não consegui guardar o pacote"; }
         else if(ok) ApagarTudo(destino);
     }
     bool cancelado = false;
@@ -358,6 +363,8 @@ bool PaginaMudou(Pagina &p) {
     return true;
 }
 
+bool VemJunto(const ItemLoja &it) { return !it.titulo_id.empty() && !it.sha256.empty() && it.tamanho && TamanhoDe(Junto(it)) == it.tamanho; }
+
 bool Enfileirar(const ItemLoja &it, std::string &erro) {
     if(it.url.empty() || it.arquivo.empty() || it.arquivo.find('/') != std::string::npos) { erro = "Este item não tem um arquivo para baixar."; return false; }
     Guarda g(*g_t);
@@ -426,6 +433,7 @@ void IniciarServicos() {
     PedirVarredura();
     CriarTarefa("modulo", []() {
         if(!g_config.contarHoras && !g_config.telaInicial) return;
+        Dormir(3000);  // com a tela já no ar: se a carga travar o console, dá para ver que foi ela
         LigarModulo();
         std::string e;
         // Reinstalar o HEN apaga a lista de início; a escolha da pessoa continua valendo.

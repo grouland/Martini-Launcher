@@ -141,8 +141,17 @@ void OferecerInicio() {
 }
 void DesenharQuadro() { Quadro(); }
 
+// Só o logo, enquanto as letras e as imagens são preparadas.
+void Apresentar() {
+    for(int i = 0; i < 2; ++i) { ComecarQuadro(kFundo); Imagem(g_logo, 586, 306, 108, 108); TerminarQuadro(); }
+#ifdef MARTINI_TESTE
+    SalvarQuadro(std::string(kPasta) + "/abertura.png");
+#endif
+}
+
 void Rodar() {
     const u64 t0 = Milis();
+    IniciarSistema();
     Registrar("Martini Launcher " MARTINI_VERSAO);
     CarregarConfig();
     if(AplicarPendente()) { Reabrir(); return; }
@@ -150,13 +159,16 @@ void Rodar() {
     IniciarControle();
     if(!IniciarVideo()) { Registrar("o vídeo não abriu"); return; }
     CarregarPng(std::string(kPasta) + "/logo.png", g_logo);
+    Apresentar();
+    Registrar("logo na tela em %d ms", int(Milis() - t0));
+    if(!IniciarTexto()) { Registrar("as letras não abriram"); return; }
     CarregarBotoes();
     IniciarImagens();
-    IniciarRede();
+    CriarTarefa("rede", IniciarRede);
     IniciarAtualizador();
     IniciarServicos();
-    ConfirmarAbertura();
     Registrar("pronto em %d ms", int(Milis() - t0));
+    int quadros = 0;
     while(!PediuSair() && !g.sair && !PrecisaReabrir()) {
         std::string titulo, texto;
         bool erro = false;
@@ -185,6 +197,8 @@ void Rodar() {
             }
         }
         Quadro();
+        // Só depois de desenhar de verdade: se a tela não vier, o módulo do menu para de insistir.
+        if(++quadros == 30) { ConfirmarAbertura(); Registrar("tela no ar em %d ms", int(Milis() - t0)); }
     }
     EncerrarServicos();
     if(PrecisaReabrir() && !PediuSair()) Reabrir();

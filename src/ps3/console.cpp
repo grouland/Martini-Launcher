@@ -255,7 +255,7 @@ void LigarModulo(bool insistir) {
     CriarPastas(std::string(kPasta) + "/residente");
     if(!g_info.cobra) { g_modulo = ModuloSemHen; return; }
     RecuperarLista();
-    const std::string marca = Dados("carregando.txt");
+    const std::string marca = Dados("carga.txt");
     std::string versao;
     bool ok = Responde(2000, versao);
     if(ok && Existe(marca)) ApagarTudo(marca);  // o Martini foi fechado durante a carga, mas ela deu certo

@@ -79,6 +79,8 @@ static void JsonECatalogo() {
     CONFERE(LerCatalogo("UP0001-NP00PKGI3_00-0000000000000000,1,PKGi,\"baixa, instala\",,http://x.com/p.pkg,1234,\n", "http://x.com/pkgi.txt", v, e));
     CONFERE(v.size() == 1 && v[0].tamanho == 1234); IGUAL(v[0].descricao, "baixa, instala"); IGUAL(v[0].titulo_id, "NP00PKGI3");
     CONFERE(LerCatalogo("# lista\r\nhttp://x.com/a.pkg\r\nhttp://x.com/b.iso\r\n", "http://x.com/l.txt", v, e) && v.size() == 2);
+    CONFERE(LerCatalogo("[{\"url\":\"http://x.com/a.pkg\",\"icon\":\"loja/a.png\",\"banner\":\"../../b.png\"}]", "/dev_hdd0/m/l.json", v, e));
+    IGUAL(v[0].icone, "/dev_hdd0/m/loja/a.png"); IGUAL(v[0].fundo, "");
     CONFERE(!LerCatalogo("<html>", "http://x.com/", v, e)); CONFERE(!LerCatalogo("", "http://x.com/", v, e)); CONFERE(!LerCatalogo("{\"error\":\"fechada\"}", "http://x.com/", v, e)); IGUAL(e, "fechada");
 }
 

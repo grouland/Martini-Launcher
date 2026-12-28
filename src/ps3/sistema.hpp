@@ -14,6 +14,7 @@ namespace martini {
 #define MARTINI_VERSAO "1.0.0"  // única fonte da versão; a tag da release é "v" mais isto
 extern const char kPasta[];   // /dev_hdd0/game/MARTINI00/USRDIR
 
+void IniciarSistema();        // antes de tudo: carrega a biblioteca de disco do console
 void Registrar(const char *formato, ...) __attribute__((format(printf, 1, 2)));
 
 class Trava {
@@ -43,6 +44,7 @@ bool LerArquivo(const std::string &caminho, std::string &saida, u64 limite = 16 
 bool GravarArquivo(const std::string &caminho, const std::string &dados);  // troca de uma vez, sem deixar pela metade
 bool LerGravado(const std::string &caminho, std::string &saida);           // par de GravarArquivo
 u64 EspacoLivre();
+std::string SomaDoArquivo(const std::string &caminho);                     // SHA-256; "" se não deu para ler
 
 class Arquivo : public Leitor {
 public:

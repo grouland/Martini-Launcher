@@ -12,7 +12,10 @@
 namespace martini {
 namespace {
 
-bool g_pronta = false;
+volatile bool g_tentou = false, g_pronta = false;
+
+// A rede liga em uma tarefa, para não atrasar a abertura; quem precisar dela antes espera aqui.
+bool Pronta() { while(!g_tentou) Dormir(20); return g_pronta; }
 
 CURL *Novo(const std::string &url) {
     CURL *c = curl_easy_init();
@@ -93,16 +96,16 @@ int Andamento(void *p, curl_off_t total, curl_off_t feito, curl_off_t, curl_off_
 
 }
 
-bool IniciarRede() {
+void IniciarRede() {
     sysModuleLoad(SYSMODULE_NET);
     const s32 r = netInitialize();
     g_pronta = r >= 0 && curl_global_init(CURL_GLOBAL_ALL) == 0;
     Registrar("rede: %08x, %s", (unsigned)r, g_pronta ? "pronta" : "fora");
-    return g_pronta;
+    g_tentou = true;
 }
 
 bool Buscar(const std::string &url, std::string &corpo, std::string &urlFinal, std::string &erro, u32 limite, int *http) {
-    CURL *c = g_pronta ? Novo(url) : 0;
+    CURL *c = Pronta() ? Novo(url) : 0;
     if(!c) { erro = "A rede do PS3 não está disponível."; return false; }
     corpo.clear();
     EmTexto t = {&corpo, limite};
@@ -145,7 +148,7 @@ const std::size_t kBlocoRemoto = 64 * 1024;
 const u64 kLimiteRemoto = 12 * 1024 * 1024;
 }
 
-LeitorRemoto::LeitorRemoto(const std::string &url) : c_(g_pronta ? Novo(url) : 0), tam_(0), gasto_(0) {
+LeitorRemoto::LeitorRemoto(const std::string &url) : c_(Pronta() ? Novo(url) : 0), tam_(0), gasto_(0) {
     if(!c_) return;
     curl_easy_setopt((CURL *)c_, CURLOPT_TIMEOUT, 60L);
     curl_easy_setopt((CURL *)c_, CURLOPT_LOW_SPEED_LIMIT, 500L);
@@ -221,7 +224,7 @@ bool Baixar(const std::string &url, const std::string &destino, const std::strin
     const std::string parcial = CaminhoDeEspera(url) + ".parcial", info = parcial + ".info";
     CriarPastas(kPastaParciais);
     for(int tentativa = 0; tentativa < 2; ++tentativa) {
-        CURL *c = g_pronta ? Novo(url) : 0;
+        CURL *c = Pronta() ? Novo(url) : 0;
         if(!c) { erro = "A rede do PS3 não está disponível."; return false; }
         EmArquivo t;
         Sha256 sha;

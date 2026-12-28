@@ -7,9 +7,12 @@ namespace martini {
 
 enum Fonte { FMini, FPequena, FCorpo, FBotao, FMedia, FTitulo, FGrande, FonteTotal };
 
-struct Textura { Textura() : pixels(0), rsx(0), larg(0), alt(0) {} u32 *pixels; u32 rsx; int larg, alt; };
+// Memória do chip gráfico: o processador trava numa gravação de 8 bytes desalinhada ali, e o volatile
+// impede o compilador de juntar duas de 4.
+struct Textura { Textura() : pixels(0), rsx(0), larg(0), alt(0) {} volatile u32 *pixels; u32 rsx; int larg, alt; };
 
 bool IniciarVideo();
+bool IniciarTexto();                         // a parte demorada: já dá para desenhar imagens antes
 void ComecarQuadro(u32 fundo);
 void TerminarQuadro();
 bool SalvarQuadro(const std::string &png);  // só na versão de teste

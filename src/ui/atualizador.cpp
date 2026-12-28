@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <new>
 #include <vector>
-#include "../core/cripto.hpp"
 #include "../core/json.hpp"
 #include "../core/texto.hpp"
 #include "../ps3/console.hpp"
@@ -104,21 +103,8 @@ void FazerDownload() {
     else { const Aviso a = {"", "Martini " + r.versao + " entra na próxima abertura", false}; g_avisos.push_back(a); }
 }
 
-bool Conferir(const std::string &soma) {
-    Arquivo a;
-    if(!a.AbrirLeitura(Pacote())) return false;
-    Sha256 s;
-    std::string b(256 * 1024, '\0');
-    for(u64 p = 0; p < a.Tamanho(); p += b.size()) {
-        const std::size_t n = std::size_t(std::min<u64>(b.size(), a.Tamanho() - p));
-        if(!a.Ler(p, &b[0], n)) return false;
-        s.Juntar(b.data(), n);
-    }
-    return s.Fechar() == soma;
-}
-
 bool Instalar(const std::string &versao, const std::string &soma, std::string &erro) {
-    if(!Conferir(soma)) { Descartar(); erro = "O pacote baixado está estragado. Tente de novo."; return false; }
+    if(SomaDoArquivo(Pacote()) != soma) { Descartar(); erro = "O pacote baixado está estragado. Tente de novo."; return false; }
     std::string titulo;
     const ResultadoPkg r = InstalarPkg(Pacote(), [](u64, u64) { return true; }, titulo, erro, true);
     Registrar("atualização: troca para a %s %s", versao.c_str(), r == PkgInstalado ? "feita" : erro.c_str());

@@ -14,6 +14,9 @@ if (-not $SemTestes) {
     docker run --rm -v "${raiz}:/projeto" martini-ps3dev bash scripts/testar.sh
     if ($LASTEXITCODE) { Write-Host 'Os testes falharam; o pacote não foi gerado.'; exit 1 }
 }
+# Os pacotes da loja padrão entram no do Martini; só baixa o que falta.
+docker run --rm -v "${raiz}:/projeto" martini-ps3dev bash scripts/pacotes.sh
+if ($LASTEXITCODE) { exit 1 }
 # O módulo que fica no menu do PS3 é feito em outra imagem e entra no pacote.
 docker run --rm -v "${raiz}:/projeto" -v martini-build:/build martini-modulo make modulo
 if ($LASTEXITCODE) { exit 1 }

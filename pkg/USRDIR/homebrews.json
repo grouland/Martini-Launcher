@@ -9,7 +9,10 @@
    "category": "Saves",
    "author": "bucanero",
    "description": "Gerencia, copia e assina seus saves de PS3, PS2 e PS1.",
-   "sha256": "3a60f9e13974a161039d46a29439fe54059b9c92227aadebf224331a72bd3be9"
+   "sha256": "3a60f9e13974a161039d46a29439fe54059b9c92227aadebf224331a72bd3be9",
+   "included": true,
+   "icon": "loja/NP0APOLLO.jpg",
+   "banner": "loja/NP0APOLLO-fundo.png"
   },
   {
    "name": "Artemis PS3",
@@ -19,7 +22,10 @@
    "title_id": "ARTPS3001",
    "category": "Trapaças",
    "author": "bucanero",
-   "description": "Trapaças em tempo real para os seus jogos."
+   "description": "Trapaças em tempo real para os seus jogos.",
+   "sha256": "23c5839017bce878aaaa952836225ab598be79c412073b3d872709dba91308be",
+   "included": true,
+   "icon": "loja/ARTPS3001.jpg"
   },
   {
    "name": "PKGi PS3",
@@ -30,7 +36,9 @@
    "category": "Pacotes",
    "author": "bucanero",
    "description": "Baixa pacotes a partir de uma lista sua.",
-   "sha256": "259b0b635399e2c3e92ad3152de167ca7b79389e1e3c965f43912b4d23b5e701"
+   "sha256": "259b0b635399e2c3e92ad3152de167ca7b79389e1e3c965f43912b4d23b5e701",
+   "included": true,
+   "icon": "loja/NP00PKGI3.png"
   },
   {
    "name": "ManaGunZ",
@@ -40,7 +48,10 @@
    "title_id": "MANAGUNZ0",
    "category": "Gerenciador",
    "author": "Zarh",
-   "description": "Gerenciador de jogos e arquivos."
+   "description": "Gerenciador de jogos e arquivos.",
+   "sha256": "69b879a21b76efb81e1c084e085c54d238ad35c8354c077452965ac3055735b1",
+   "icon": "loja/MANAGUNZ0.png",
+   "banner": "loja/MANAGUNZ0-fundo.png"
   },
   {
    "name": "IRISMAN",
@@ -50,7 +61,11 @@
    "title_id": "IRISMAN00",
    "category": "Gerenciador",
    "author": "aldostools",
-   "description": "Gerenciador de jogos e arquivos."
+   "description": "Gerenciador de jogos e arquivos.",
+   "sha256": "8569d8461ca20cf35e8752ea94648d2cafc5182b18f8f71f5f4f3d90d9e538b8",
+   "included": true,
+   "icon": "loja/IRISMAN00.png",
+   "banner": "loja/IRISMAN00-fundo.png"
   },
   {
    "name": "prepISO",
@@ -61,7 +76,9 @@
    "category": "Utilitários",
    "author": "aldostools",
    "description": "Prepara jogos guardados em discos NTFS e exFAT.",
-   "sha256": "76ea45ead6e94f1e2569d9ec904fa330dc65971a926253818b531766743a2b3c"
+   "sha256": "76ea45ead6e94f1e2569d9ec904fa330dc65971a926253818b531766743a2b3c",
+   "included": true,
+   "icon": "loja/BLES80616.png"
   }
  ]
 }

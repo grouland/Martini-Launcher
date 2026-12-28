@@ -256,7 +256,7 @@ Textura NovaTextura(int larg, int alt) {
     Textura t;
     t.pixels = (u32 *)tiny3d_AllocTexture(larg * alt * 4);
     if(!t.pixels) { Registrar("sem memória de vídeo para %dx%d", larg, alt); return t; }
-    t.rsx = tiny3d_TextureOffset(t.pixels);
+    t.rsx = tiny3d_TextureOffset((void *)t.pixels);
     t.larg = larg;
     t.alt = alt;
     return t;
@@ -281,8 +281,9 @@ bool IniciarVideo() {
     Registrar("video: %dx%d", Video_Resolution.width, Video_Resolution.height);
     CriarPecas();
     CriarVidro();
-    return CriarLetras();
+    return true;
 }
+bool IniciarTexto() { return CriarLetras(); }
 
 void ComecarQuadro(u32 fundo) {
     tiny3d_Clear(fundo >> 8 | 0xFF000000, TINY3D_CLEAR_ALL);

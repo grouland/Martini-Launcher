@@ -57,6 +57,7 @@ struct Transferencia {
     std::string titulo;   // código do título instalado
     bool cancelar;
 };
+bool VemJunto(const ItemLoja &it);  // o pacote do item já está dentro do Martini
 bool Enfileirar(const ItemLoja &it, std::string &erro);
 void CancelarItem(int id);
 void RepetirItem(int id);

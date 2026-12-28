@@ -13,12 +13,12 @@ namespace {
 
 enum { PgFechada, PgJogo, PgLoja, PgConjunto };
 struct Pagina_ {
-    Pagina_() : tipo(PgFechada), temTrofeus(false), filtro(0), foco(0), rola(0), fichaEm(0) {}
+    Pagina_() : tipo(PgFechada), temTrofeus(false), junto(false), filtro(0), foco(0), rola(0), fichaEm(0) {}
     int tipo;
     Jogo jogo;
     ItemLoja item;
     Conjunto trofeus;
-    bool temTrofeus;
+    bool temTrofeus, junto;  // junto: instala sem internet
     std::string aqui;        // versão instalada do item da loja, revista a cada quadro
     std::string codigo, versao, nome;
     int filtro, foco;        // filtro dos troféus: 0 todos, 1 conquistados, 2 faltam
@@ -234,6 +234,7 @@ void AbrirTitulo(const ItemLoja &it) {
     p.codigo = it.titulo_id;
     p.versao = it.versao;
     p.aqui = VersaoAqui(p.codigo);
+    p.junto = VemJunto(it);
     Abrir_(PgLoja);
 }
 void AbrirTitulo(const Conjunto &c) {
@@ -298,7 +299,7 @@ void DesenharTitulo(float dt) {
     const Transferencia *t = loja ? NaFilaDe(fila, p.item.url) : 0;
     if(jogo || loja) {
         const bool abre = jogo || (!p.aqui.empty() && JogoPeloCodigo(p.codigo));
-        std::string acao = abre ? "Abrir" : Extensao(p.item.arquivo) == "pkg" ? "Baixar e instalar" : "Baixar";
+        std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : Extensao(p.item.arquivo) == "pkg" ? "Baixar e instalar" : "Baixar";
         if(t && !abre) {
             char v[40];
             acao = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando";

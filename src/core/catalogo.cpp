@@ -20,6 +20,12 @@ std::string Primeiro(const Json &j, const char *a, const char *b, const char *c 
     return Aparar(s);
 }
 
+// Numa lista que está no console, a imagem é um arquivo ao lado dela.
+std::string ImagemDe(const std::string &s, const std::string &base) {
+    if(base.empty() || base[0] != '/' || EhHttp(s)) return ResolverUrl(s, base);
+    return s.empty() || s[0] == '/' || s.find("..") != std::string::npos ? std::string() : base.substr(0, base.rfind('/') + 1) + s;
+}
+
 void Completar(ItemLoja &it, const std::string &url, const std::string &base) {
     it.arquivo = NomeDoArquivo(url);
     it.url = ResolverUrl(url, base);
@@ -45,8 +51,8 @@ void Item(const Json &j, bool pasta, const std::string &base, std::vector<ItemLo
         it.sha256 = Sha256Valido(Primeiro(j, "sha256", "checksum"));
         it.tamanho = j["size"].Num();
         const std::string ic = Primeiro(j, "icon", "iconUrl", "icone"), fu = Primeiro(j, "banner", "background", "fundo");
-        if(!ic.empty()) it.icone = ResolverUrl(ic, base);
-        if(!fu.empty()) it.fundo = ResolverUrl(fu, base);
+        if(!ic.empty()) it.icone = ImagemDe(ic, base);
+        if(!fu.empty()) it.fundo = ImagemDe(fu, base);
         if(it.titulo_id.size() > 9) it.titulo_id = TituloDoConteudo(it.titulo_id);
     }
     Completar(it, url, base);

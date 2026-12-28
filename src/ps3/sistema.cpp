@@ -4,8 +4,10 @@
 #include <cstdio>
 #include <cstring>
 #include <sys/file.h>
+#include <sysmodule/sysmodule.h>
 #include <sys/systime.h>
 #include <sys/thread.h>
+#include "../core/cripto.hpp"
 #include "../core/texto.hpp"
 
 namespace martini {
@@ -13,6 +15,13 @@ namespace martini {
 const char kPasta[] = "/dev_hdd0/game/" MARTINI_ID "/USRDIR";
 
 namespace { Trava *g_registro = 0; }
+
+// O console só carrega sozinho sysutil, gcm, audio, io e spurs. Função de qualquer outra biblioteca, sem isto,
+// salta para um endereço inválido e trava com a tela preta. O emulador não acusa.
+void IniciarSistema() {
+    const s32 r = sysModuleLoad(SYSMODULE_FS);
+    if(r != 0) Registrar("biblioteca de disco: %08x", (unsigned)r);
+}
 
 void Registrar(const char *formato, ...) {
     char t[600];
@@ -25,6 +34,7 @@ void Registrar(const char *formato, ...) {
     Guarda g(*g_registro);
     printf("%s", t);
     static s32 fd = -1;
+    static int linhas = 0;
     u64 n;
 #ifdef MARTINI_TESTE
     const int modo = SYS_O_APPEND;  // o registro atravessa a reabertura
@@ -33,6 +43,8 @@ void Registrar(const char *formato, ...) {
 #endif
     if(fd < 0 && sysLv2FsOpen((std::string(kPasta) + "/martini.log").c_str(), SYS_O_WRONLY | SYS_O_CREAT | modo, &fd, 0666, 0, 0) != 0) { fd = -1; return; }
     sysLv2FsWrite(fd, t, strlen(t), &n);
+    // As linhas da abertura vão ao disco na hora: se o console travar, dizem onde.
+    if(linhas < 200) { ++linhas; sysLv2FsFsync(fd); }
 }
 
 Trava::Trava() {
@@ -126,6 +138,19 @@ u64 EspacoLivre() {
     u32 bloco = 0;
     u64 livres = 0;
     return sysFsGetFreeSize("/dev_hdd0", &bloco, &livres) == 0 ? u64(bloco) * livres : 0;
+}
+
+std::string SomaDoArquivo(const std::string &c) {
+    Arquivo a;
+    if(!a.AbrirLeitura(c)) return "";
+    Sha256 s;
+    std::string b(256 * 1024, '\0');
+    for(u64 p = 0; p < a.Tamanho(); p += b.size()) {
+        const std::size_t n = std::size_t(a.Tamanho() - p < b.size() ? a.Tamanho() - p : b.size());
+        if(!a.Ler(p, &b[0], n)) return "";
+        s.Juntar(b.data(), n);
+    }
+    return s.Fechar();
 }
 
 bool Arquivo::AbrirLeitura(const std::string &c) {
