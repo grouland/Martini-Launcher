@@ -1,7 +1,5 @@
-# O Docker lê estes arquivos no Linux: com fim de linha do Windows, a compilação falha.
-*.sh text eol=lf
-Makefile text eol=lf
-Dockerfile text eol=lf
+# A compilação roda no Linux, dentro do Docker: com fim de linha do Windows, ela falha.
+* text=auto eol=lf
 *.png binary
 *.PNG binary
 *.ttf binary
