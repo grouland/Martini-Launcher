@@ -1,0 +1,32 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+!pkg/USRDIR/cacert.pem
+
+# Dados reais, saídas e rascunho
+tmp/
+data/
+outputs/
+backups/
+
+# Contexto, instruções e apoio de IA: só na máquina de quem desenvolve
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+contexto.md
+design.md
+.claude/
+.agents/
+.cursor/
+.mcp.json
+ferramentas/
+
+# Dependências e build
+*.pkg
+dist/
+build/
+.venv/
+__pycache__/

@@ -1,0 +1,37 @@
+// Formatos do PS3 lidos pelo launcher: PARAM.SFO, imagem ISO e folha CUE.
+#pragma once
+#include <map>
+#include <string>
+#include <vector>
+#include "leitor.hpp"
+
+namespace martini {
+
+typedef std::map<std::string, std::string> Sfo;  // números viram texto decimal
+bool LerSfo(const void *dados, std::size_t n, Sfo &saida);
+
+struct ArquivoIso { std::uint64_t pos; std::uint64_t tamanho; };
+// Acha "PS3_GAME/PARAM.SFO" dentro de uma ISO 9660, sem diferenciar maiúsculas.
+bool AcharNaIso(Leitor &iso, const std::string &caminho, ArquivoIso &saida);
+
+// Nomes do que há numa pasta da ISO.
+bool ListarNaIso(Leitor &iso, const std::string &pasta, std::vector<std::string> &nomes);
+
+// Um BIN de PS1 guarda setores de 2352 bytes; isto o mostra como uma ISO comum, de 2048.
+struct SetoresCrus : Leitor {
+    explicit SetoresCrus(Leitor &a) : a_(a) {}
+    bool Ler(std::uint64_t pos, void *destino, std::size_t n);
+    std::uint64_t Tamanho() { return a_.Tamanho() / 2352 * 2048; }
+private:
+    Leitor &a_;
+};
+
+struct Faixa { std::uint32_t lba; bool audio; };
+// |bin|: arquivo citado no CUE. Sempre devolve ao menos uma faixa de dados.
+// false: um BIN por faixa, que o Cobra não monta.
+bool LerCue(const std::string &texto, std::string &bin, std::vector<Faixa> &faixas);
+
+// BLES01234, NPUB30000...: título comercial. Homebrew usa outros códigos.
+bool CodigoDeJogo(const std::string &id);
+
+}
