@@ -7,6 +7,7 @@
 #include <cstdio>
 #include <sys/process.h>
 #include "../core/texto.hpp"
+#include "../core/webman.hpp"
 #include "../ps3/console.hpp"
 #include "../ps3/rede.hpp"
 #include "../ps3/som.hpp"
@@ -230,10 +231,11 @@ void DesenharQuadro() { Quadro(); }
 
 namespace {
 bool g_foraNovo = false;  // a última varredura achou um título fora do menu do PS3 de que a pessoa ainda não sabe
+bool FaltaNoMenu(const Jogo &j) { return j.foraDoMenu && !PecaDoWebman(j.id); }
 void VerForaDoMenu() {
     std::string todos;
     bool novo = false;
-    for(const Jogo &j : g.jogos) if(j.foraDoMenu) {
+    for(const Jogo &j : g.jogos) if(FaltaNoMenu(j)) {
         const std::string c = j.caminho.substr(j.caminho.rfind('/') + 1) + ",";
         novo = novo || g_config.foraAvisados.find(c) == std::string::npos;
         todos += c;
@@ -246,7 +248,7 @@ void AvisarForaDoMenu() {
     g_config.foraAvisados.clear();
     std::string nomes;
     int n = 0;
-    for(const Jogo &j : g.jogos) if(j.foraDoMenu) {
+    for(const Jogo &j : g.jogos) if(FaltaNoMenu(j)) {
         g_config.foraAvisados += j.caminho.substr(j.caminho.rfind('/') + 1) + ",";
         if(++n <= 3) nomes += (n > 1 ? ", " : "") + j.nome;
     }
@@ -255,6 +257,65 @@ void AvisarForaDoMenu() {
     if(n > 3) { char t[24]; snprintf(t, sizeof t, " e mais %d", n - 3); nomes += t; }
     RefazerBanco(n == 1 ? "Um jogo não aparece no menu do PS3" : "Há jogos que não aparecem no menu do PS3", nomes + (n == 1 ? " está" : " estão") + " no disco, mas o PS3 ainda não sabe. ");
 }
+bool g_avisouTrava = false;
+void OferecerInstaladorDoWebman() {
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Depois", ApagarInstaladorDoWebman, false});
+    op.push_back(Opcao{"Instalar e reiniciar", []() {
+        if(EmAndamento() || AlgoInstalando()) {
+            g_config.webmanInstalando = 1;  // a pergunta volta quando a fila acabar
+            Avisar("Espere os downloads", "Instalar o webMAN MOD fecha o Martini e reinicia o console. A pergunta volta quando a fila terminar.");
+            return;
+        }
+        std::string erro;
+        if(!MudarAbertura(true, erro)) Registrar("webMAN: %s", erro.c_str());  // na volta, a pergunta aparece de novo
+        Jogo j;
+        j.id = kInstaladorDoWebman; j.nome = "o instalador do webMAN MOD"; j.caminho = std::string("/dev_hdd0/game/") + kInstaladorDoWebman; j.icone = j.caminho + "/ICON0.PNG";
+        j.foraDoMenu = j.livre = true;
+        Abrir(j);
+    }, false});
+    AbrirMenu("webMAN MOD pronto para instalar", "O instalador abre e reinicia o console sozinho. Não aperte nada até lá: com X ou O apertado, ele instala a edição Lite, que não abre o Martini. Depois, ative o HEN.", op);
+}
+// O instalador do webMAN MOD: oferecido quando termina de ser extraído, e conferido quando o Martini volta. true: mostrou algo.
+bool CuidarDoWebman() {
+    std::string texto;
+    if(g_config.webmanInstalando == 1) {
+        const EstadoItem e = EstadoDoInstaladorDoWebman(texto);
+        if(e < Concluido || (e == Concluido && (EmAndamento() || AlgoInstalando()))) return false;
+        g_config.webmanInstalando = 0;
+        SalvarConfig();
+        if(e == Concluido) OferecerInstaladorDoWebman();
+        else Avisar("O webMAN MOD não foi instalado", texto.empty() ? "O preparo foi interrompido. Tente de novo em Ajustes, HEN." : texto);
+        return true;
+    }
+    if(g_config.webmanInstalando == 2) {
+        const Webman &w = WebmanDaqui();
+        g_config.webmanInstalando = 0;
+        g_config.webmanPerguntado = MARTINI_VERSAO;
+        if(w.edicao != WebmanCompleto && !MudarAbertura(false, texto)) Registrar("webMAN: %s", texto.c_str());
+        SalvarConfig();
+        ApagarInstaladorDoWebman();
+        if(w.edicao != WebmanCompleto) Avisar("O webMAN MOD não foi instalado", w.edicao == WebmanLite ? "Entrou a edição Lite, que não abre o Martini. Isso acontece se X ou O estiver apertado na hora. Tente de novo em Ajustes, HEN." : "O instalador dele não terminou. Tente de novo em Ajustes, HEN.");
+        else if(w.abre && !w.travou) Avisar("webMAN MOD instalado", "Ele abre o Martini sempre que você ativar o HEN. Segure R1 durante o aviso para ficar no menu do PS3. Para mudar: Ajustes, HEN.");
+        else if(!w.travou) AberturaComHen();  // foi aberto pela Biblioteca, ou o comando não pôde ser gravado
+        else return false;
+        return true;
+    }
+    if(WebmanDaqui().travou && !g_avisouTrava) {
+        g_avisouTrava = true;
+        g_config.webmanPerguntado = MARTINI_VERSAO;
+        SalvarConfig();
+        Avisar("O Martini não abre mais com o HEN", "Na última vez, o console parou enquanto o webMAN MOD abria o Martini, e ele desligou essa opção. Para tentar de novo: Ajustes, HEN.");
+        return true;
+    }
+    // Uma vez por versão: na instalação e em cada atualização.
+    if(!Console().hen || g_config.webmanPerguntado == MARTINI_VERSAO) return false;
+    g_config.webmanPerguntado = MARTINI_VERSAO;
+    SalvarConfig();
+    if(WebmanDaqui().abre && WebmanDaqui().edicao == WebmanCompleto) return false;
+    AberturaComHen();
+    return true;
+}
 // O que espera uma pergunta, uma de cada vez, com a tela livre.
 void Perguntar() {
     std::string titulo, texto;
@@ -262,7 +323,7 @@ void Perguntar() {
     if(AvisoDaAtualizacao(titulo, texto, erro)) { if(titulo.empty()) Recado(texto, erro); else Avisar(titulo, texto); return; }
     if(LojasIncluidas(titulo, texto)) { Avisar(titulo, texto); return; }
     if(SaiuDoInicio(texto)) {
-        if(texto.empty()) Avisar("O Martini não abre mais com o HEN", "Isso travava alguns consoles no desbloqueio, e foi retirado. Depois de ativar o HEN, abra o Martini pela coluna Jogo do menu do PS3.");
+        if(texto.empty()) Avisar("Mudou o jeito de abrir com o HEN", "O antigo travava o console junto com o webMAN MOD, e foi retirado. Agora quem abre o Martini é o próprio webMAN MOD, se você quiser.");
         else Avisar("Falta tirar o Martini do início do HEN", texto + " Se o console travar ao ativar o HEN, ative-o com um pendrive que tenha na raiz um boot_plugins.txt vazio, e abra o Martini de novo.");
         return;
     }
@@ -275,7 +336,8 @@ void Perguntar() {
         Recado(t, faltaram > 0);
         return;
     }
-    if(Abrindo() || TecladoAberto() || !g.carregou) return;
+    if(Abrindo() || TecladoAberto() || !g.carregou || !WebmanDaqui().lido) return;
+    if(CuidarDoWebman()) return;
     if(HaProntoNovo()) OferecerInstalacao();
     else if(g_foraNovo && !Prontos() && !AlgoInstalando()) AvisarForaDoMenu();
 }

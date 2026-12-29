@@ -14,6 +14,7 @@
 #include "../core/formatos.hpp"
 #include "../core/residente.hpp"
 #include "../core/texto.hpp"
+#include "../core/webman.hpp"
 #include "sistema.hpp"
 #include "som.hpp"
 
@@ -372,6 +373,61 @@ bool SairDoInicio(std::string &erro) {
     return true;
 }
 
+namespace {
+const char kAutoexec[] = "/dev_hdd0/autoexec.bat";
+Webman g_webman;
+
+EdicaoDoWebman AcharWebman() {
+    std::string t;
+    LerArquivo(kListaDeInicio, t, 64 * 1024);
+    u64 n = 0;
+    for(const std::string &a : {PluginDoWebman(t), std::string("/dev_flash/vsh/module/webftp_server.sprx")}) if(!a.empty() && !n) n = TamanhoDe(a);
+    return !n ? SemWebman : n < 250000 ? WebmanLite : WebmanCompleto;  // na 1.47.50: 140 e 153 KB as que não servem, 331 e 354 KB as completas
+}
+
+// Ao abrir: o trecho de uma versão anterior é trocado, a cópia do menu acompanha o menu, e a marca diz se a última abertura parou o console.
+void LerWebman() {
+    std::string t, erro;
+    const std::string novo = std::string(kAutoexec) + ".novo";
+    if(Existe(novo)) { if(Existe(kAutoexec)) ApagarArquivo(novo); else Renomear(novo, kAutoexec); }  // a luz caiu no meio da gravação
+    g_webman.edicao = AcharWebman();
+    g_webman.abre = LerArquivo(kAutoexec, t, 64 * 1024) && TemTrecho(t);
+    const std::string marca = Dados("webman-abrindo.txt");
+    if(Existe(marca)) {
+        const s64 ligou = s64(Agora()) - s64(sysGetSystemTime() / 1000000);
+        g_webman.travou = g_webman.abre && s64(DataDe(marca)) + 5 < ligou;
+        ApagarTudo(marca);
+    }
+    if(g_webman.abre && !MudarAbertura(!g_webman.travou, erro)) Registrar("webMAN: %s", erro.c_str());
+    Registrar("webMAN: %s, %s%s", g_webman.edicao == SemWebman ? "não está aqui" : g_webman.edicao == WebmanLite ? "edição Lite" : "completo",
+              g_webman.abre ? "abre o Martini" : "não abre o Martini", g_webman.travou ? "; a última abertura travou" : "");
+    g_webman.lido = true;
+}
+}
+const Webman &WebmanDaqui() { return g_webman; }
+
+bool MudarAbertura(bool liga, std::string &erro) {
+    std::string t, xml, antes, trecho;
+    if(!LerArquivo(kAutoexec, t, 64 * 1024) && Existe(kAutoexec)) { erro = "Não consegui ler o autoexec.bat do webMAN MOD. Nada foi mudado nele."; return false; }
+    if(liga) {
+        LerArquivo("/dev_flash/vsh/resource/explore/xmb/category_game.xml", xml, 512 * 1024);
+        const bool icone = MenuTemIcone(xml);
+        CriarPastas(Dados(""));
+        if(!icone) {
+            xml = MenuComItem(xml, MARTINI_ID);
+            LerArquivo(Dados("menu-webman.xml"), antes, 512 * 1024);
+            if(xml.empty() || (xml != antes && !GravarArquivo(Dados("menu-webman.xml"), xml))) { erro = "Não consegui preparar o item do Martini no menu do PS3."; return false; }
+        }
+        trecho = TrechoDoWebman("/dev_hdd0/game/" MARTINI_ID, !icone);
+    }
+    const std::string novo = EditarAutoexec(t, trecho);
+    if(novo != t && !(novo.empty() ? ApagarArquivo(kAutoexec) : GravarArquivo(kAutoexec, novo))) { erro = "Não consegui gravar o autoexec.bat do webMAN MOD."; return false; }
+    if(liga) g_webman.travou = false;
+    else if(Existe(Dados("menu-webman.xml"))) ApagarTudo(Dados("menu-webman.xml"));
+    g_webman.abre = liga;
+    return true;
+}
+
 void MudarVolta(bool liga) { GravarArquivo(Dados("voltar.txt"), liga ? "1" : "0"); }
 
 // Trava na volta de um jogo só se resolve desligando o console: a marca que ficou é de outra ligação dele.
@@ -389,6 +445,7 @@ void ConfirmarAbertura() {
         ApagarTudo(Dados("voltando.txt"));
     }
     g_voltaTravou = Existe(Dados("volta-travou.txt"));
+    LerWebman();
     for(const char *n : {"tentativas.txt", "partida.txt", "travou.txt", "padrao.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n));
 }
 

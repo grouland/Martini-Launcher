@@ -12,6 +12,7 @@
 #include "../src/core/opcoes.hpp"
 #include "../src/core/pkg.hpp"
 #include "../src/core/residente.hpp"
+#include "../src/core/webman.hpp"
 #include "../src/core/som.hpp"
 #include "../src/core/zip.hpp"
 #include "../src/core/texto.hpp"
@@ -436,6 +437,25 @@ static void TrofeusESessoes() {
     const std::string velho = "# nota\r\n/dev_hdd0/a.sprx\r\n" + m + "\r\n/dev_hdd0/b.sprx";
     IGUAL(EditarPlugins(velho, m, true, outras), "# nota\n/dev_hdd0/a.sprx\n/dev_hdd0/b.sprx\n" + m + "\n"); CONFERE(outras == 2);
     IGUAL(EditarPlugins(velho, m, false, outras), "# nota\n/dev_hdd0/a.sprx\n/dev_hdd0/b.sprx\n"); CONFERE(TemPlugin(velho, m) && !TemPlugin("/dev_hdd0/m.sprx2", m) && !TemPlugin("", m));
+
+    // webMAN MOD
+    IGUAL(PluginDoWebman("# x\r\n/dev_hdd0/a.sprx\r\n /dev_hdd0/plugins/webftp_server.sprx \r\n"), "/dev_hdd0/plugins/webftp_server.sprx");
+    CONFERE(PecaDoWebman("PKGLAUNCH")); CONFERE(PecaDoWebman("UPDWEBMOD")); CONFERE(!PecaDoWebman("NP0APOLLO"));
+    IGUAL(PluginDoWebman("#/dev_hdd0/webftp_server.sprx\n/dev_hdd0/a.sprx"), ""); IGUAL(PluginDoWebman(""), "");
+    const std::string titulo = "/dev_hdd0/game/MARTINI00", tr = TrechoDoWebman(titulo, false), tc = TrechoDoWebman(titulo, true);
+    CONFERE(TemTrecho(tr) && tr.find("\n/play.ps3?MARTINI00\n") != std::string::npos && tr.find("map /") == std::string::npos);
+    CONFERE(tc.find("\nmap /dev_flash/") != std::string::npos && tc.find("\nunmap /dev_flash/") > tc.find("seg_martini") && tc.find(';') == std::string::npos);
+    IGUAL(EditarAutoexec("", tr), tr); IGUAL(EditarAutoexec(tr, tc), tc); IGUAL(EditarAutoexec(tr, ""), "");
+    const std::string dela = "# meu\r\nwait xmb\r\npopup oi";
+    IGUAL(EditarAutoexec(dela, tr), dela + "\n" + tr); IGUAL(EditarAutoexec(EditarAutoexec(dela, tr), tr), dela + "\n" + tr);
+    IGUAL(EditarAutoexec("a\n" + tr + "b\n", ""), "a\nb\n"); CONFERE(!TemTrecho(dela) && !TemTrecho(""));
+    // A marca precisa nascer com a data de agora, e o copy do webMAN não faz isso. Sem a linha do fim, o trecho sai inteiro mesmo assim.
+    CONFERE(tr.find("copy ") == std::string::npos && tr.find("\nlogfile " + titulo + "/USRDIR/residente/webman-abrindo.txt\nlog abrindo\n/play.ps3") != std::string::npos);
+    const std::string semFim = tr.substr(0, tr.find("# --- Martini Launcher: fim"));
+    IGUAL(EditarAutoexec("a\n" + semFim + "b\n", ""), "a\nb\n"); IGUAL(EditarAutoexec("a\n" + semFim + "b\n" + tr + "c\n", ""), "a\nb\nc\n");
+    IGUAL(MenuComItem("<a/>", "MARTINI00"), ""); CONFERE(!MenuTemIcone("<Items>") && MenuTemIcone("key=\"seg_gamedebug\"") && !MenuTemIcone(std::string(9000, ' ') + "\"seg_gamedebug\""));
+    const std::string mx = MenuComItem("<View><Items>\n<Query/></Items><Items/>", "MARTINI00");
+    CONFERE(mx.find("<Items>\n\t\t\t<Query class=") == 6 && mx.find("titleId MARTINI00\"/>\n<Query/></Items><Items/>") != std::string::npos); IGUAL(MenuComItem(mx, "MARTINI00"), mx);
 
     Usos u; u["/z"].vezes = 3;
     CONFERE(SomarSessoes("/z\t1000\t3600\nid:BLES00001\t2000\t60\n/z\t500\t60\nlixo\n\t1\t2\n/z\t1\t99999999\n/z\t9", u) == 3);

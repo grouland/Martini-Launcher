@@ -15,8 +15,9 @@
 namespace martini {
 
 struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Portados
+enum EstadoItem { NaFila, Baixando, Instalando, ParaInstalar, Concluido, Falhou, Cancelado };
 struct Config {
-    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), voltar(true), instalarPeloPs3(true), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
+    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), voltar(true), instalarPeloPs3(true), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), webmanInstalando(0), musica("*"), sons("*") {}
     bool discoDireto;  // false: monta o disco e deixa abrir pelo menu do PS3
     bool apagarPkg;
     bool atualizarSozinho, versoesBeta;  // do próprio Martini
@@ -28,8 +29,10 @@ struct Config {
     bool lojasReunidas;    // as lojas gravadas antes da 1.3 já foram postas em Jogos e Portados, uma vez
     int resolucao;         // ResolucaoAutomatica, Resolucao720 ou ResolucaoDoConsole (video.hpp)
     int ventoinha, alvo, fixa;  // ModoVentoinha, °C e %
+    int webmanInstalando;      // 0 não, 1 o instalador dele está sendo extraído, 2 foi aberto (por aqui ou pela Biblioteca): na volta, o Martini confere
     std::string musica, sons;  // códigos de sons/lista.tsv; "" desligado, "*" o padrão
     std::vector<Loja> lojas;
+    std::string webmanPerguntado;  // a versão do Martini que já ofereceu a abertura com o HEN
     std::string foraAvisados;  // os títulos fora do menu do PS3 de que a pessoa já foi avisada
     std::vector<std::string> lojasVistas;  // endereços do lojas.json do pacote que já entraram: quem tirou uma não a recebe de novo
 };
@@ -53,6 +56,10 @@ bool FichaDoCodigo(const std::string &id, Ficha &f);  // false também enquanto 
 void MudarContagem(bool liga);  // carrega ou tira o módulo, em segundo plano
 bool LicencaNoConsole(const std::string &conteudo);  // pela última varredura; true enquanto não houve nenhuma
 bool SaiuDoInicio(std::string &erro);  // uma vez: a linha que as versões antigas puseram na lista do HEN foi tirada, ou deu |erro|
+// O instalador oficial do webMAN MOD, que vem no pacote: entra na fila, e a tela o abre quando estiver extraído.
+bool PrepararWebman(std::string &erro);
+EstadoItem EstadoDoInstaladorDoWebman(std::string &mensagem);  // Cancelado também se ele não está na fila nem no disco
+void ApagarInstaladorDoWebman();
 void PedirMedidas();            // temperatura, ventoinha e relógio, em segundo plano
 bool MedidasAtuais(Medidas &m); // a última leitura; false: ainda não houve
 
@@ -118,7 +125,6 @@ EstadoPedido PedirAtualizacoes(const std::string &codigo, std::vector<ItemLoja> 
 
 // --- Fila ---
 // ParaInstalar: baixado e conferido; quem instala é o PS3, com o Martini fechado (InstalarProntos).
-enum EstadoItem { NaFila, Baixando, Instalando, ParaInstalar, Concluido, Falhou, Cancelado };
 struct Transferencia {
     Transferencia() : id(0), estado(NaFila), feito(0), total(0), velocidade(0), cancelar(false), entregue(false), oferecer(false) {}
     int id;

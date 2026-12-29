@@ -9,6 +9,7 @@
 #include <set>
 #include "../core/formatos.hpp"
 #include "../core/texto.hpp"
+#include "../core/webman.hpp"
 #include "../ps3/console.hpp"
 
 namespace martini {
@@ -237,8 +238,11 @@ void DesenharAbertura(float dt) {
     }
     EncerrarServicos();
     // O console só abre o jogo depois que o Martini fecha. Esta tela continua no ar até lá.
-    if(Iniciar(j, erro)) { g_abrir = 2; g.sair = true; }
-    else Avisar("Não consegui abrir", erro);
+    const bool webman = j.id == kInstaladorDoWebman;
+    if(webman) { g_config.webmanInstalando = 2; SalvarConfig(); }  // antes: um programa livre abre na hora, e Iniciar não volta
+    if(Iniciar(j, erro)) { g_abrir = 2; g.sair = true; return; }
+    if(webman) { g_config.webmanInstalando = 0; SalvarConfig(); }
+    Avisar("Não consegui abrir", erro);
 }
 
 void Favoritar(const Jogo &j) {

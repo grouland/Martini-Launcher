@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstdio>
 #include "../core/texto.hpp"
+#include "../core/webman.hpp"
 #include "../ps3/console.hpp"
 #include "../ps3/som.hpp"
 #include "atualizador.hpp"
@@ -206,6 +207,28 @@ void RefazerBanco(const std::string &titulo, const std::string &texto) {
     op.push_back(Opcao{"Reiniciar e refazer a lista", []() { Executar(ReconstruirBanco); }, false});
     AbrirMenu(titulo, texto + "O console reinicia e refaz a lista de jogos do menu. Pode levar vários minutos; não o desligue nesse tempo. Jogos e saves ficam; listas de músicas e fotos podem se perder. Depois, ative o HEN de novo.", op);
 }
+void AberturaComHen() {
+    std::vector<Opcao> op;
+    if(WebmanDaqui().edicao == WebmanCompleto) {
+        op.push_back(Opcao{"Abrir sozinho", []() { std::string e; if(MudarAbertura(true, e)) Recado("Vale na próxima vez que você ativar o HEN"); else Avisar("Não consegui ligar", e); }, false});
+        op.push_back(Opcao{"Agora não", std::function<void()>(), false});
+        AbrirMenu("Abrir o Martini com o HEN?", "Quando você ativar o HEN, o webMAN MOD termina de ligar e abre o Martini. Segure R1 durante o aviso para ficar no menu do PS3. "
+                  "O Martini acrescenta esse comando à configuração do webMAN MOD e não mexe no resto. Para mudar depois: Ajustes, HEN.", op);
+        return;
+    }
+    const bool lite = WebmanDaqui().edicao == WebmanLite;
+    op.push_back(Opcao{lite ? "Trocar pelo completo" : "Instalar o webMAN MOD", []() {
+        std::string e;
+        if(!PrepararWebman(e)) { Avisar("Não consegui preparar", e); return; }
+        g_config.webmanInstalando = 1;
+        SalvarConfig();
+        Recado("Preparando o webMAN MOD. Já pergunto se pode instalar");
+    }, false});
+    op.push_back(Opcao{"Agora não", std::function<void()>(), false});
+    AbrirMenu("Abrir o Martini com o HEN?", std::string("Quem faz isso é o webMAN MOD, ") + (lite ? "e a edição Lite, que está neste console, não consegue. " : "que não está neste console. ") +
+              "O instalador oficial vem no Martini. Ele acrescenta a pasta do webMAN ao menu do PS3, na memória do sistema, e reinicia o console. "
+              "Depois, ative o HEN: o webMAN liga e abre o Martini.", op);
+}
 void ReiniciarComAviso() { Confirmar("Reiniciar o console?", "O HEN precisa ser ativado de novo depois.", "Reiniciar", Reiniciar); }
 namespace {
 
@@ -244,7 +267,7 @@ std::vector<Linha> Linhas(int secao) {
         r.push_back(Linha{"Jogos em disco virtual", g_config.discoDireto ? "ISO, pasta e PS1: o jogo começa assim que você escolhe Abrir." : "O disco é montado, e você abre pelo menu do PS3.", g_config.discoDireto ? "Abrir direto" : "Só montar", []() { g_config.discoDireto = !g_config.discoDireto; SalvarConfig(); }, ""});
         r.push_back(Linha{"Voltar ao Martini ao sair de um jogo", VoltaTravou() ? "A última volta travou o console, e o Martini a desligou." : "Para os jogos que você abriu por aqui.", g_config.voltar && !VoltaTravou() ? "Ligado" : "Desligado", []() { g_config.voltar = !g_config.voltar || VoltaTravou(); EsquecerVolta(); SalvarConfig(); MudarVolta(g_config.voltar); }, ""});
         r.push_back(Linha{"Módulo do Martini", "Conta as horas, faz a volta dos jogos e cuida da ventoinha.", EstadoDaContagem(), MudarContagemComAviso, ""});
-        const int fora = int(std::count_if(g.jogos.begin(), g.jogos.end(), [](const Jogo &j) { return j.foraDoMenu; }));
+        const int fora = int(std::count_if(g.jogos.begin(), g.jogos.end(), [](const Jogo &j) { return j.foraDoMenu && !PecaDoWebman(j.id); }));
         if(fora) {
             char n[24];
             snprintf(n, sizeof n, fora == 1 ? "%d jogo" : "%d jogos", fora);
@@ -307,6 +330,14 @@ std::vector<Linha> Linhas(int secao) {
             r.push_back(Linha{"HEN", c.cobra ? "Este console usa CFW com Cobra, que não tem estas opções." : "Ative o HEN no menu do PS3 e abra o Martini de novo.", c.cobra ? "Não se aplica" : "Inativo", nada, ""});
             return r;
         }
+        const Webman &w = WebmanDaqui();
+        r.push_back(Linha{"Abrir o Martini com o HEN", w.travou ? "A última abertura travou o console, e o Martini a desligou." : w.edicao == WebmanCompleto ? "Quem abre é o webMAN MOD, depois de ligar. R1 cancela."
+            : w.edicao == WebmanLite ? "A edição Lite do webMAN MOD não faz isso. Precisa da completa." : "Precisa do webMAN MOD, que vem no Martini.", w.abre && w.edicao == WebmanCompleto ? "Ligado" : "Desligado", []() {
+            std::string e;
+            if(g_config.webmanInstalando) Recado("O webMAN MOD está sendo preparado. Veja em Downloads");
+            else if(!WebmanDaqui().abre || WebmanDaqui().edicao != WebmanCompleto) AberturaComHen();
+            else if(!MudarAbertura(false, e)) Avisar("Não consegui desligar", e);
+        }, ""});
         const std::vector<OpcaoDoHen> &o = OpcoesDoHen();
         for(std::size_t i = 0; i < o.size() && i < g_hen.size(); ++i)
             r.push_back(Linha{o[i].nome, o[i].explicacao, g_hen[i] ? "Ligado" : "Desligado", [i]() { if(!MudarNoHen(OpcoesDoHen()[i], !g_hen[i])) Recado("Não consegui gravar a opção", true); LerSecao(); }, ""});

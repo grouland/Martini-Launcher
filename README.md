@@ -12,6 +12,7 @@
 |---|---|
 | Abre o Martini | Uma fileira com os jogos que você usou há pouco, com horas, troféus e ações à mão |
 | Abre a Biblioteca | Tudo o que está no console, em abas por aparelho, homebrews e favoritos. Você cria as suas abas, move jogos entre elas e junta jogos em coleções |
+| Ativa o HEN | O webMAN MOD termina de ligar e abre o Martini, se você quiser |
 | Fecha um jogo aberto pelo Martini | O console volta para o Martini |
 | Abre os detalhes de um título | Capa, banner, estúdio, ano, gênero, horas jogadas e troféus |
 | Abre os Troféus | Todos os jogos com troféus, a porcentagem de cada um e o que falta |
@@ -37,9 +38,24 @@ O pendrive só é preciso na primeira vez. Depois, o Martini se atualiza sozinho
 Quem já usa o Martini recebe as versões de teste pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
 **Procurar atualização**. A atualização mantém os ajustes, as lojas cadastradas, os favoritos e os downloads atuais, e acrescenta as novas lojas.
 
+## Abrir o Martini com o HEN
+
+Quem abre é o [webMAN MOD](https://github.com/aldostools/webMAN-MOD), depois que ele termina de ligar. O Martini pergunta uma vez ao ser instalado
+e a cada atualização; para mudar quando quiser, vá em **Ajustes → HEN → Abrir o Martini com o HEN**.
+
+- **Já tem o webMAN MOD completo:** escolha "Abrir sozinho". O Martini acrescenta os comandos dele no fim do `/dev_hdd0/autoexec.bat`, o arquivo que o
+  webMAN MOD executa ao ligar, e não mexe nas suas linhas. Ao desligar a opção, só os do Martini saem.
+- **Não tem:** o instalador oficial vem no pacote. Escolha "Instalar o webMAN MOD" e, quando ele estiver pronto, "Instalar e reiniciar". Não aperte
+  nada até o console reiniciar: com X ou O apertado, entra a edição Lite. Depois, ative o HEN.
+  Ele grava a pasta do webMAN no menu do PS3, na memória do sistema.
+- **Tem a edição Lite:** ela não executa esses comandos. O Martini oferece a troca pela completa.
+
+**Para ficar no menu do PS3,** segure **R1** quando aparecer "Abrindo o Martini". Se o console parar durante a abertura, o webMAN MOD não tenta de novo
+na próxima vez: abra o Martini pela coluna Jogo, e ele desliga a opção e avisa.
+
 ## Se o console travar ao ativar o HEN
 
-Até a 1.2.2-beta.3, o Martini podia abrir junto com o HEN, e em alguns consoles isso travava o desbloqueio. A opção foi retirada.
+Até a 1.2.2-beta.3, o Martini podia entrar na lista de início do HEN, e junto com o webMAN MOD isso travava o desbloqueio. Esse jeito foi retirado.
 Se o seu trava depois da mensagem "Welcome to PS3HEN":
 
 1. No computador, crie um arquivo vazio chamado `boot_plugins.txt` na raiz de um pendrive FAT32.
@@ -80,7 +96,7 @@ Isso apaga também os ajustes, as horas de jogo e os favoritos do Martini.
 | Energia | Desligar sozinho, refazer o banco de dados, reiniciar e desligar |
 | Controle dos pais | Níveis de jogos e filmes, navegador e senha. Pede a senha do PS3 |
 | Desempenho | Temperaturas, ventoinha automática, por temperatura ou fixa, e velocidade do chip gráfico |
-| HEN | As opções do próprio HEN |
+| HEN | Abrir o Martini com o HEN, e as opções do próprio HEN |
 | Firmware | Versão instalada, a mais nova da Sony e a do pendrive, e o atualizador do PS3. **Só atualize se já houver HEN para a versão nova** |
 
 **Ventoinha:** a partir de 78 °C ela acelera, qualquer que seja a escolha. **Velocidade do chip gráfico:** só em console com acesso à LV1,
@@ -168,7 +184,7 @@ atualizações oficiais da Sony. Num jogo já instalado, o mesmo está em triân
 
 ## Lojas que já vêm
 
-- **Homebrews essenciais:** seis programas, cinco deles dentro do próprio Martini.
+- **Homebrews essenciais:** sete programas, seis deles dentro do próprio Martini.
 - **Jogos e emuladores livres:** 32 itens de código aberto, baixados do GitHub dos autores: jogos de PS3, PS1 e PS2, emuladores e
   utilitários. Nenhum traz BIOS nem jogo comercial. É também um exemplo para copiar: [`jogos-livres.json`](pkg/USRDIR/jogos-livres.json).
 
@@ -264,7 +280,8 @@ GPLv3, em [`LICENSE`](LICENSE). O Martini reaproveita ou segue o trabalho de:
 - [PS3 Homebrew Catalog](https://github.com/HunterBowTen/ps3-homebrew-catalog) e [Crossflow](https://github.com/bvilleretro/database-ps3): as listas de homebrews, e os autores de cada programa delas.
 - Homebrews que vão no pacote, sem mudança, cada um com a sua licença: [Apollo Save Tool](https://github.com/bucanero/apollo-ps3) (GPLv3),
   [Artemis PS3](https://github.com/bucanero/ArtemisPS3) (MIT), [PKGi PS3](https://github.com/bucanero/pkgi-ps3) (GPLv2),
-  [IRISMAN](https://github.com/aldostools/IRISMAN) (GPLv3) e [prepISO](https://github.com/aldostools/webMAN-MOD) (GPLv3).
+  [IRISMAN](https://github.com/aldostools/IRISMAN) (GPLv3), [prepISO](https://github.com/aldostools/webMAN-MOD) (GPLv3)
+  e o instalador do [webMAN MOD](https://github.com/aldostools/webMAN-MOD) 1.47.50 (GPLv3).
 - Músicas de fundo: Sonata ao Luar, de Beethoven; Passacaglia, sobre o tema de Bach; La Folia, tradicional; e Cortina, original. As obras antigas estão em domínio público, e tudo é tocado por síntese feita
   para o Martini, como os sons de navegação.
 - Fonte [Source Sans 3](https://github.com/adobe-fonts/source-sans), licença OFL.

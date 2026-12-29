@@ -33,6 +33,12 @@ void AnunciarCarga();             // o módulo ainda vai ser carregado: quem dep
 // Versões antigas abriam o Martini junto com o HEN, e isso travava o console (decisão do usuário, 29/12/2026: não voltar).
 // Tira a linha do Martini da lista de início, sem mexer nas outras. true: havia uma e saiu.
 bool SairDoInicio(std::string &erro);
+// --- Abrir com o HEN: quem abre é o webMAN MOD, depois de ligar, pelo /dev_hdd0/autoexec.bat (decisão do usuário, 29/12/2026) ---
+enum EdicaoDoWebman { SemWebman, WebmanLite, WebmanCompleto };  // a Lite não roda comandos ao ligar
+struct Webman { Webman() : lido(false), abre(false), travou(false), edicao(SemWebman) {} bool lido, abre, travou; EdicaoDoWebman edicao; };
+const Webman &WebmanDaqui();      // lido em ConfirmarAbertura
+bool MudarAbertura(bool liga, std::string &erro);
+
 void MudarVolta(bool liga);       // voltar ao Martini quando um jogo aberto por ele termina
 void ConfirmarAbertura();         // o Martini abriu bem: zera a conta de tentativas do módulo
 bool VoltaTravou();               // a última volta parou o console: ela fica desligada até EsquecerVolta

@@ -79,6 +79,19 @@
    "sha256": "76ea45ead6e94f1e2569d9ec904fa330dc65971a926253818b531766743a2b3c",
    "included": true,
    "icon": "loja/BLES80616.png"
+  },
+  {
+   "name": "webMAN MOD",
+   "url": "https://github.com/aldostools/webMAN-MOD/releases/download/1.47.50/webMAN_MOD_1.47.50_Installer.pkg",
+   "size": 15236192,
+   "version": "1.47.50",
+   "title_id": "UPDWEBMOD",
+   "category": "Sistema",
+   "author": "aldostools",
+   "description": "Monta jogos, serve arquivos pela rede e abre o Martini com o HEN. Depois de instalar, abra uma vez: o console reinicia.",
+   "sha256": "fa6ecc561bebd666555828fabcab4c6443790c57ef69b0c970a60c2ce787b995",
+   "included": true,
+   "icon": "loja/UPDWEBMOD.png"
   }
  ]
 }

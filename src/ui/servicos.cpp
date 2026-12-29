@@ -10,6 +10,7 @@
 #include "../core/residente.hpp"
 #include "../core/formatos.hpp"
 #include "../core/texto.hpp"
+#include "../core/webman.hpp"
 #include "../core/zip.hpp"
 #include "../ps3/rede.hpp"
 #include "atualizador.hpp"
@@ -282,7 +283,8 @@ void Processar(const Transferencia &t) {
     const std::string pacote = junto.empty() ? destino : junto;
     // O módulo é carregado alguns segundos depois de a tela abrir.
     for(int i = 0; ok && pkg && !local && i < 400 && Modulo() == ModuloCarregando; ++i) Dormir(100);
-    if(ok && pkg && !local && g_config.instalarPeloPs3 && Modulo() == ModuloAtivo) {
+    const bool doWebman = t.item.titulo_id == kInstaladorDoWebman;  // só precisa ser aberto uma vez: não passa pelo menu do PS3
+    if(ok && pkg && !local && !doWebman && g_config.instalarPeloPs3 && Modulo() == ModuloAtivo) {
         std::string titulo;
         const Conferencia c = ConferirPacote(pacote, titulo, erro, true);
         ok = c == PacoteEntrou;
@@ -684,6 +686,8 @@ void CarregarConfig() {
         c.voltar = j["voltar"].Log(true);
         c.instalarPeloPs3 = j["instalador_do_ps3"].Log(true);  // a chave antiga, instalar_pelo_ps3, nascia desligada
         c.foraAvisados = j["fora_avisados"].Str();
+        c.webmanInstalando = int(j["webman_instalando"].Num() % 3);
+        c.webmanPerguntado = j["webman_perguntado"].Str();
         c.mostrarFps = j["mostrar_fps"].Log();
         c.telaLenta = j["tela_lenta"].Log();
         c.lojasReunidas = j["lojas_reunidas"].Log();
@@ -733,6 +737,8 @@ void SalvarConfig() {
     j.Por("voltar", Json::DeLogico(g_config.voltar));
     j.Por("instalador_do_ps3", Json::DeLogico(g_config.instalarPeloPs3));
     j.Por("fora_avisados", g_config.foraAvisados);
+    j.Por("webman_instalando", Json::DeNumero(g_config.webmanInstalando));
+    j.Por("webman_perguntado", g_config.webmanPerguntado);
     j.Por("mostrar_fps", Json::DeLogico(g_config.mostrarFps));
     Json vistas = Json::NovaLista();
     for(const std::string &x : g_config.lojasVistas) vistas.Juntar(x);
@@ -1094,6 +1100,22 @@ bool Enfileirar(const ItemLoja &it, std::string &erro) {
     g_salvar = true;
     return true;
 }
+bool PrepararWebman(std::string &erro) {
+    std::string corpo;
+    std::vector<ItemLoja> l;
+    const std::string lista = Local("homebrews.json");
+    if(!LerArquivo(lista, corpo) || !LerCatalogo(corpo, lista, l, erro)) { erro = "Não achei o instalador do webMAN MOD no pacote do Martini."; return false; }
+    for(const ItemLoja &it : l) if(it.titulo_id == kInstaladorDoWebman) return Enfileirar(it, erro);
+    erro = "Não achei o instalador do webMAN MOD no pacote do Martini.";
+    return false;
+}
+EstadoItem EstadoDoInstaladorDoWebman(std::string &mensagem) {
+    Guarda g(*g_t);
+    for(const Transferencia &t : g_fila) if(t.item.titulo_id == kInstaladorDoWebman) { mensagem = t.mensagem; return t.estado; }
+    // A fila não guarda o que terminou: o Martini foi fechado entre a extração e a pergunta.
+    return Existe(std::string("/dev_hdd0/game/") + kInstaladorDoWebman + "/USRDIR/EBOOT.BIN") ? Concluido : Cancelado;
+}
+void ApagarInstaladorDoWebman() { CriarTarefa("webman", []() { if(ApagarTudo(std::string("/dev_hdd0/game/") + kInstaladorDoWebman)) PedirVarredura(); }); }
 void CancelarItem(int id) {
     Guarda g(*g_t);
     Transferencia *t = PorId(id);
