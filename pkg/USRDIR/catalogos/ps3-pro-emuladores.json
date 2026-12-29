@@ -1,0 +1,354 @@
+{
+ "files": [
+  {
+   "name": "Caprice 32",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Caprice32_Emulator.pkg",
+   "title_id": "UP0001-PS3CAP32R_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 601120
+  },
+  {
+   "name": "Cell-8 Emulador",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Cell-8_Emulador.pkg",
+   "size": 165312,
+   "sha256": "6ceffe2d7814cc9e6b1844b5fe7e12bd36481ebdfc7f4c7cd8eff109348b73e2"
+  },
+  {
+   "name": "DOSBox",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/DOSbox_Emulator.pkg",
+   "title_id": "UP0001-HBDB90000_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 2076176
+  },
+  {
+   "name": "E-UAE Amiga",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/E-UAE_Amiga_Emulator.pkg",
+   "title_id": "UP0001-EUAE00829_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1336192
+  },
+  {
+   "name": "FBNeoRLPlus Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/FBNeoRLPlus_Emulator.pkg",
+   "size": 667344256
+  },
+  {
+   "name": "FCEU",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Fceu_NES_Emulator.pkg",
+   "title_id": "IV0002-FCEU90000_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 4420192
+  },
+  {
+   "name": "Fuse",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Fuse_Emulator.pkg",
+   "title_id": "UP0001-HBFS90000_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3388832
+  },
+  {
+   "name": "Gambatte",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Gambatte_Emulator.pkg",
+   "title_id": "IV0002-GMBT90000_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1943856
+  },
+  {
+   "name": "Genisis Plus GX",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Genesis_Plus_GX_Emulator.pkg",
+   "title_id": "IV0002-GENP00001_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 4061760
+  },
+  {
+   "name": "Hitari",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Hatari_Emulator.pkg",
+   "title_id": "UP0001-PS3HATARI_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1656128
+  },
+  {
+   "name": "Mame",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/MAME_142_Emulator.pkg",
+   "title_id": "UP0001-MAME90000_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 83224128
+  },
+  {
+   "name": "Mednafen",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Mednafen_Emulator.pkg",
+   "title_id": "FP0001-MDFN90002_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 9905744
+  },
+  {
+   "name": "NESTopia",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/NEStopia_Emulator.pkg",
+   "title_id": "IV0002-NSTP90000_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3764048
+  },
+  {
+   "name": "NotDC Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/NotDC_Emulator.pkg",
+   "size": 5862416,
+   "sha256": "c61f0113c42dd48ed64876016a4ae7810d46e5099442f8a8d7cf6677666e1704"
+  },
+  {
+   "name": "OpenBOR Plus",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/OpenBOR_Plus.pkg",
+   "size": 1517872
+  },
+  {
+   "name": "PCEmulator",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/PCE_Emulator.pkg",
+   "title_id": "EM0000-PCEE00000_00-EXPLUSALPHATURBO",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1068704
+  },
+  {
+   "name": "PicoDrive Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/PicoDrive_Emulator.pkg",
+   "size": 4099920,
+   "sha256": "d82593c3f18dfdc70747e8e208b9a350ebdbed8fed4df9ed0fa06574cb19b295"
+  },
+  {
+   "name": "PPSSPP Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/PPSSPP_Emulator.pkg",
+   "size": 35075568,
+   "sha256": "efbc781f7f145c055839add155a113036ded9383de3fae0a41dec6ed5f3e6089"
+  },
+  {
+   "name": "PS3SX",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/PS3SX_Emulator.pkg",
+   "title_id": "IV0002-NPXS00006_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3155056,
+   "sha256": "e6c2ecea4ed986e22126adbe61482c1db772eecfdcc66fa3ba172e29f21b16ca"
+  },
+  {
+   "name": "PS One",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/PSone_Emulator.pkg",
+   "title_id": "one-one11111_00-9315ECF6E33D9970",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 642880
+  },
+  {
+   "name": "RenPy Player",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RenPy_Player.pkg",
+   "size": 314384,
+   "sha256": "96face229b0556fd8570475b117d25a2be7ef4d1ce09a135280c3c8ed74abac4"
+  },
+  {
+   "name": "RetroArch",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Community_Edition.pkg",
+   "title_id": "RETROA-RETROARCH_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 655963120
+  },
+  {
+   "name": "RetroArch - Standalone FBA",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_FBA_Emulator.pkg",
+   "title_id": "NP0001-SXNE10001_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6437904
+  },
+  {
+   "name": "RetroArch - Standalone Genesis Plus GX",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_Genesis_Plus_GX_Emulator.pkg",
+   "title_id": "NP0001-SXNE10004_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3619712
+  },
+  {
+   "name": "RetroArch - Standalone Mednafen NeoPOP",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_Mednafen_NeoPOP_Emulator.pkg",
+   "title_id": "NP0001-SXNE10012_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3285152
+  },
+  {
+   "name": "RetroArch - Standalone Mednafen PSX",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_Mednafen_PSX_Emulator.pkg",
+   "title_id": "NP0001-SXNE10010_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3781824
+  },
+  {
+   "name": "RetroArch - Standalone Mednafen Virtual Boy",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_Mednafen_VB_Emulator.pkg",
+   "title_id": "NP0001-SXNE10009_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3171728
+  },
+  {
+   "name": "RetroArch - Standalone SNES9xNext",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_SNES9xNEXT_Emulator.pkg",
+   "title_id": "NP0001-SXNE10011_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3526880
+  },
+  {
+   "name": "RetroArch - Standalone Virtual Boy Advanced",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_Standalone_-_VBA_NEXT_Emulator.pkg",
+   "title_id": "\tNP0001-SXNE10008_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3137232
+  },
+  {
+   "name": "RetroArch XMB Edition",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/RetroArch_XMB_Edition.pkg",
+   "size": 43473536
+  },
+  {
+   "name": "Salsa64 Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Salsa64_Emulator.pkg",
+   "size": 4144144,
+   "sha256": "2c65b653a1b64c4d0ffe94ac4921a52c4a08d0091a9ae13872dfc16cefe38267"
+  },
+  {
+   "name": "SalsaDS Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/SalsaDS_Emulator.pkg",
+   "size": 2894448,
+   "sha256": "27b1b0c17a06aa89cfd557610e329a3c8b584f7e80235d61ada9496512254271"
+  },
+  {
+   "name": "ScummVM",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/ScummVM_Emulator.pkg",
+   "title_id": "UP0001-SCUM12000_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 731122704,
+   "sha256": "217f3e6739e68123ac55fde18328ebd383dc9e7c1c9fe9a93c4ff1e5bae81ad7"
+  },
+  {
+   "name": "SNES9x",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/SNES9x_Emulator.pkg",
+   "title_id": "IV0002-SNES90000_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 20532928
+  },
+  {
+   "name": "Stella",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Stella_Atari_Emulator.pkg",
+   "title_id": "UP0001-HBST90000_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1909088
+  },
+  {
+   "name": "UAE4All2 HD Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/UAE4All2_HD_Emulator.pkg",
+   "size": 10651552,
+   "sha256": "e9efb9840796ce636a55c9860e74faa303749ecb00bc98e728651c5542cbc051"
+  },
+  {
+   "name": "Vectrex",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Vecx_Emulator.pkg",
+   "title_id": "CP0001-VECX10000_00-0000111122223333",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 304432
+  },
+  {
+   "name": "Vice C128",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Vice_C128_Emulator.pkg",
+   "title_id": "IV0002-VICE90001_00-C128000000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 7611616
+  },
+  {
+   "name": "Vice C64",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Vice_C64_Emulator.pkg",
+   "title_id": "IV0002-VICE90000_00-C640000000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 10403536
+  },
+  {
+   "name": "Vice Plus4",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Vice_Plus4_Emulator.pkg",
+   "title_id": "IV0002-VICE90002_00-VIC2000000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6366736
+  },
+  {
+   "name": "Vice VIC20",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Vice_VIC20_Emulator.pkg",
+   "title_id": "IV0002-VICE90002_00-VIC2000000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6623056
+  },
+  {
+   "name": "Visual Boy Advance",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Visual_Boy_Advanced_Emulator.pkg",
+   "title_id": "IV0002-VBAM90000_00-SAMPLE0000000001",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 9805760
+  },
+  {
+   "name": "Wii64 Emulator",
+   "category": "Emuladores",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Emulators.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/Wii64_Emulator.pkg",
+   "size": 1772304
+  },
+  {
+   "name": "WinDOS",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Emulators/WinDOS_Emulador.pkg",
+   "title_id": "HG0001-WINDOS123_00-0000000000000000",
+   "category": "Emuladores",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 185153920
+  }
+ ]
+}

@@ -1,0 +1,973 @@
+{
+ "files": [
+  {
+   "name": "AssaultCube",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/AssaultCube.pkg",
+   "size": 57481408,
+   "sha256": "cc5e335f87662b9d662d649876ce4adc39fdaaf58d4525132e1e2eca754b2837"
+  },
+  {
+   "name": "Balatro",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Balatro.pkg",
+   "size": 181864256,
+   "sha256": "a294a9056ef72dd9fef2f6fb1f29b8f3cc6b48e9e5c8b28a32446c8306ce33c8"
+  },
+  {
+   "name": "Baldis Basics",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Baldis_Basics.pkg",
+   "size": 28011376,
+   "sha256": "7a343d7a4cecf200124a723d79ec5d1a3084338c50d335f9c9bf688cdfd8f11a"
+  },
+  {
+   "name": "Bombermaaan",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Bombermaaan.pkg",
+   "size": 3006192,
+   "sha256": "cfcc4fdcffa88b544b132c0461e651f178ffde63ceb7e625eb4ff194b3a18b3d"
+  },
+  {
+   "name": "Bouncy Bacon",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Bouncy_Bacon.pkg",
+   "size": 870144,
+   "sha256": "23f20c226d41d394d2585a84697ddf99d482726c02dc67028f77ad60b21fc045"
+  },
+  {
+   "name": "Cannonball",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Cannonball.pkg",
+   "size": 3205328,
+   "sha256": "4b8990ff6fd8e48dc902443a1692442722ea3efe62f0ea60ad9dfb4507182f14"
+  },
+  {
+   "name": "Conkers Bad Fur Day",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Conkers_Bad_Fur_Day.pkg",
+   "size": 73908432,
+   "sha256": "e92f68b8dafd63c2936cdb516c4f463f68de42b9b8e3932fa343ca977e4f2d6a"
+  },
+  {
+   "name": "Cookie Clicker",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Cookie_Clicker.pkg",
+   "size": 3619424,
+   "sha256": "8eeee5c4317f0895366dafbd11d68fd19465865edebfec57be73597c162b2665"
+  },
+  {
+   "name": "Counter Strike",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Counter_Strike.pkg",
+   "size": 249271552,
+   "sha256": "cf37d793dabaa613b7a9a024b0590f0a8697759b7159561b53690a3a9f3b141a"
+  },
+  {
+   "name": "Cuphead",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Cuphead.pkg",
+   "size": 140574160
+  },
+  {
+   "name": "Cuphead - Demo",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Cuphead_-_Demo.pkg",
+   "size": 137749808,
+   "sha256": "ab6b4719c1905aa35fb8366a6adc842835c657d80bd4d4c4e566c11d22090ee6"
+  },
+  {
+   "name": "Diablo",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Diablo.pkg",
+   "size": 709014400,
+   "sha256": "ebf3a5e0b714f577bec8ff987ed18c05f6d0463cdebecf413fa2c4744c87ee25"
+  },
+  {
+   "name": "Dirt Rich",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Dirt_Rich.pkg",
+   "size": 88705344,
+   "sha256": "eae707f7a472ec7453363969267b793660a5ab73cc3fa08e00a2826ea93ea6fd"
+  },
+  {
+   "name": "Doki Doki Literature Club",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Doki_Doki_Literature_Club.pkg",
+   "size": 83443744,
+   "sha256": "ffd65b23c109e178d8e5aa9fbf0a19241e33607e92b2b306aa4d50a90ef55f9a"
+  },
+  {
+   "name": "DoodleBob",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/DoodleBob.pkg",
+   "size": 40700352,
+   "sha256": "ca03d52df7df00c8dbb382126ee04a15f88cc61363deb194f23f8e074a8014fe"
+  },
+  {
+   "name": "Doom",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Doom.pkg",
+   "title_id": "DP0001-RXDOO1052_00-0000111122223333",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16874448
+  },
+  {
+   "name": "Doom2",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Doom2.pkg",
+   "title_id": "DP0001-RXDOO1351_00-0000111122223333",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 22027440
+  },
+  {
+   "name": "Doom64",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Doom64.pkg",
+   "size": 94449728,
+   "sha256": "d3ca8b9123196dd7831360f3cb9da6b2ee2bf8c096cdf89835b349bd38acf8ba"
+  },
+  {
+   "name": "Dr Riptide",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Dr_Riptide.pkg",
+   "size": 6211824,
+   "sha256": "125f8c1ca30ed75dad969a51565ccd58d04946c4bc665a862b399f8a0031e8d6"
+  },
+  {
+   "name": "Duck Hunt - Classic",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Duck_Hunt_-_Classic.pkg",
+   "size": 4224192,
+   "sha256": "84d05ef89f6e42c054e90e09800aa944d574c60a9876971b85f8bff255ea3c20"
+  },
+  {
+   "name": "Duck Hunt - Remake",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Duck_Hunt_-_Remake.pkg",
+   "size": 30012944,
+   "sha256": "53bd1c63fb656127c6742856a57eb59fc09ab9f86ce357925a11416d5c116eb2"
+  },
+  {
+   "name": "Duke Nukem 3D",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Duke_Nukem_3D.pkg",
+   "size": 113621648,
+   "sha256": "2524edddf5817dcabb11777327d473d3bcfb7f0ac55c955e65f1e6125e923799"
+  },
+  {
+   "name": "Extreme Tux Racer",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Extreme_Tux_Racer.pkg",
+   "size": 44784976,
+   "sha256": "1c6bb61e8a351d7fd290b7622f6f46517d0fc25d4c92ae14bc7810cb73c275c8"
+  },
+  {
+   "name": "Fallout",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Fallout.pkg",
+   "size": 569977984,
+   "sha256": "bda360050778dfee8b85b7ed71371f4419bb3634fd0c8940fc3aa396371212df"
+  },
+  {
+   "name": "Five Nights at Candys Remastered",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Five_Nights_at_Candys_Remastered.pkg",
+   "size": 60720224,
+   "sha256": "a209485c2afa14ed2893bd3cf234d8356ca4e3bc85cae73d6e5389ff5dbdd60f"
+  },
+  {
+   "name": "Five Nights at Freddys",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Five_Nights_at_Freddys.pkg",
+   "size": 14493248
+  },
+  {
+   "name": "Five Nights at Freddys 2",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Five_Nights_at_Freddys_2.pkg",
+   "size": 27485152,
+   "sha256": "05ed4388972db018c55897fae1bf22bb7d181e5c729c65ef7778e6d9ab35321b"
+  },
+  {
+   "name": "Five Nights at Freddys 3",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Five_Nights_at_Freddys_3.pkg",
+   "size": 131652000,
+   "sha256": "5363bf0e857ad35fd6e3153ee7a9961e5a81fdd10625b69ce0fc14669b2231a5"
+  },
+  {
+   "name": "Five Nights at Freddys 4",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Five_Nights_at_Freddys_4.pkg",
+   "size": 124306784,
+   "sha256": "356df0384ec4a9eed221c5160853584755e9c582049f9b05f5fad05f7807044b"
+  },
+  {
+   "name": "FlightGear",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/FlightGear.pkg",
+   "size": 406261424,
+   "sha256": "277f5d9e289257f586a9fd0f8fd2eed93ecca18ff417b91d001e309e87d93bed"
+  },
+  {
+   "name": "Friday Night Funkin",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Friday_Night_Funkin.pkg",
+   "title_id": "PSPPS3-SLES00000_00-0000000000000001",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 37317744,
+   "sha256": "2853964251581643b581119e032801e130e273196716e3ec6205730e788c3f4c"
+  },
+  {
+   "name": "Friday Night Funkin - PSP Version",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Friday_Night_Funkin_-_PSP_Version.pkg",
+   "size": 131272240
+  },
+  {
+   "name": "Friday Night Station 3",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Friday_Night_Station_3.pkg",
+   "size": 372525504,
+   "sha256": "0d25563837d62769c8061a1565ecf536088754ab5b8e0a506367e22ecf4fb0b8"
+  },
+  {
+   "name": "Geometry Dash",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Geometry_Dash.pkg",
+   "title_id": "PSPPS3-GSPS40987_00-0000000000000001",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 118513008
+  },
+  {
+   "name": "Grand III",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Grand_III.pkg",
+   "size": 922259808,
+   "sha256": "8e8b8da94a9ffbef1d55e9230397ed18a7af2341d0ee1e08e7caae5333ac2f57"
+  },
+  {
+   "name": "Grand LCS",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Grand_LCS.pkg",
+   "size": 1716061728,
+   "sha256": "08c4491ec76bbc5744c6a06274b47592e9701dc51e44bab6386f49135ea7aa4e"
+  },
+  {
+   "name": "Grand VC",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Grand_VC.pkg",
+   "size": 1537983552,
+   "sha256": "dc486497098c09b8924e91ad7c368eddb4f1e3f161237acd07fbb70ca0ab9552"
+  },
+  {
+   "name": "Granny",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Granny.pkg",
+   "size": 688912448,
+   "sha256": "ae543e3d2b0b0f67ae2ce4b79b049cbfc6ea2d901e0cb1b31a284527bc909ed2"
+  },
+  {
+   "name": "Half-Life",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Half-Life.pkg",
+   "size": 525372336,
+   "sha256": "c520789729d8a262afade68c6f5df0bf3be360eaa8e32103a47af55d2d85afd4"
+  },
+  {
+   "name": "Half-Life - Blue Shift",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Half-Life_-_Blue_Shift.pkg",
+   "size": 287090656,
+   "sha256": "f89ad28b54de3d55101feedb7465d55349d7978f5389fe82c7b7467bd9494cb8"
+  },
+  {
+   "name": "Half-Life - Opposing Force",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Half-Life_-_Opposing_Force.pkg",
+   "size": 235815248,
+   "sha256": "fc5af7241ce270905b82e935e7075f9818ce9278f4d090d64b28694f94df1551"
+  },
+  {
+   "name": "Halo - Combat Evolved",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Halo_-_Combat_Evolved.pkg",
+   "size": 1816288496,
+   "sha256": "6218ce2194241df54d05d816dc20d2428dc39d60b0672cea999359fbd4cca9cb"
+  },
+  {
+   "name": "Hawkthorne",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Hawkthorne.pkg",
+   "size": 113271728,
+   "sha256": "718940d0d393a4d19296b9575a960d72220bb981d4598125c90ae81b952c037c"
+  },
+  {
+   "name": "Heretic",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Heretic.pkg",
+   "title_id": "UP0001-HERETIC01_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 5141632
+  },
+  {
+   "name": "Hexen",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Hexen.pkg",
+   "title_id": "UP0001-HEXEN0001_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 5142944
+  },
+  {
+   "name": "Hong Kong 97",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Hong_Kong_97.pkg",
+   "size": 9901456,
+   "sha256": "a2b7eb520aafe5b410d03060409b75629c298c1ed3ad5ec3d5d7af1b399eca44"
+  },
+  {
+   "name": "Igor - Objective Uikokahonia",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Igor_-_Objective_Uikokahonia.pkg",
+   "title_id": "TA9000-IGORDOSBO_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16459184
+  },
+  {
+   "name": "Insomnia",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Insomnia.pkg",
+   "size": 103030848,
+   "sha256": "8b73b0172ed7d5883bebf0fd231bbc931bae3a92562a2c3a1a97dab497a28469"
+  },
+  {
+   "name": "Jazz Jackrabbit",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Jazz_Jackrabbit.pkg",
+   "size": 21681520,
+   "sha256": "fce9600d248d7ea943f82d16b259440dcf5cccf85e0cf1c92bb05ce73a2b0442"
+  },
+  {
+   "name": "Minecraft - Java Edition",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Minecraft_-_Java_Edition.pkg",
+   "size": 1765395392,
+   "sha256": "28b722b60b405b5fc41ebe7b10e788a7265af6505a38d979907aa94444191d56"
+  },
+  {
+   "name": "Minesweeper Plus",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Minesweeper_Plus.pkg",
+   "size": 134228592,
+   "sha256": "6a2bf39f76b6dc3d0b54a96fb600fda2f1bddc51452b026769c63d9f5559c0fe"
+  },
+  {
+   "name": "MK64",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/MK64.pkg",
+   "size": 13320400,
+   "sha256": "5e227234a9fe02cd1f27432cc9d4392e999017ccdd4f64aee483fd998ad4933d"
+  },
+  {
+   "name": "Mugen",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Mugen.pkg",
+   "title_id": "EP0001-MUGENMK95_00-0000111122223333",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 46450592
+  },
+  {
+   "name": "Nazi Zombies - Portable",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Nazi_Zombies_-_Portable.pkg",
+   "size": 113166800,
+   "sha256": "6b07b8fcd34515da7be955cc3a77ae59b0c1751da823f08eca867524db796ff6"
+  },
+  {
+   "name": "Novuss",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Novuss.pkg",
+   "size": 5065776,
+   "sha256": "5389f9e68594cded81af3c8d89a3cbb6ba05c39fce99fad453ae57509ae34dda"
+  },
+  {
+   "name": "One Night at Flumptys",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/One_Night_at_Flumptys.pkg",
+   "size": 31323168,
+   "sha256": "9cbaee484bcf360ae9bc60125eaf97b9d6143ffe3725518e1e98a6a68e32578b"
+  },
+  {
+   "name": "Open Arena",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Open_Arena.pkg",
+   "size": 411675728,
+   "sha256": "d54b6015d30b5a99399f7ac661ab2f7030be2ab191e862c3d7cc920aadb19bcf"
+  },
+  {
+   "name": "Open Supaplex",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Open_Supaplex.pkg",
+   "size": 27179280
+  },
+  {
+   "name": "Pea Shootin Pete",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Pea_Shootin_Pete.pkg",
+   "size": 3318480,
+   "sha256": "03683987ef6d6c4e30b4d57e3be78bd24d9b2d3f51679c2069794a08e7aa96c2"
+  },
+  {
+   "name": "Perfumare",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Perfumare.pkg",
+   "size": 140050304,
+   "sha256": "bb623bc0ecb59d5eae0fe63b380767b28054779d7a885325ad4c5c464e79ff46"
+  },
+  {
+   "name": "Pikmin",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Pikmin.pkg",
+   "size": 671138688,
+   "sha256": "dc7d9a81cc8c7e017dd8dcaa179d994347bb6436ec0a3b995d5c33a9cc089398"
+  },
+  {
+   "name": "Pizza Tower",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Pizza_Tower.pkg",
+   "size": 86896496,
+   "sha256": "0c2239fcc8352e889cedce01a29b747c4d87e45475abdf2ba5a650a9fd2804da"
+  },
+  {
+   "name": "Pizza Tower - PSP Version",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Pizza_Tower_-_PSP_Version.pkg",
+   "size": 137864640
+  },
+  {
+   "name": "Pool of Doom",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Pool_of_Doom.pkg",
+   "size": 3001264
+  },
+  {
+   "name": "Prince of Persia",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Prince_of_Persia.pkg",
+   "size": 1671696,
+   "sha256": "557a50d20ff70618a04c9805b2f99b60012bdbd4f916a252659b27143c71cd77"
+  },
+  {
+   "name": "Quake",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Quake.pkg",
+   "size": 301122000,
+   "sha256": "ba1c71177adf465d1e25a546df6dc33529cbb58ddb865cfc844788eaa40c85a0"
+  },
+  {
+   "name": "Quake - Original",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Quake_-_Original.pkg",
+   "size": 53171488,
+   "sha256": "55c746814a6da470ed9c71be99b4b8694db53e168426ce2248a4310e972cb723"
+  },
+  {
+   "name": "Quake 2",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Quake_2.pkg",
+   "size": 382862400,
+   "sha256": "43635cc154f8a902197796a622cbd9d3ee43a8ceb545145c3fbcf439ffabc550"
+  },
+  {
+   "name": "Quake 3",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Quake_3.pkg",
+   "size": 507019312,
+   "sha256": "9e4e3e46c4c11d886d2fb4bb7fe8cf1439a8147642c94075d99942b6fb2944b0"
+  },
+  {
+   "name": "Quake 3 - Multiplayer",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Quake_3_-_Multiplayer.pkg",
+   "size": 559157616,
+   "sha256": "de34800ee0789f0caad55c12041f6f30142b5788d224cc2df2f571b001ba0ad5"
+  },
+  {
+   "name": "Return to Castle Wolfenstein",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Return_to_Castle_Wolfenstein.pkg",
+   "size": 622755104,
+   "sha256": "5a6ce09acee6ffb91642a014f7f1134241273c844325b706e0be7345eddb3713"
+  },
+  {
+   "name": "Rise of the Triad",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Rise_of_the_Triad.pkg",
+   "size": 48986624,
+   "sha256": "daccdc1a140df640f27b3a1cec99d9128720837f66df8f1e4c454c3a25f8a0ca"
+  },
+  {
+   "name": "SEGASONIC The Hedgehog",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SEGASONIC_The_Hedgehog.pkg",
+   "size": 7372880,
+   "sha256": "38a5238e9206ae399423112bddc1e16fb7af441b4f73b9384b5603da68a48089"
+  },
+  {
+   "name": "Shadow Warrior",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Shadow_Warrior.pkg",
+   "size": 179400880,
+   "sha256": "c3d3a355ecb40a23fcc2c5f394ad3ad54c7c166fc31973a26099285b063dc969"
+  },
+  {
+   "name": "Slay The Spire",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Slay_The_Spire.pkg",
+   "size": 135510864,
+   "sha256": "445419b78dd426935aa2ed9c1eb002f70d9873d4ff8af1d243a46bc3807578fd"
+  },
+  {
+   "name": "SMB",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SMB.pkg",
+   "size": 10540128
+  },
+  {
+   "name": "SML New",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SML_New.pkg",
+   "title_id": "EMUPS3-RXNSM8146_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6106560
+  },
+  {
+   "name": "SMW",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SMW.pkg",
+   "title_id": "UP0001-SMW00PS33_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 21850608,
+   "sha256": "44120465813551cda1731f15917d1949f977dafd6f4a7593a306d3800e481fb5"
+  },
+  {
+   "name": "SMWR",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SMWR.pkg",
+   "title_id": "EMUPS3-RXNSM9999_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 4912416
+  },
+  {
+   "name": "SM - UniMaker",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_-_UniMaker.pkg",
+   "size": 301683392
+  },
+  {
+   "name": "SM BOOM",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_BOOM.pkg",
+   "size": 19311760
+  },
+  {
+   "name": "SM English",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_English.pkg",
+   "title_id": "000000-SM64ZMOD1_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16398080
+  },
+  {
+   "name": "SM Portuguese",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_Portuguese.pkg",
+   "title_id": "000000-SM64ZMOD1_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16687920
+  },
+  {
+   "name": "SM Spanish",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_Spanish.pkg",
+   "title_id": "000000-SM64ZMOD1_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16398080
+  },
+  {
+   "name": "SM Sunshine",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/SM_Sunshine.pkg",
+   "size": 1465802288,
+   "sha256": "1476d9c8a6bfc0b7ef529ab732accc63ab7a4041f84221490dd6f3a9f866c621"
+  },
+  {
+   "name": "Sonic 2 - Absolute",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_2_-_Absolute.pkg",
+   "size": 61645360,
+   "sha256": "14429532e0a66d997781aeee815b546f28cbb4b6c976140250f818d90a132a61"
+  },
+  {
+   "name": "Sonic EXE",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_EXE.pkg",
+   "size": 117950480
+  },
+  {
+   "name": "Sonic Forever",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Forever.pkg",
+   "size": 69356000,
+   "sha256": "89727f5f82cf3c46756332ede7b68ec8b592901a69aa2e27c24ac5bbd3ef9d20"
+  },
+  {
+   "name": "Sonic Mania",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Mania.pkg",
+   "size": 214138128,
+   "sha256": "d8cee363983b911aaf17517cc5e7577dd93e5c179217b8ff40e1937b9aa22bc1"
+  },
+  {
+   "name": "Sonic Nexus",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Nexus.pkg",
+   "size": 13839776
+  },
+  {
+   "name": "Sonic Origins",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Origins.pkg",
+   "size": 49787104
+  },
+  {
+   "name": "Sonic Origins 2",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Origins_2.pkg",
+   "size": 66578592
+  },
+  {
+   "name": "Sonic R",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_R.pkg",
+   "size": 670172048,
+   "sha256": "c98782dcb81480b65adb4f07c5c18601469d842c5d382ba3ab13094a321fd13a"
+  },
+  {
+   "name": "Sonic Robo Blast 2",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Robo_Blast_2.pkg",
+   "size": 177966800,
+   "sha256": "fa109b36e1c44974bd416a3876ef5f289b637a7eddd28f59453e76f497dc45a9"
+  },
+  {
+   "name": "Sonic Strange Dream World",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_Strange_Dream_World.pkg",
+   "size": 88065312
+  },
+  {
+   "name": "Sonic The Hedgehog",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_The_Hedgehog.pkg",
+   "size": 43594320,
+   "sha256": "ac3dc1a00dfe8917830a5bd7d78f6a3cd53529fb888d0b06dd088e6d3297a0e2"
+  },
+  {
+   "name": "Sonic The Hedgehog 2",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Sonic_The_Hedgehog_2.pkg",
+   "size": 53188608,
+   "sha256": "1e93403b9ef1adc66b75d6f239bf56728fced31237ac177a8f8512853aafa085"
+  },
+  {
+   "name": "Space Cadet",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Space_Cadet.pkg",
+   "size": 2829056,
+   "sha256": "00d60e52fff0b498f7fbedc18b0bb184fae57408ff5db76f3292074711bcae65"
+  },
+  {
+   "name": "Spear of Destiny",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Spear_of_Destiny.pkg",
+   "size": 5191312,
+   "sha256": "0b47fb10980bad20b0c96d9940a0bbcc1480c68fd2c9e18ca51413d697c3fd3a"
+  },
+  {
+   "name": "StarCraft 64",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/StarCraft_64.pkg",
+   "size": 39386400,
+   "sha256": "e1ee8c53185eb43293046368c935b4d5f3255c0331f2d6432a1e586f3f4a26b4"
+  },
+  {
+   "name": "Star Trek Voyager - Elite Force",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Star_Trek_Voyager_-_Elite_Force.pkg",
+   "size": 683649824,
+   "sha256": "569d312676b2edf56ec846877aa8cc02107d4f6765d486a2ce074c2be803a126"
+  },
+  {
+   "name": "Subway Surfers",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Subway_Surfers.pkg",
+   "size": 75736496,
+   "sha256": "9ee01087642f788caec45578114f1cb849b0fe6f594b91d386a3f317eeb89061"
+  },
+  {
+   "name": "Super Hexagon",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Super_Hexagon.pkg",
+   "size": 30473152,
+   "sha256": "072ca141914a6c687bd2dc747bfc759605a19784de5b03eecd43f6f03d5d0788"
+  },
+  {
+   "name": "Super Mario Bros X",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Super_Mario_Bros_X.pkg",
+   "size": 1126961504,
+   "sha256": "e53ea957b8026bce7ac5c51a6661fd8da8d4114715b99db61f867b393b9bd107"
+  },
+  {
+   "name": "Super Sandbox",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Super_Sandbox.pkg",
+   "size": 10097488,
+   "sha256": "8bac17d5cb79f33fc7f00fd29b1d068cca7dc0294dec6e5d715cb239a966b40c"
+  },
+  {
+   "name": "Super Smash Bros - Melee",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Super_Smash_Bros_-_Melee.pkg",
+   "size": 1453131392,
+   "sha256": "9c57c5fd954f6e8f0144fa8050e161f471f05263ee00924f100b8d3f2a7af372"
+  },
+  {
+   "name": "Super Smash Bros 64",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Super_Smash_Bros_64.pkg",
+   "size": 17714992,
+   "sha256": "f7804ae1ed51a188ed825784f22ed2056cb283dc16c8e6eaabdb56101d1fa1e4"
+  },
+  {
+   "name": "Syobon Action",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Syobon_Action.pkg",
+   "size": 11561696,
+   "sha256": "2543a282e61da05d90e7ecaaf6c172d2378bab0f67256ae24190efc50944b51f"
+  },
+  {
+   "name": "Team Arena",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Team_Arena.pkg",
+   "size": 860353728,
+   "sha256": "90c85b797469f870bf9923c98f161cc845c6074b59b23d7279b292ce2bedeb19"
+  },
+  {
+   "name": "Team Fortress Classic",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Team_Fortress_Classic.pkg",
+   "size": 134317840,
+   "sha256": "39ebba01da914ba26dfff806cadd8b8dc45fc7560c9375a2dfa7326cf3c3abfc"
+  },
+  {
+   "name": "Tempest 2000",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Tempest_2000.pkg",
+   "size": 7217936
+  },
+  {
+   "name": "The Ascension",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/The_Ascension.pkg",
+   "size": 10087264,
+   "sha256": "7fb934f133e96d55f8de702ebb9850901a6c7cd84d6469bc873066167b863bc5"
+  },
+  {
+   "name": "The Binding of Isaac Rebirth",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/The_Binding_of_Isaac_Rebirth.pkg",
+   "title_id": "PSPPS3-TBOI83296_00-0000000000000001",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 135548960
+  },
+  {
+   "name": "Touhou Koumakyou",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Touhou_Koumakyou.pkg",
+   "size": 35404080,
+   "sha256": "8fbf6683ee30b611149ea9795184bc3097f6bbdc0f94a4da8d53a0f74185eaf9"
+  },
+  {
+   "name": "Touhou Koumakyou - The Embodiment of Scarlet Devil",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Touhou_Koumakyou_-_The_Embodiment_of_Scarlet_Devil.pkg",
+   "size": 340627760,
+   "sha256": "adc0ed14c15ba4efdfa353bf9ed7cef685cdb8c643c4481bc64416734f399254"
+  },
+  {
+   "name": "Tyrian 2000",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Tyrian_2000.pkg",
+   "size": 13951696,
+   "sha256": "96755c4a75a22c1b1d7f7531f8b0e4c1e1d1aaa70480c6130b76dd341bae6eea"
+  },
+  {
+   "name": "Tyrian 2000 DOSBox",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Tyrian_2000_DOSBox.pkg",
+   "size": 22433984
+  },
+  {
+   "name": "Undertale",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Undertale.pkg",
+   "size": 156917744
+  },
+  {
+   "name": "Vs. Duck Hunt",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Vs._Duck_Hunt.pkg",
+   "title_id": "EMUPS3-DUCHUNTPR_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 11313024
+  },
+  {
+   "name": "VVVVVV",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/VVVVVV.pkg",
+   "size": 143244192,
+   "sha256": "403abc15c5a191a38d17245318c33610275ed40271d544ec17ff3f80f475e7ea"
+  },
+  {
+   "name": "Warcraft - Orcs And Humans",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Warcraft_-_Orcs_And_Humans.pkg",
+   "title_id": "TA9000-WARCRAFTD_00-0000000000000000",
+   "category": "Ports",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 79258640
+  },
+  {
+   "name": "Wolfenstein 3D",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Wolfenstein_3D.pkg",
+   "size": 4519440,
+   "sha256": "ddeee566a49e974cd89f6b8951ee04f8d42ac58a547441bf8a8191cfddde1911"
+  },
+  {
+   "name": "Zelda - Ocarina of Time",
+   "category": "Ports",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Ports.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Ports/Zelda_-_Ocarina_of_Time.pkg",
+   "size": 37004288,
+   "sha256": "018d57c51ebaa491142e89046c5473174dce754604d127b19b9ba49acb24032d"
+  }
+ ]
+}

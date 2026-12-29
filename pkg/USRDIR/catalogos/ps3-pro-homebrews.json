@@ -1,0 +1,615 @@
+{
+ "files": [
+  {
+   "name": "2048",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/2048.pkg",
+   "title_id": "GP0001-RXGAM3004_00-0000111122223333",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 2107488
+  },
+  {
+   "name": "2 Player Pong",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/2_Player_Pong.pkg",
+   "size": 1491200
+  },
+  {
+   "name": "3 Card Monte",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/3_Card_Monte.pkg",
+   "size": 3109856
+  },
+  {
+   "name": "Alien Breed",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Alien_Breed.pkg",
+   "size": 17986240
+  },
+  {
+   "name": "Avoidance",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Avoidance.pkg",
+   "title_id": "EP0001-AVOIDANCE_00-0000111122223333",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 290240
+  },
+  {
+   "name": "Barulandia",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Barulandia.pkg",
+   "title_id": "UP0001-SDL20BARU_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 4039872
+  },
+  {
+   "name": "Bomberman HD",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Bomberman_HD.pkg",
+   "size": 4783936
+  },
+  {
+   "name": "Break Out X",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Break_Out_X.pkg",
+   "size": 9925360
+  },
+  {
+   "name": "Maniac Version",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Bubble_Bobble_-_Maniac.pkg",
+   "title_id": "UP0001-BUBL00004_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 7328912
+  },
+  {
+   "name": "Normal Version",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Bubble_Bobble_-_Normal.pkg",
+   "title_id": "UP0001-BUBL00002_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 7328768
+  },
+  {
+   "name": "Parent Version",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Bubble_Bobble_-_Parent.pkg",
+   "title_id": "UP0001-BUBL00003_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 7329248
+  },
+  {
+   "name": "Cascade Beneath",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Cascade_Beneath.pkg",
+   "size": 336912
+  },
+  {
+   "name": "Cherophobe",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Cherophobe.pkg",
+   "title_id": "UP0001-CHEROPHOB_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 441168
+  },
+  {
+   "name": "Codename Quadtris",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Codename_Quadtris.pkg",
+   "size": 9670320
+  },
+  {
+   "name": "CrossStrike",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/CrossStrike.pkg",
+   "size": 25339072,
+   "sha256": "0d96624e7c79da407ffcca38f5c63decc63f5fa941e8ea1d9f2abe164f673ae3"
+  },
+  {
+   "name": "Cubicle Shooter",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Cubicle_Shooter.pkg",
+   "title_id": "OPSY4K-CUBE66666_00-1648597256315895",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 18160400
+  },
+  {
+   "name": "Cubicle Shooter City",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Cubicle_Shooter_City.pkg",
+   "title_id": "UP0001-CUBESCITY_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 426736
+  },
+  {
+   "name": "Cylinder Dodge",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Cylinder_Dodge.pkg",
+   "size": 298944
+  },
+  {
+   "name": "Dance Clone",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Dance_Clone.pkg",
+   "size": 575920
+  },
+  {
+   "name": "Dirt Rich",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Dirt_Rich.pkg",
+   "size": 88705344,
+   "sha256": "eae707f7a472ec7453363969267b793660a5ab73cc3fa08e00a2826ea93ea6fd"
+  },
+  {
+   "name": "Dont Get Crushed",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Dont_Get_Crushed.pkg",
+   "size": 342192
+  },
+  {
+   "name": "Duck Hunting",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Duck_Hunting.pkg",
+   "size": 674720
+  },
+  {
+   "name": "Dungeon",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Dungeon.pkg",
+   "title_id": "DUNPS3-DUNGEON01_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1272464
+  },
+  {
+   "name": "Eleganted Repitile",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Eleganted_Repitile.pkg",
+   "size": 345344
+  },
+  {
+   "name": "Ekiss",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Eskiss.pkg",
+   "title_id": "UP0001-ESKISS000_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6340896
+  },
+  {
+   "name": "Espionage",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Espionage.pkg",
+   "title_id": "EP0001-RXESP3851_00-0000111122223333",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 2422896
+  },
+  {
+   "name": "Fighter Jet",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Fighter_Jet.pkg",
+   "size": 1969488,
+   "sha256": "4a211f460c40e02ec9d7aa73b635dd8f138dd54baabad5c3ae4305ce86962bc0"
+  },
+  {
+   "name": "Five Nights at Freddys",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Five_Nights_at_Freddys.pkg",
+   "size": 11451008
+  },
+  {
+   "name": "Flappy Birds Family",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Flappy_Birds_Family.pkg",
+   "size": 2208544
+  },
+  {
+   "name": "Freedroid",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Freedroid.pkg",
+   "size": 6993056
+  },
+  {
+   "name": "Fursan Aqsa",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Fursan_Aqsa_-_Demo.pkg",
+   "title_id": "UP9000-FAQSAEP01_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 325200256
+  },
+  {
+   "name": "Fursan Aqsa - Episode 1",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Fursan_Aqsa_-_Episode_1.pkg",
+   "size": 1266562304
+  },
+  {
+   "name": "Gambol",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Gambol.pkg",
+   "title_id": "UP0001-GAMBOL123_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 493456
+  },
+  {
+   "name": "Gears of Kombat",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Gears_of_Kombat.pkg",
+   "size": 157647168
+  },
+  {
+   "name": "Goodby World",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Goodby_World.pkg",
+   "size": 423472
+  },
+  {
+   "name": "Grid Siege",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Grid_Siege.pkg",
+   "size": 30353088,
+   "sha256": "fecdadbd58f398d228b2e3244ce4e82c380a26558ecdffc241ec1035ed4acc4c"
+  },
+  {
+   "name": "Hero City 1",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Hero_City_1.pkg",
+   "size": 848784
+  },
+  {
+   "name": "Hero City 2",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Hero_City_2.pkg",
+   "size": 10545168
+  },
+  {
+   "name": "Holy Shit This Is De Worst Platformer Ever",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Holy_Shit_This_Is_De_Worst_Platformer_Ever.pkg",
+   "size": 14144432,
+   "sha256": "d04742d4bcfaa05f059ae24217c41c0df13b488b5c402f1e5529ae1a75874d79"
+  },
+  {
+   "name": "Larry with a Magic Scarf",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Larry_with_a_Magic_Scarf.pkg",
+   "size": 15475984,
+   "sha256": "47cbf01d5275c14191f632caa1f4e8db7dba4f9e11d009868d8786fc07b84347"
+  },
+  {
+   "name": "Maze Generator",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Maze_Generator.pkg",
+   "size": 1132320
+  },
+  {
+   "name": "Neo Race",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Neo_Race.pkg",
+   "size": 14076752
+  },
+  {
+   "name": "Neo Tanks",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Neo_Tanks.pkg",
+   "size": 668720
+  },
+  {
+   "name": "Neo Trail",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Neo_Trail.pkg",
+   "size": 423024
+  },
+  {
+   "name": "Orbital Spaceflight",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Orbital_Spaceflight.pkg",
+   "size": 3890160,
+   "sha256": "10855149e875cda56f69f25833d1261aacd13a4ae9eb748d4cb3d36f45ff99d2"
+  },
+  {
+   "name": "Paintown",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Paintown.pkg",
+   "title_id": "UP0001-PAINTOWN2_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 85301792
+  },
+  {
+   "name": "Pintor - Sony vs Hackers",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Pintor_-_Sony_vs_Hackers.pkg",
+   "title_id": "UP0001-PINTOR001_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1597072
+  },
+  {
+   "name": "Pongus",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Pongus.pkg",
+   "title_id": "UP0001-HBRW00001_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 375520
+  },
+  {
+   "name": "Progressbar 95",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Progressbar_95.pkg",
+   "size": 8093504,
+   "sha256": "a6e347ddf51e05e8dd100d45c636c27a7ace3eea15e903c8a50672b5db62c6a7"
+  },
+  {
+   "name": "PS3Noid",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/PS3Noid.pkg",
+   "title_id": "IV0000-GFX012345_00-1234567891234567",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 6582016
+  },
+  {
+   "name": "PS3Tetris",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/PS3Tetris.pkg",
+   "title_id": "UP0001-TEST00003_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1197408
+  },
+  {
+   "name": "PS3 Pong",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/PS3_Pong.pkg",
+   "size": 10281824
+  },
+  {
+   "name": "Raise the Koishi",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Raise_the_Koishi.pkg",
+   "size": 80938112,
+   "sha256": "5d9c78c988b60fb92ad4e84bbe7f35ecd5051296b9c65b13f0bb5d821896fa96"
+  },
+  {
+   "name": "Resident Evil - Operation Paintown",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Resident_Evil_-_Operation_Paintown.pkg",
+   "size": 225103232
+  },
+  {
+   "name": "Scooger",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Scooger.pkg",
+   "title_id": "UP0001-SCOG00001_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 3235504
+  },
+  {
+   "name": "SGT Puzzle",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/SGT_Puzzle.pkg",
+   "size": 1892944
+  },
+  {
+   "name": "Sketch Fight",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Sketch_Fight.pkg",
+   "size": 2208096
+  },
+  {
+   "name": "Slime Roll",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Slime_Roll.pkg",
+   "size": 403552
+  },
+  {
+   "name": "Snake",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Snake.pkg",
+   "size": 107824
+  },
+  {
+   "name": "Spin Pong",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Spin_Pong.pkg",
+   "size": 10819600
+  },
+  {
+   "name": "Streets of Rage",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Streets_of_Rage.pkg",
+   "size": 333766368
+  },
+  {
+   "name": "Supaplex",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Supaplex.pkg",
+   "title_id": "UP0001-OSPX00001_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 7665472
+  },
+  {
+   "name": "Super Pixel Jumper",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Super_Pixel_Jumper.pkg",
+   "size": 281328
+  },
+  {
+   "name": "Swingball",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Swingball.pkg",
+   "size": 440752
+  },
+  {
+   "name": "Swing Copters",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Swing_Copters.pkg",
+   "title_id": "UP0001-SWINGCOP0_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1865584
+  },
+  {
+   "name": "Tetris EOL",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Tetris_EOL.pkg",
+   "size": 14564160
+  },
+  {
+   "name": "That Other Pong",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/That_Other_Pong.pkg",
+   "size": 463056
+  },
+  {
+   "name": "That Other Space Shooter",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/That_Other_Space_Shooter.pkg",
+   "title_id": "UP0001-TOSC66666_00-0000000000000001",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 12715536
+  },
+  {
+   "name": "They Do Not Die 2",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/They_Do_Not_Die_2.pkg",
+   "size": 821344
+  },
+  {
+   "name": "The Catachthonic",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/The_Catachthonic.pkg",
+   "size": 5439520
+  },
+  {
+   "name": "The Jarred Mind 3",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/The_Jarred_Mind_3.pkg",
+   "size": 1127200
+  },
+  {
+   "name": "The Unmapped Forest",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/The_Unmapped_Forest.pkg",
+   "size": 639856
+  },
+  {
+   "name": "The World Drowns",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/The_World_Drowns.pkg",
+   "title_id": "849573-DROW66666_00-9458264715152536",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 11064816
+  },
+  {
+   "name": "Touhou 95 - Mushroom Kingdom",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Touhou_95_-_Mushroom_Kingdom.pkg",
+   "size": 126089296,
+   "sha256": "52739a73a6ae78482b2b3ce467a867fc8e2b5b9c62ff6a9884f139464839e541"
+  },
+  {
+   "name": "Tron Clone",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Tron_Clone.pkg",
+   "size": 3735056
+  },
+  {
+   "name": "UFO Racer",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/UFO_Racer.pkg",
+   "size": 6121104
+  },
+  {
+   "name": "Ultimate Cross Adventure",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Ultimate_Cross_Adventure.pkg",
+   "size": 56329968,
+   "sha256": "d777dc551ac294416bd7872b53b1f4ccefba28e323ccf1136dda1a1c8540cf41"
+  },
+  {
+   "name": "Untitled Pokemon Project",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Untitled_Pokemon_Project.pkg",
+   "title_id": "UP0001-POCKETMON_00-0000000000000000",
+   "category": "Jogos",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 398784
+  },
+  {
+   "name": "Wall Pong",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Wall_Pong.pkg",
+   "size": 1196864
+  },
+  {
+   "name": "We Are Nowhere",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/We_Are_Nowhere.pkg",
+   "size": 289968
+  },
+  {
+   "name": "Winter End",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/Winter_End.pkg",
+   "size": 517232
+  },
+  {
+   "name": "XvY",
+   "category": "Jogos",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Games.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Games/XvY.pkg",
+   "size": 95509072,
+   "sha256": "1245ddbe4e7221f418a9bfb16e9e14646b6e9e3ce0611cc0e3ed61f2af86bdf9"
+  }
+ ]
+}

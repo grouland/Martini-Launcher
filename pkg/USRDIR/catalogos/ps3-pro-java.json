@@ -1,0 +1,25 @@
+{
+ "files": [
+  {
+   "name": "BluBird",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Java.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Java/BluBird.pkg",
+   "size": 7144016
+  },
+  {
+   "name": "Doom",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Java.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Java/Doom.pkg",
+   "size": 5767760
+  },
+  {
+   "name": "Ukkos Journey",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Java.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Java/Ukkos_Journey.pkg",
+   "size": 83034720
+  }
+ ]
+}

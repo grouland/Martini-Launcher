@@ -11,7 +11,7 @@
 namespace martini {
 
 #define MARTINI_ID "MARTINI00"
-#define MARTINI_VERSAO "1.2.2-beta.1"  // única fonte da versão; a tag da release é "v" mais isto
+#define MARTINI_VERSAO "1.2.2-beta.2"  // única fonte da versão; a tag da release é "v" mais isto
 extern const char kPasta[];   // /dev_hdd0/game/MARTINI00/USRDIR
 
 void IniciarSistema();        // antes de tudo: carrega a biblioteca de disco do console

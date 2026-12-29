@@ -1,0 +1,519 @@
+{
+ "files": [
+  {
+   "name": "4K Gallery v1.01",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/4K_Gallery_v1.01.pkg",
+   "size": 1756225856
+  },
+  {
+   "name": "ABC iView",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/ABC_iView_v1.01.pkg",
+   "title_id": "EP4443-NPEB02205_00-ABC0IVIEW0000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43909360
+  },
+  {
+   "name": "AirPlay",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/AirPlay.pkg",
+   "size": 3906640,
+   "sha256": "a4401af31c6f8c9c25a5fa50ee5b66d4eb76ceae348a305017aab1ee4dd8d3f3"
+  },
+  {
+   "name": "AirVisualizer",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/AirVisualizer.pkg",
+   "size": 3384320,
+   "sha256": "bbb9f8da066de2fab5c3ffe3a5912e82301e42198cefec886dc4c3ccb15f4705"
+  },
+  {
+   "name": "All 4",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/All4_v1.06.pkg",
+   "title_id": "EP4449-NPEB01271_00-CHANNEL404OD0100",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 60035088
+  },
+  {
+   "name": "Amazon Prime Video",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Amazon_Instant_Video_v4.06.pkg",
+   "title_id": "EP4183-NPEB00344_00-LOVEFILMFULL0100",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 57259136
+  },
+  {
+   "name": "AnimeLab",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/AnimeLab_v1.00.pkg",
+   "title_id": "EP8812-NPEB02357_00-WEBMAF00ANIMELAB",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 72212480
+  },
+  {
+   "name": "Bibilabu",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Bibilabu.pkg",
+   "size": 10419104,
+   "sha256": "88787fbeabf6cb0989d7d029b1f88cbe13ad6ae2ab26a6bc7b26f08688119714"
+  },
+  {
+   "name": "Cinépolis",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Cinepolis_v1.04.pkg",
+   "title_id": "UP2191-NPUP31348_00-CINEPOLISKLICPS3",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 46573728
+  },
+  {
+   "name": "ClanTV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/ClanTV_v1.00.pkg",
+   "title_id": "EP4490-NPEB02080_00-WEBMAF0000CLANTV",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43938432
+  },
+  {
+   "name": "Crackle",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Crackle_v2.01.pkg",
+   "title_id": "US0007-NPUP00077_00-CRACKLEPS3TRILIT",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 22855152
+  },
+  {
+   "name": "CrunchyRoll",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Crunchyroll_v1.30.pkg",
+   "title_id": "CUP2074-NPUP10027_00-2012070500000001",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 24282736
+  },
+  {
+   "name": "Crunchyroll v1.30 - EU",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Crunchyroll_v1.30_-_EU.pkg",
+   "size": 24283024
+  },
+  {
+   "name": "Crunchyroll v1.30 - US",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Crunchyroll_v1.30_-_US.pkg",
+   "size": 24282736
+  },
+  {
+   "name": "Dansk Filmskat",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Dansk_Filmskat_v1.01.pkg",
+   "title_id": "EP8811-NPEB02344_00-000DANSKFILMSKAT",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 72062576
+  },
+  {
+   "name": "Danz",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/DAZN_v1.03.pkg",
+   "title_id": "EP8819-NPEB02391_00-PERFORMGROUP2016",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 56816960
+  },
+  {
+   "name": "NFL",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/DirecTV_NFL_v6.01.pkg",
+   "title_id": "UP9002-NPUO00019_00-NFLTVPS3STREAM01",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 126649440
+  },
+  {
+   "name": "EyeCreate v1.01",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/EyeCreate_v1.01.pkg",
+   "size": 9231968
+  },
+  {
+   "name": "Film1",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Film1_v1.00.pkg",
+   "title_id": "EP8820-NPEB02412_00-WEBMAF00PS4FILM1",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 54438528
+  },
+  {
+   "name": "Filmy v1.00",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Filmy_v1.00.pkg",
+   "size": 623859456
+  },
+  {
+   "name": "Foxtel",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Foxtel_Play_v1.01.pkg",
+   "title_id": "EP4480-NPEB02003_00-FOXTELFULLAPP000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 44602128
+  },
+  {
+   "name": "Game One",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/GameOne_v1.00.pkg",
+   "title_id": "EP4455-NPEB01941_00-WEBMAF000GAMEONE",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 39315728
+  },
+  {
+   "name": "HBO",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/HBO_Nordic_v1.11.pkg",
+   "title_id": "EP8806-NPEB02292_00-WEBMAF0HBONORDIC",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 62089792
+  },
+  {
+   "name": "Hulu",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Hulu_v2.30.pkg",
+   "title_id": "UT0008-NPUP00046_00-2010101201639300",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 48642592
+  },
+  {
+   "name": "iHeart",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/iHeart_Radio_v1.03.pkg",
+   "title_id": "UP2207-NPUP31352_00-IHEARTRADIOAPP15",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43802144
+  },
+  {
+   "name": "iPla",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/iPLA_v1.00.pkg",
+   "title_id": "EP4451-NPEB00703_00-PL000000FULL0100",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 102400
+  },
+  {
+   "name": "JellyFin",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/JellyFin.pkg",
+   "size": 5559232,
+   "sha256": "c695a98f3a114ec7352ab2f52b01ac0a78b61360ab612a0701eb1bdff7ca5c45"
+  },
+  {
+   "name": "Maxdome",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Maxdome_v1.01.pkg",
+   "title_id": "EP4374-NPEB01192_00-MAXDOMEFULLAPP006",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 35381728
+  },
+  {
+   "name": "MEO",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/MEO_VideoClube_v1.01.pkg",
+   "title_id": "EP4428-NPEB01906_00-WEBMAF00000MEOGO",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 39088704
+  },
+  {
+   "name": "Min Bio",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/MinBio_v1.00.pkg",
+   "title_id": "EP8811-NPEB02345_00-WEBMAF0000MINBIO",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 70342432
+  },
+  {
+   "name": "MLB.TV®",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/MLB_TV_v2.95.pkg",
+   "title_id": "UP0181-NPUP31353_00-MLBTVPS3US000001",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 18785008
+  },
+  {
+   "name": "Monochrome Music Player",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Monochrome_Music_Player.pkg",
+   "size": 334192,
+   "sha256": "adbce9f5e23bcb00dd88d2cb97d44d52be570f216e042b0edac35e342e6bdbb4"
+  },
+  {
+   "name": "Movian",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Movian.pkg",
+   "size": 9585104,
+   "sha256": "29c06c623b2846d1e9b5717df08397b9c077a90d242d33086bdff557d638e93f"
+  },
+  {
+   "name": "Mubi",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/MUBI_v1.01.pkg",
+   "title_id": "EP4164-NPEB02149_00-WEBMAF000000MUBI",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43009232
+  },
+  {
+   "name": "Multiplayer.it",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Multiplayer_It_v1.01.pkg",
+   "title_id": "EP4462-NPEB01990_00-WEBMAF00000MULTI",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43057760
+  },
+  {
+   "name": "Nami",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Nami.pkg",
+   "size": 3813264,
+   "sha256": "5473e1e5e60db00ee2d9b314d35353b4a05bb6fd05030aa8d10b66e1757a91cc"
+  },
+  {
+   "name": "Netflix",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Netflix_v2.36.pkg",
+   "title_id": "UT0007-NPUP00030_00-NETFLIXRIGEL01NA",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 32601792
+  },
+  {
+   "name": "NRK Super",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/NRK_Super_v1.02.pkg",
+   "title_id": "EP4509-NPEB02136_00-WEBMAF00NRKSUPER",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 52961568
+  },
+  {
+   "name": "NRK TV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/NRK_TV_v1.02.pkg",
+   "title_id": "EP4509-NPEB02137_00-WEBMAF00000NRKTV",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 53221648
+  },
+  {
+   "name": "Pathé Thuis",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Pathe_Thuis_v1.00.pkg",
+   "title_id": "EP4466-NPEB01974_00-WEBMAF00000PATHE",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 54302736
+  },
+  {
+   "name": "PlayTV v2.04",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/PlayTV_v2.04.pkg",
+   "size": 91919920
+  },
+  {
+   "name": "Play Memories Studio v2.11",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Play_Memories_Studio_v2.11.pkg",
+   "size": 1099076736
+  },
+  {
+   "name": "Play Memories v1.20",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Play_Memories_v1.20.pkg",
+   "size": 26905632
+  },
+  {
+   "name": "Plex",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Plex_v1.01.pkg",
+   "title_id": "EP4544-NPEB02214_00-WEBMAF000000PLEX",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 52681200
+  },
+  {
+   "name": "Radio Garden",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Radio_Garden.pkg",
+   "size": 18274432,
+   "sha256": "5d446830e27475fb870b80c59264a3d59be3e8de0ea8e512b06c35c9de42df91"
+  },
+  {
+   "name": "Rakuten TV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Rakuten_v1.02.pkg",
+   "title_id": "EP4410-NPEB01813_00-WUAKI0FULL000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 38383632
+  },
+  {
+   "name": "Red Bull TV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/RedBull_v1.00.pkg",
+   "title_id": "EP8842-NPEB02455_00-GREDBULLTV000001",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 16950256
+  },
+  {
+   "name": "RTBT v1.00",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/RTBT_v1.00.pkg",
+   "size": 34081968
+  },
+  {
+   "name": "Spotify Connect Receiver",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Spotify_Connect_Receiver.pkg",
+   "size": 4131040,
+   "sha256": "b4e2594b4895a7522d31be22e9b037b3f623c8639902980f720027b2354135ad"
+  },
+  {
+   "name": "Spotify",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Spotify_v1.22.pkg",
+   "title_id": "EP4950-NPEB02222_00-SPOTIFY0FULL0000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 44619184
+  },
+  {
+   "name": "Stan",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Stan_v1.00.pkg",
+   "title_id": "EP8814-NPEB02362_00-WEBMAF000000STAN",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 85056176
+  },
+  {
+   "name": "Torne v4.50",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Torne_v4.50.pkg",
+   "size": 220226112
+  },
+  {
+   "name": "Tubi TV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Tubi_TV_v1.02.pkg",
+   "title_id": "UP8834-NPUP31377_00-TUBITVPS30000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 53336064
+  },
+  {
+   "name": "TV2 Sumo v1.02",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/TV2_Sumo_v1.02.pkg",
+   "size": 72615664
+  },
+  {
+   "name": "TV3",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/TV3_v1.01.pkg",
+   "title_id": "EP4516-NPEB02166_00-WEBMAF0000000TV33",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 44380560
+  },
+  {
+   "name": "Twitch",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Twitch_v1.07.pkg",
+   "title_id": "EP8816-NPEB02359_00-GTWITCHXXX000001",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 10346128
+  },
+  {
+   "name": "Vevo",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Vevo_v1.00.pkg",
+   "title_id": "EP4547-NPEB02212_00-WEBMAF000000VEVO",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 43915440
+  },
+  {
+   "name": "ViaPlay v1.02",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/ViaPlay_v1.02.pkg",
+   "size": 31181712
+  },
+  {
+   "name": "Visualizer v1.00",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Visualizer_v1.00.pkg",
+   "size": 10290704
+  },
+  {
+   "name": "VUDU™ Movie Service",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Vudu_v2.01.pkg",
+   "title_id": "UT0015-NPUP00047_00-VUDU000000065977",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 13776448
+  },
+  {
+   "name": "XVideos Gay",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/XVideos_Gay_v1.00.pkg",
+   "title_id": "PS3CFW-XVIDEOSGA_00-0000000000000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1869472
+  },
+  {
+   "name": "XVideos Lesbian",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/XVideos_Lesbian_v1.00.pkg",
+   "title_id": "PS3CFW-XVIDEOSLB_00-0000000000000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 1856672
+  },
+  {
+   "name": "XVideos Straight",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/XVideos_Straight_v1.00.pkg",
+   "title_id": "PS3CFW-XVIDEOSHT_00-0000000000000000",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 2183552
+  },
+  {
+   "name": "YoPlayer",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Multimedia.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/YoPlayer.pkg",
+   "size": 1362384,
+   "sha256": "92d2938002c28c1488d6114588251c8d17be29a91cb67a5dbbb06ae683eb4ff2"
+  },
+  {
+   "name": "YouTube",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/Youtube_v3.03.pkg",
+   "title_id": "EP4381-NPEB01229_00-YOUTUBE000000001",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 51347264
+  },
+  {
+   "name": "YuppTV",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Multimedia/YuppTV_v1.02.pkg",
+   "title_id": "EP8810-NPEB02350_00-WEBMAF0000YUPPTV",
+   "category": "Utilitários",
+   "description": "Pacote listado pelo PS3-Pro/Stores; arquivos adicionais podem ser necessários, conforme o autor.",
+   "size": 73283360
+  }
+ ]
+}

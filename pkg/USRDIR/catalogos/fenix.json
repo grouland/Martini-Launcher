@@ -1,0 +1,13 @@
+{
+ "files": [
+  {
+   "name": "Instalador FenixStore",
+   "url": "https://github.com/rhntn/FenixStore/releases/download/01.08.59/Fenix-Store-PS3-01.08.59.pkg",
+   "category": "Instaladores de lojas",
+   "version": "01.08.59",
+   "description": "O catálogo Fenix usa o formato binário FENCAT01, ainda sem suporte no Martini. A integração está pendente.",
+   "size": 10013920,
+   "sha256": "db9a86dd3cd5cd3ef1c5b9a86ed956bc4ff2eebef66ce560245a4df8e88890dd"
+  }
+ ]
+}

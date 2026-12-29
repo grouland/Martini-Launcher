@@ -34,9 +34,9 @@
 
 O pendrive só é preciso na primeira vez. Depois, o Martini se atualiza sozinho pela internet.
 
-Nas pré-releases com o download adicional `MartiniLauncher-interno.pkg`, esse pacote traz listas extras para testar as lojas e usa
-uma configuração separada, `config-interno.json`. Ele ocupa o mesmo lugar do Martini: instale um dos dois pacotes.
-O atualizador usa `MartiniLauncher.pkg`, o pacote padrão; o perfil interno é instalado manualmente.
+A pré-release **1.2.2-beta.2** traz as listas extras de teste no único arquivo `MartiniLauncher.pkg`.
+Quem já usa o Martini pode recebê-la pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
+**Procurar atualização**. A atualização mantém os ajustes, as lojas cadastradas, os favoritos e os downloads atuais, e acrescenta as novas lojas.
 
 ## Martini como tela inicial
 
@@ -163,6 +163,10 @@ Ajustes → Lojas que têm a opção "Mostrar em Jogos e Portados".
 
 - **Ports de jogos:** 22 pacotes, do GitHub dos autores, com o que falta copiar escrito em português.
 - **Homebrew Catalog** e **Crossflow:** perto de 200 itens cada um, atualizados pela internet pelos autores dessas listas. O Martini não escolhe nem confere o que entra nelas.
+- **Listas de teste da beta.2:** NoPayStation (jogos, DLCs, demos, temas e avatares de PS3) e PS3-Pro (instaladores de lojas, jogos homebrew,
+  ports, emuladores, aplicativos e outras seções). As cópias das listas já vêm no pacote para consulta sem internet; os arquivos são baixados quando você os escolhe.
+- **FenixStore:** somente o instalador da loja. O catálogo de jogos usa um formato ainda sem suporte no Martini.
+- **Lumos e Eclipse:** aparecem como pendentes, com o motivo ao abrir. A Lumos exige uma credencial privada indisponível; não há catálogo público verificável da Eclipse.
 
 Pacotes que podem trocar arquivos do sistema do PS3 pedem confirmação antes. Para tirar uma loja, vá em Ajustes → Lojas.
 

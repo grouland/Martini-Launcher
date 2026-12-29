@@ -1,0 +1,182 @@
+{
+ "files": [
+  {
+   "name": "Aero-Cross - Trial",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Aero-Cross_-_Trial.pkg",
+   "size": 424753792,
+   "sha256": "95ffb21ffb4b8b40ac85b70d925c7ab6b004680a0c825cbbb9b778fa52d57342"
+  },
+  {
+   "name": "Big Duck Sample",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Big_Duck_Sample.pkg",
+   "size": 54307216
+  },
+  {
+   "name": "Brawl",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Brawl.pkg",
+   "size": 38553120
+  },
+  {
+   "name": "Brooklyn Stories - Demo",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Brooklyn_Stories_-_Demo.pkg",
+   "size": 599584192,
+   "sha256": "6bf6b66703252db431ff476c50add6cf35cb099a01d1c23a5e04cb7ebe862bd2"
+  },
+  {
+   "name": "Dancing Eyes",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Dancing_Eyes.pkg",
+   "size": 655714208
+  },
+  {
+   "name": "Elveon",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Elveon.pkg",
+   "size": 1488075936
+  },
+  {
+   "name": "Gangland",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Gangland.pkg",
+   "size": 206021728,
+   "sha256": "92885f44bc612b7592edaa7de4c0079894c8c11d710d412ba8bd2f988d35737e"
+  },
+  {
+   "name": "Grimm",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Grimm.pkg",
+   "size": 148812672,
+   "sha256": "050bdc84756312603b426fba3de23d48f04f4066b811fa0b5021b4254f1a9305"
+  },
+  {
+   "name": "Hummer - Dirt Experience",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Hummer_-_Dirt_Experience.pkg",
+   "size": 304499600,
+   "sha256": "32a7f1d5c3729c0bec5474af112534cf2490e4573d9ec21be43c51c59dae7e0c"
+  },
+  {
+   "name": "LittleBigPlanet Hub",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/LittleBigPlanet_Hub.pkg",
+   "size": 1905543520
+  },
+  {
+   "name": "Paragons",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Paragons.pkg",
+   "size": 153479328
+  },
+  {
+   "name": "Pensionables",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Pensionables.pkg",
+   "size": 118921632
+  },
+  {
+   "name": "Pinball Reality",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Pinball_Reality.pkg",
+   "size": 224448288
+  },
+  {
+   "name": "Pirates",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Pirates.pkg",
+   "size": 466379856
+  },
+  {
+   "name": "Post Mortem",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Post_Mortem.pkg",
+   "size": 974928032
+  },
+  {
+   "name": "Ridge Racer - Driftopia",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Ridge_Racer_-_Driftopia.pkg",
+   "size": 856132112,
+   "sha256": "9312bb8845472faf28deb016977471efce8b08d1ab78e6d996d8347df5d9750c"
+  },
+  {
+   "name": "Taxi - A Road Trip",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Taxi_-_A_Road_Trip.pkg",
+   "size": 17395296
+  },
+  {
+   "name": "TSX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/TSX.pkg",
+   "size": 307379280
+  },
+  {
+   "name": "Unstoppable Speed Smash",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Unstoppable_Speed_Smash.pkg",
+   "size": 267633728
+  },
+  {
+   "name": "Until Dawn - Demo",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Until_Dawn_-_Demo.pkg",
+   "size": 1374114496
+  },
+  {
+   "name": "Vectoron",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Vectoron.pkg",
+   "size": 22775520,
+   "sha256": "e3fab84ad0b86c38aa1603c9a2b67109d623597cc265ad3729d75541248176c6"
+  },
+  {
+   "name": "Vicious Engine 2 - Demo",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Vicious_Engine_2_-_Demo.pkg",
+   "size": 178178976,
+   "sha256": "3a220b497a23ffb493dad0474d8777425a2b86e67ccb00d59e3049b736f1370a"
+  },
+  {
+   "name": "Wonderbook - Hansel and Gretel",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Wonderbook_-_Hansel_and_Gretel.pkg",
+   "size": 1482497792,
+   "sha256": "807d44d4399ea9fa91658ed44bb821de975ea6b8a98d5e97ad25f1c5a8465130"
+  },
+  {
+   "name": "Wonderbook - Toy Story",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Unreleased.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Unreleased/Wonderbook_-_Toy_Story.pkg",
+   "size": 838025168,
+   "sha256": "07bc16d2907b94f175f1fdd08db811a066ea874f8fc33923baf6c31a1c01760c"
+  }
+ ]
+}

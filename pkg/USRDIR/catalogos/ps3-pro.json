@@ -1,0 +1,557 @@
+{
+ "files": [
+  {
+   "name": "Alex Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Alex_Store.pkg",
+   "title_id": "UP0003-ALEXSTORE_00-COMUNIDADGAMERSS",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 50002688
+  },
+  {
+   "name": "Alvn Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Alvn_Store.pkg",
+   "title_id": "TA9000-ALVNSTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 136621616
+  },
+  {
+   "name": "Black Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Black_Store.pkg",
+   "title_id": "TA9000-BLACK0STR_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 132446496
+  },
+  {
+   "name": "BR Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/BR_Store.pkg",
+   "size": 4330080
+  },
+  {
+   "name": "Bud Spencer Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Bud_Spencer_Store.pkg",
+   "title_id": "UP0100-BUDSPENCE_00-DIEGO18SN000ZMOD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 1639520
+  },
+  {
+   "name": "Carlos Tuga Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Carlos_Tuga_Store.pkg",
+   "title_id": "CUSTOM-TUGASTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 116768976
+  },
+  {
+   "name": "Chrooma Basic Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Chrooma_Basic_Store.pkg",
+   "size": 6486352
+  },
+  {
+   "name": "Darking Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Darking_Store.pkg",
+   "title_id": "4PATCH-DARKINGYT_00-0000111122223333",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 137187536
+  },
+  {
+   "name": "Dark Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Dark_Store.pkg",
+   "title_id": "CUSTOM-DARKSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 112665280
+  },
+  {
+   "name": "Death Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Death_Store.pkg",
+   "title_id": "TA9000-DEATHSTOR_00-DEATHSTOREDEVSTM",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 19876496
+  },
+  {
+   "name": "Dream Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Dream_Store.pkg",
+   "size": 94689904
+  },
+  {
+   "name": "Duck Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Duck_Store.pkg",
+   "title_id": "CUSTOM-DUCKSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 261967424
+  },
+  {
+   "name": "Duke Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Duke_Store.pkg",
+   "title_id": "UP0100-DUKESTORE_00-PINK1000DEVIL303",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 61092352
+  },
+  {
+   "name": "Erne Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Erne_Store.pkg",
+   "title_id": "TA9000-ERNESTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 191680944
+  },
+  {
+   "name": "Flix Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Flix_Store.pkg",
+   "title_id": "CUSTOM-FLIXSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 4361296
+  },
+  {
+   "name": "Free Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Free_Store.pkg",
+   "title_id": "TA9000-HANTOOLSA_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 20782512
+  },
+  {
+   "name": "Fury Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Fury_Store.pkg",
+   "title_id": "CUSTOM-FURYSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 50561744
+  },
+  {
+   "name": "Gamers Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Gamers_Store.pkg",
+   "title_id": "TA9000-GAMESTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 201179760
+  },
+  {
+   "name": "Game Over Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Game_Over_Store.pkg",
+   "size": 433650704
+  },
+  {
+   "name": "Ghost Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Ghost_Store.pkg",
+   "title_id": "CUSTOM-GHOSTSHOP_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 115550192
+  },
+  {
+   "name": "Gladiadores Blog",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Gladiadores_Blog.pkg",
+   "size": 3013376
+  },
+  {
+   "name": "Han Stuff™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Han_Stuff_Store.pkg",
+   "title_id": "000000-HANXMBA05_00-0000000HANXMBA05",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 252167264
+  },
+  {
+   "name": "Hen Toolbox Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Hen_Toolbox_Store.pkg",
+   "size": 170295360
+  },
+  {
+   "name": "Hen Tool Shop™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Hen_Tool_Shop_Store.pkg",
+   "title_id": "LATEST-HENTOSHOP_00-DIEGO18SN0000PSX",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 71717984
+  },
+  {
+   "name": "InfoTec Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/InfoTec_Store.pkg",
+   "title_id": "TA9000-INFOTECST_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 224842112
+  },
+  {
+   "name": "Jars Games Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Jars_Games_Store.pkg",
+   "title_id": "2PATCH-JARSGAMES_00-JARSGAMES0000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 347231472
+  },
+  {
+   "name": "JRK Games Blog™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/JRK_Games_Blog.pkg",
+   "title_id": "CUSTOM-JRKGABLOG_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 5652464
+  },
+  {
+   "name": "JXL Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/JXL_Store.pkg",
+   "title_id": "CUSTOM-JTSMODDER_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 123631200
+  },
+  {
+   "name": "JYMS Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/JYMS_Store.pkg",
+   "title_id": "CUSTOM-JYMSSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 185760608
+  },
+  {
+   "name": "Kat Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Kat_Store.pkg",
+   "title_id": "TA9000-KATSTORES_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 58082144
+  },
+  {
+   "name": "Kiko Retro Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Kiko_Retro_Store.pkg",
+   "title_id": "CUSTOM-KIKOSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 8089488
+  },
+  {
+   "name": "Koopa Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Koopa_Store.pkg",
+   "title_id": "CUSTOM-KOPASTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 192401360
+  },
+  {
+   "name": "LR Store™ Free",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/LR_Store_-_Free.pkg",
+   "title_id": "CUSTOM-LOJALRFRE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 66926736
+  },
+  {
+   "name": "LR Store - Premium",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/LR_Store_-_Premium.pkg",
+   "size": 110584240,
+   "sha256": "30045fb82450658cfaa20a5b8f43561cdb3e6078b1f27835c74bf6561314564b"
+  },
+  {
+   "name": "Maxi Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Maxi_Store.pkg",
+   "title_id": "TA9000-MAXISTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 207746640
+  },
+  {
+   "name": "Max Play Games Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Max_Play_Games_Store.pkg",
+   "title_id": "CUSTOM-MAXPGAMES_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 80156864
+  },
+  {
+   "name": "Michel Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Michel_Store.pkg",
+   "size": 254864
+  },
+  {
+   "name": "Modz Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Modz_Store.pkg",
+   "title_id": "CUSTOM-MODZSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 8514736
+  },
+  {
+   "name": "Monterxto Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Monterxto_Store.pkg",
+   "title_id": "CFWPS3-MONTERXTO_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 58142880
+  },
+  {
+   "name": "Ninja Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Ninja_Store.pkg",
+   "title_id": "CUSTOM-NINJASTOR_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 66779120
+  },
+  {
+   "name": "Online Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Online_Store.pkg",
+   "size": 19187728
+  },
+  {
+   "name": "PKGi Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/PKGi_Store.pkg",
+   "title_id": "UP0001-NP00PKGI3_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 13442912,
+   "sha256": "189abc1a756e474f61ccf4e421b25ae85c3ef11cdb26569fc2a480b6318fdc28"
+  },
+  {
+   "name": "Prada Blog",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Prada_Blog.pkg",
+   "size": 58368
+  },
+  {
+   "name": "PS3 HEN Games Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/PS3HEN_Games_Store.pkg",
+   "title_id": "CUSTOM-PS3HGAMES_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 182644256
+  },
+  {
+   "name": "PSArchive Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/PSArchive_Store.pkg",
+   "title_id": "CUSTOM-PSARCHIVE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 2338496
+  },
+  {
+   "name": "Retro Box Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Retro_Box_Store.pkg",
+   "size": 820528656
+  },
+  {
+   "name": "Retro Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Retro_Store.pkg",
+   "title_id": "TA9000-RETROSTOR_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 11421728
+  },
+  {
+   "name": "Sallayin Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Sallayin_Store.pkg",
+   "title_id": "CFWPS3-SALLAYINS_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 109475744
+  },
+  {
+   "name": "Sandro Store - Premium",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Sandro_Store_-_Premium.pkg",
+   "size": 743725408
+  },
+  {
+   "name": "SG4YS Tools Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/SG4Y_Tools_Store.pkg",
+   "title_id": "TA9000-SG4YTOOLS_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 4844624
+  },
+  {
+   "name": "Shadow Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Shadow_Store.pkg",
+   "title_id": "TA9000-SHADOWSTR_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 30991632
+  },
+  {
+   "name": "Soccer Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Soccer_Store.pkg",
+   "title_id": "CUSTOM-SOCCERPS3_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 6666544
+  },
+  {
+   "name": "Solid Gold Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Solid_Gold_Store.pkg",
+   "size": 132691680
+  },
+  {
+   "name": "Sr. G Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/SrG_Store.pkg",
+   "title_id": "CUSTOM-TSRGSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 33126976
+  },
+  {
+   "name": "TCXS Project™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/TCXS_Project_Store.pkg",
+   "title_id": "TA9000-HENBSTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 8575744
+  },
+  {
+   "name": "Thanos Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Thanos_Store.pkg",
+   "title_id": "UP0100-ZMODOOLBX_00-PINK1000DEVIL303",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 25654768
+  },
+  {
+   "name": "The Latin Shop™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/The_Latin_Shop_Store.pkg",
+   "title_id": "TA9000-TLSPKGPS3_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 30784016
+  },
+  {
+   "name": "TKDor Modder Blog™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/TKDOR_Modder_Blog.pkg",
+   "title_id": "CUSTOM-TKDORBLOG_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 4565296
+  },
+  {
+   "name": "TKDor Modder Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/TKDor_Modder_Store.pkg",
+   "size": 96111280
+  },
+  {
+   "name": "TKDor Modder Store - Restore",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/TKDor_Modder_Store_-_Restore.pkg",
+   "size": 96226880
+  },
+  {
+   "name": "Tojjo Games Blog™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Tojjo_Games_Blog.pkg",
+   "title_id": "CUSTOM-TOJJOBLOG_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 4598896
+  },
+  {
+   "name": "UniPlay Games Store™ Free",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/UniPlay_Games_Store_-_Free.pkg",
+   "title_id": "TA9000-UNIPLAYME_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 42480848
+  },
+  {
+   "name": "UniPlay Games Store - Premium",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/UniPlay_Games_Store_-_Premium.pkg",
+   "size": 51704320
+  },
+  {
+   "name": "Video Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Video_Store.pkg",
+   "title_id": "CUSTOM-VIDESTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 282295952
+  },
+  {
+   "name": "Web Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Web_Store.pkg",
+   "title_id": "CUSTOM-WEBSTOREC_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 175639568
+  },
+  {
+   "name": "Wiki Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Wiki_Store.pkg",
+   "title_id": "TA9000-WIKISTORE_00-GLORYOFBRUNESTUD",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 198802880
+  },
+  {
+   "name": "You Game Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/You_Game_Store.pkg",
+   "title_id": "CUSTOM-YOUGSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 299969872
+  },
+  {
+   "name": "Yukio Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Yukio_Store.pkg",
+   "title_id": "CUSTOM-YGYOSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 278450832
+  },
+  {
+   "name": "ZeBR Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/ZeBR_Store.pkg",
+   "title_id": "CUSTOM-ZEBRSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 26436672
+  },
+  {
+   "name": "ZeyFox Store",
+   "category": "Instaladores de lojas",
+   "description": "Pacote publicado por PS3-Pro/Stores, seção Stores.",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/ZeyFox_Store.pkg",
+   "size": 66217824
+  },
+  {
+   "name": "Zuko Store™",
+   "url": "https://github.com/PS3-Pro/Stores/releases/download/Stores/Zuko_Store.pkg",
+   "title_id": "CUSTOM-ZUKOSTORE_00-0000000000000000",
+   "category": "Instaladores de lojas",
+   "description": "Instalador listado pelo PS3-Pro/Stores. O catálogo de jogos pertence ao aplicativo instalado.",
+   "size": 230483408
+  }
+ ]
+}

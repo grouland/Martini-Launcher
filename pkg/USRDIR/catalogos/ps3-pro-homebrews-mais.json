@@ -1,0 +1,781 @@
+{
+ "files": [
+  {
+   "name": "Acid Store",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Acid_Store.pkg",
+   "size": 10915936,
+   "sha256": "5ae5489c9f3ca91fa37440176924d09ddec396cdeedda4daa1e56fdb5c46dcc0"
+  },
+  {
+   "name": "AirPlay",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/AirPlay.pkg",
+   "size": 3906640,
+   "sha256": "a4401af31c6f8c9c25a5fa50ee5b66d4eb76ceae348a305017aab1ee4dd8d3f3"
+  },
+  {
+   "name": "ANSi View",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/ANSi_View.pkg",
+   "size": 4356032
+  },
+  {
+   "name": "Apollo",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Apollo.pkg",
+   "size": 6256160,
+   "sha256": "adae4a71f08b1c2c8e16924ca27dce79a15453d28f19dfc9e16c04d1bad9e9af"
+  },
+  {
+   "name": "Application Controller",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Application_Controller.pkg",
+   "size": 337664
+  },
+  {
+   "name": "ArchiveFlow",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/ArchiveFlow.pkg",
+   "size": 9729600,
+   "sha256": "fc113711bf7775bbf0ec9322fb95dfb3475b147352a3acb5789708165343c173"
+  },
+  {
+   "name": "Artemis",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Artemis.pkg",
+   "size": 7219376
+  },
+  {
+   "name": "Artemis - webMAN",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Artemis_-_webMAN.pkg",
+   "size": 6746320
+  },
+  {
+   "name": "Avatar Chat",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Avatar_Chat.pkg",
+   "size": 933104,
+   "sha256": "57e85bd7c3da249548847222308822aa7e7ed837bbc985389ad87afc64a17b3f"
+  },
+  {
+   "name": "CCAPI",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/CCAPI.pkg",
+   "size": 366416
+  },
+  {
+   "name": "CDG Player",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/CDG_Player.pkg",
+   "size": 320992
+  },
+  {
+   "name": "Cellmark",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Cellmark.pkg",
+   "size": 423536,
+   "sha256": "6f47644b7d3d9ef3f550e7317dc79279957c98e5642fe4442155d2cd5aaa8dd8"
+  },
+  {
+   "name": "Cellmark - DECR",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Cellmark_-_DECR.pkg",
+   "size": 454576,
+   "sha256": "b9f9a16b287419c5d42f78a7c6d5707d2da4d4054d77ce6f715f2e17fa6eb376"
+  },
+  {
+   "name": "CELL - Social Media",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/CELL_-_Social_Media.pkg",
+   "size": 10767952,
+   "sha256": "c29af910b170e691da3cf338953182ad09f334c3cec7fb4c7897632fd199c485"
+  },
+  {
+   "name": "Cell Stream",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Cell_Stream.pkg",
+   "size": 480928,
+   "sha256": "73ad69cf264e432bf87bc9cbfafbfcf53e1b77f5d3de5a3f3fcf036336d0b114"
+  },
+  {
+   "name": "Chiaki-ng",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Chiaki-ng.pkg",
+   "size": 1073312,
+   "sha256": "7419eebe4d9b841ff0470e45b4aede838b2640d421dd4ae6f47c17664a652161"
+  },
+  {
+   "name": "Couch",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Couch.pkg",
+   "size": 452512,
+   "sha256": "3a7cf0cabb8c16b12eb7ff9d3c794ccdf769ed672f2a29fb65cd1fbc4ca0a4bb"
+  },
+  {
+   "name": "CRTube",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/CRTube.pkg",
+   "size": 1539344,
+   "sha256": "6aff863c0d52d799dab195a8463ba770dd01d7b70827035911a927b6241a946e"
+  },
+  {
+   "name": "DeepPlay",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/DeepPlay.pkg",
+   "size": 30445952,
+   "sha256": "357146801c5e71b0bf21d8e9cc6f05ba9e8018a686257c27b73fe8be22f1c32d"
+  },
+  {
+   "name": "DreamShelf",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/DreamShelf.pkg",
+   "size": 1198192,
+   "sha256": "f0aea971229bd34075d682f38fb8a31d806a39a3a1c06fc54aeefecc13b324eb"
+  },
+  {
+   "name": "Duck Sample",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Duck_Sample.pkg",
+   "size": 823408
+  },
+  {
+   "name": "DUCO Miner",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/DUCO_Miner.pkg",
+   "size": 878336,
+   "sha256": "780e2699be1596f565ad97c0ab04500eae65ff7bc067480a5a52e38d56ccbac4"
+  },
+  {
+   "name": "EonSurf",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/EonSurf.pkg",
+   "size": 2926704,
+   "sha256": "e838b2bcf3788cb56399a04ebbaf6e7411f0bc0962332dc23ad9121b7088b2a7"
+  },
+  {
+   "name": "Extended Download Plugin CFW",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Extended_Download_Plugin_CFW.pkg",
+   "size": 925200
+  },
+  {
+   "name": "Extended Download Plugin HFW",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Extended_Download_Plugin_HFW.pkg",
+   "size": 121904
+  },
+  {
+   "name": "EzDNS",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/EzDNS.pkg",
+   "size": 435904,
+   "sha256": "4664433e3fd3563ca3ad642f3a98db7cc500e1d417bd1c4a98549bbf9a99b1de"
+  },
+  {
+   "name": "EzRemote Client",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/EzRemote_Client.pkg",
+   "size": 26301936,
+   "sha256": "db2e0a72dbfd86039575912932e430a30703fd379cfd2e4f0da7ebdf2751d0bb"
+  },
+  {
+   "name": "Fan Control Utility",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Fan_Control_Utility.pkg",
+   "size": 130096,
+   "sha256": "df0e2759d44653fde75493f1935ac9a1bad03dc5f94f0c68e0075d634e760249"
+  },
+  {
+   "name": "File Manager",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/File_Manager.pkg",
+   "size": 834320,
+   "sha256": "f099fe0efe8a5d10d29c32eef72fc4190d6e7765ea705ad33d77618ab06946c3"
+  },
+  {
+   "name": "File ManagerZ",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/File_ManagerZ.pkg",
+   "size": 12630816
+  },
+  {
+   "name": "FPS Unlocker",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/FPS_Unlocker.pkg",
+   "size": 19224288,
+   "sha256": "53c510db4e75553d80782da53b9d7f117424904fb348615a850adcb86262392e"
+  },
+  {
+   "name": "FTP Server",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/FTP_Server.pkg",
+   "size": 623376
+  },
+  {
+   "name": "Gamepad Test",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Gamepad_Test.pkg",
+   "size": 437104
+  },
+  {
+   "name": "Game Cover Pack",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Game_Cover_Pack.pkg",
+   "size": 1079600976,
+   "sha256": "254cf23fa42020da798cb82aee069972f44d12d22fb332452b2356dcb10ddb82"
+  },
+  {
+   "name": "Game Data Tool",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Game_Data_Tool.pkg",
+   "size": 205424
+  },
+  {
+   "name": "Game Sonic Manager",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Game_Sonic_Manager.pkg",
+   "size": 2777952
+  },
+  {
+   "name": "Google Cloud Storage",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Google_Cloud_Storage.pkg",
+   "size": 2349648
+  },
+  {
+   "name": "Gr33n",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Gr33n.pkg",
+   "size": 5271456,
+   "sha256": "afd25877290e98bcafe3f08bd2315fbfe7062ebde2e5cf8c0ac3491c3b67af55"
+  },
+  {
+   "name": "HDD Atlas",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/HDD_Atlas.pkg",
+   "size": 13528864,
+   "sha256": "81ed27568ed50c797074d02cf38f41c5eadcf413785b08661cf67ab134ed369b"
+  },
+  {
+   "name": "HDD Reserved Space Unlocker",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/HDD_Reserved_Space_Unlocker.pkg",
+   "size": 102400
+  },
+  {
+   "name": "Headset Companion App",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Headset_Companion_App.pkg",
+   "size": 37231456
+  },
+  {
+   "name": "HomeTidy",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/HomeTidy.pkg",
+   "size": 1504880,
+   "sha256": "adf91b2ea89510a1d1f90c7ea85e92da503e144b16d2c71752197411b8f79a51"
+  },
+  {
+   "name": "IDPSet",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/IDPSet.pkg",
+   "size": 549312
+  },
+  {
+   "name": "irisMAN",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/irisMAN.pkg",
+   "size": 25537280
+  },
+  {
+   "name": "ManaGunZ",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/ManaGunZ.pkg",
+   "size": 17287120
+  },
+  {
+   "name": "Moonlight",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Moonlight.pkg",
+   "size": 1053632,
+   "sha256": "1f05b6cf0dd08cefd0b32a27119a2967a93cc899e77f9ccca4eaff63475eee8a"
+  },
+  {
+   "name": "Movian",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Movian.pkg",
+   "size": 9585104,
+   "sha256": "29c06c623b2846d1e9b5717df08397b9c077a90d242d33086bdff557d638e93f"
+  },
+  {
+   "name": "multiMAN",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/multiMAN.pkg",
+   "size": 91072416
+  },
+  {
+   "name": "multiMAN Animated Backgrounds",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/multiMAN_Animated_Backgrounds.pkg",
+   "size": 71147008
+  },
+  {
+   "name": "multiMAN Animated Waves",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/multiMAN_Animated_Waves.pkg",
+   "size": 228526144
+  },
+  {
+   "name": "multiMAN Theme Pack",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/multiMAN_Theme_Pack.pkg",
+   "size": 1851191200
+  },
+  {
+   "name": "Notice",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Notice.pkg",
+   "size": 416
+  },
+  {
+   "name": "Orbit Chat",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Orbit_Chat.pkg",
+   "size": 1710416,
+   "sha256": "255abffca79e7095846914c302240f783757950d2ed891b690a27f8d52120792"
+  },
+  {
+   "name": "OtherOS",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/OtherOS.pkg",
+   "size": 157536
+  },
+  {
+   "name": "PKG Roms Launcher",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PKG_Roms_Launcher.pkg",
+   "size": 1003344
+  },
+  {
+   "name": "PlayStation Home SDAT Dumper",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PlayStation_Home_SDAT_Dumper.pkg",
+   "size": 8009792
+  },
+  {
+   "name": "PlayStation Mirroring",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PlayStation_Mirroring.pkg",
+   "size": 70137728
+  },
+  {
+   "name": "PlayStation Streaming",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PlayStation_Streaming.pkg",
+   "size": 70139968
+  },
+  {
+   "name": "PrepISO",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PrepISO.pkg",
+   "size": 889360
+  },
+  {
+   "name": "PS1 LibCrypt Subchannel Data Pack",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS1_LibCrypt_Subchannel_Data_Pack.pkg",
+   "size": 125152
+  },
+  {
+   "name": "PS2 Classics Manager",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS2_Classics_Manager.pkg",
+   "size": 24990528
+  },
+  {
+   "name": "PS2 Classics Placeholder",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS2_Classics_Placeholder.pkg",
+   "size": 156064
+  },
+  {
+   "name": "PS2 Configuration Database",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS2_Configuration_Database.pkg",
+   "size": 107279424
+  },
+  {
+   "name": "PS2 Save Manager",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS2_Save_Manager.pkg",
+   "size": 3254256,
+   "sha256": "e63229a5ec57c0add3e11495b46ba8ddc8ffd06f85bf19c376e8c1ff2ffd3336"
+  },
+  {
+   "name": "PS2 System Data",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS2_System_Data.pkg",
+   "size": 6794880
+  },
+  {
+   "name": "PS3 Advanced Tools",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS3_Advanced_Tools.pkg",
+   "size": 4868352
+  },
+  {
+   "name": "PS3 Archive Manager",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS3_Archive_Manager.pkg",
+   "size": 121920,
+   "sha256": "5e363cd1b2db374de8b0e8d3e7b35abe9b8f7ea994b2b92b72a4af9eb095172e"
+  },
+  {
+   "name": "PS3 Game Orbit",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS3_Game_Orbit.pkg",
+   "size": 8713040,
+   "sha256": "2181a5c48684f111ad05a6c352e002c33844d9cd3a549865a2c082613105947d"
+  },
+  {
+   "name": "PS3 Health",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS3_Health.pkg",
+   "size": 530704,
+   "sha256": "a17621258b3c4245f408c48befafb61a1a487178529d54c784025c130f58dc6c"
+  },
+  {
+   "name": "PS3 World",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS3_World.pkg",
+   "size": 5482208,
+   "sha256": "76cb7f6234b874adde947344060c34fef1a36fd5f8c3e766eaa363f505e74d69"
+  },
+  {
+   "name": "PSN Patch",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSN_Patch.pkg",
+   "size": 1143792
+  },
+  {
+   "name": "PSP Adhoc Party",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSP_Adhoc_Party.pkg",
+   "size": 6619520
+  },
+  {
+   "name": "PSP Launcher",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSP_Launcher.pkg",
+   "size": 11206160
+  },
+  {
+   "name": "PSP Remasters Launcher",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSP_Remasters_Launcher.pkg",
+   "size": 354880
+  },
+  {
+   "name": "PSVibe Dual Shock Controller",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSVibe_Dual_Shock_Controller.pkg",
+   "size": 116336
+  },
+  {
+   "name": "PSVibe Move Controller",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSVibe_Move_Controller.pkg",
+   "size": 207888
+  },
+  {
+   "name": "PSX Launcher",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSX_Launcher.pkg",
+   "size": 922768
+  },
+  {
+   "name": "PSX Ripper",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PSX_Ripper.pkg",
+   "size": 920240,
+   "sha256": "fbb0bbdc05bc2b5f35331ac92b7cfd05554bde74e76db053f6c2a528b875eb87"
+  },
+  {
+   "name": "PS Dashboard",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS_Dashboard.pkg",
+   "size": 2528784,
+   "sha256": "d99b3d97554a9c72f61a6956ae2d9f74d35e25d6983d0994796fd85430741c56"
+  },
+  {
+   "name": "PS Paint",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/PS_Paint.pkg",
+   "size": 3241408,
+   "sha256": "24b356f42f4c1c40c6d35534d86ea5173f0a0ca072726f7777de252eb7379a1d"
+  },
+  {
+   "name": "qDNSm Installer",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/qDNSm_Installer.pkg",
+   "size": 352640,
+   "sha256": "0168d3b1149203696614f9b3ed110ff677486fe08d0c70b8e66f11c35580090a"
+  },
+  {
+   "name": "ReActPsn",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/ReActPsn.pkg",
+   "size": 367104
+  },
+  {
+   "name": "Rebug Toolbox",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Rebug_Toolbox.pkg",
+   "size": 1137968
+  },
+  {
+   "name": "Reload XMB",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Reload_XMB.pkg",
+   "size": 301488
+  },
+  {
+   "name": "ROMS PKG Launcher",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/ROMS_PKG_Launcher.pkg",
+   "size": 1119056
+  },
+  {
+   "name": "RSX Diagnostics",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/RSX_Diagnostics.pkg",
+   "size": 115680,
+   "sha256": "b1a222f46df63eaaa8641edef88a382f98a3ad2cc2a95a7b5a1aac9b3900519a"
+  },
+  {
+   "name": "Saber PSN Unlock Tool",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Saber_PSN_Unlock_Tool.pkg",
+   "size": 3560336,
+   "sha256": "1ebda859f9f14c40cb6a5b7102f5431bf58604d4a8b05424b74b90598bceed04"
+  },
+  {
+   "name": "SACD Flag Tool",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/SACD_Flag_Tool.pkg",
+   "size": 110944,
+   "sha256": "549e93f8c9c8855e13ed86d981bffc989512dae44d0df0083f78677b17e2d4dd"
+  },
+  {
+   "name": "SACD Ripper",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/SACD_Ripper.pkg",
+   "size": 2096544
+  },
+  {
+   "name": "Save Sync",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Save_Sync.pkg",
+   "size": 887936,
+   "sha256": "99df52152007940e9a8461d62832636d8f55fb2b1bac19275866073a6afaca3c"
+  },
+  {
+   "name": "Sen Enabler",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Sen_Enabler.pkg",
+   "size": 5933584
+  },
+  {
+   "name": "Solar",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Solar.pkg",
+   "size": 28877888
+  },
+  {
+   "name": "SpookyFlow",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/SpookyFlow.pkg",
+   "size": 1489328,
+   "sha256": "1a4ff70bd3998da974ce316b5221b2351d11ba701dbe897c3b357ec283241af4"
+  },
+  {
+   "name": "Station NOVA",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Station_NOVA.pkg",
+   "size": 224880,
+   "sha256": "3c8d55ff0bcd7ec360e273da870cbd9f264f2f0353d68d0ba1816ddbe0bdf4bf"
+  },
+  {
+   "name": "Storage Explorer",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Storage_Explorer.pkg",
+   "size": 97824,
+   "sha256": "0c1aa6a5e29a87076f38c9aec04e96d53b0149a935141131a80be312aedf3e9e"
+  },
+  {
+   "name": "Swap Button",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Swap_Button.pkg",
+   "size": 949024,
+   "sha256": "d863cbdbe1d7a6b9a111305a3c35fdc3b53c0c992fbd66ef23d641cae7616f38"
+  },
+  {
+   "name": "Swarm",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Swarm.pkg",
+   "size": 403136,
+   "sha256": "2fed5467a9410445e94e923f065de39d8dec916344f5b0816c8cf43994e38b09"
+  },
+  {
+   "name": "TEE Benchmark",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/TEE_Benchmark.pkg",
+   "size": 2597568,
+   "sha256": "3f97d281ceb96553fd145282a07580394b63352564584bfa0bdf4b590b9fe1cd"
+  },
+  {
+   "name": "Thermal Bench",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/Thermal_Bench.pkg",
+   "size": 173152,
+   "sha256": "56a53f9094e6a951152c65d27a0a6fb70540b65740980789cc4166c341925dc7"
+  },
+  {
+   "name": "vLaunchSELF",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/vLaunchSELF.pkg",
+   "size": 160960,
+   "sha256": "b3c39710515819130419efcafc171ee4035a2659e7be57536fe1a92ffc9a78a4"
+  },
+  {
+   "name": "webMAN - Audio Patch",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/webMAN_-_Audio_Patch.pkg",
+   "size": 15728
+  },
+  {
+   "name": "webMAN - Coverbox",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/webMAN_-_Coverbox.pkg",
+   "size": 7785728
+  },
+  {
+   "name": "webMAN - Firmware Update Bypass",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/webMAN_-_Firmware_Update_Bypass.pkg",
+   "size": 2544
+  },
+  {
+   "name": "webMAN - Netsrv",
+   "category": "Utilitários",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Homebrews.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Homebrews/webMAN_-_Netsrv.pkg",
+   "size": 7254288
+  }
+ ]
+}

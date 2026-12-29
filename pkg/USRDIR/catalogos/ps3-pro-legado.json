@@ -1,0 +1,1044 @@
+{
+ "files": [
+  {
+   "name": "Advanced Power Options",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Advanced_Power_Options.pkg",
+   "size": 360528
+  },
+  {
+   "name": "Awesome File Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Awesome_File_Manager.pkg",
+   "size": 918256
+  },
+  {
+   "name": "Awesome Mount Point Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Awesome_Mount_Point_Manager.pkg",
+   "size": 1080112
+  },
+  {
+   "name": "Awesome Peek Poke",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Awesome_Peek_Poke.pkg",
+   "size": 10199424
+  },
+  {
+   "name": "B0xloader - SELF Loader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/B0xloader_-_SELF_Loader.pkg",
+   "size": 579536
+  },
+  {
+   "name": "Backup Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Backup_Manager.pkg",
+   "size": 539312
+  },
+  {
+   "name": "Backup Manager v2",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Backup_Manager_v2.pkg",
+   "size": 537584
+  },
+  {
+   "name": "Blackb0x FTPServer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Blackb0x_FTPServer.pkg",
+   "size": 623440
+  },
+  {
+   "name": "BootOS Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/BootOS_Installer.pkg",
+   "size": 3577664
+  },
+  {
+   "name": "Buttons Layout Changer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Buttons_Layout_Changer.pkg",
+   "size": 868048
+  },
+  {
+   "name": "CFW Extras Category Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/CFW_Extras_Category_Installer.pkg",
+   "size": 16288704
+  },
+  {
+   "name": "CFW Load USB",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/CFW_Load_USB.pkg",
+   "size": 2459456
+  },
+  {
+   "name": "Change IDPS All Region",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Change_IDPS_All_Region.pkg",
+   "size": 123376
+  },
+  {
+   "name": "Chaos Air Bringer MAC Address Changer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Chaos_Air_Bringer_MAC_Address_Changer.pkg",
+   "size": 116352
+  },
+  {
+   "name": "Cobra Box",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Cobra_Box.pkg",
+   "size": 27459504
+  },
+  {
+   "name": "Cobra CFW Tools",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Cobra_CFW_Tools.pkg",
+   "size": 44634160
+  },
+  {
+   "name": "Coldboot USB Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Coldboot_USB_Installer.pkg",
+   "size": 102400
+  },
+  {
+   "name": "Condor Updater Recovery Mode Toggler",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Condor_Updater_Recovery_Mode_Toggler.pkg",
+   "size": 3229184
+  },
+  {
+   "name": "Cover Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Cover_Manager.pkg",
+   "size": 1685776
+  },
+  {
+   "name": "DB Rebuilder",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/DB_Rebuilder.pkg",
+   "size": 140624,
+   "sha256": "d223a12f069b3faa7614695fd16e5e9563c65b370aa1ecc930a72ee520d1a3d5"
+  },
+  {
+   "name": "Dev Blind Mounter",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Dev_Blind_Mounter.pkg",
+   "size": 102400
+  },
+  {
+   "name": "DragonFTP",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/DragonFTP.pkg",
+   "size": 648448
+  },
+  {
+   "name": "Dump Flash USB001",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Dump_Flash_USB001.pkg",
+   "size": 102400
+  },
+  {
+   "name": "DVD Enabler",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/DVD_Enabler.pkg",
+   "size": 140096
+  },
+  {
+   "name": "Dynarec Enabler",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Dynarec_Enabler.pkg",
+   "size": 102400
+  },
+  {
+   "name": "Eid Root Key Dumper",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Eid_Root_Key_Dumper.pkg",
+   "size": 102400
+  },
+  {
+   "name": "Eleganz Backup Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Eleganz_Backup_Manager.pkg",
+   "size": 8142192
+  },
+  {
+   "name": "EraseMe",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/EraseMe.pkg",
+   "size": 194016
+  },
+  {
+   "name": "ES35 Customize",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/ES35_Customize.pkg",
+   "size": 728000
+  },
+  {
+   "name": "Evilnat Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Evilnat_Manager.pkg",
+   "size": 1749232
+  },
+  {
+   "name": "Expedite Benchmarking Tool",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Expedite_Benchmarking_Tool.pkg",
+   "size": 9158256
+  },
+  {
+   "name": "Extended Download Plugin",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Extended_Download_Plugin.pkg",
+   "size": 925200
+  },
+  {
+   "name": "Factory Service Mode CEX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Factory_Service_Mode_CEX.pkg",
+   "size": 381792
+  },
+  {
+   "name": "Factory Service Mode DEX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Factory_Service_Mode_DEX.pkg",
+   "size": 381792
+  },
+  {
+   "name": "Ferrox Mod Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Ferrox_Mod_Installer.pkg",
+   "size": 2787952
+  },
+  {
+   "name": "Flashlight",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Flashlight.pkg",
+   "size": 1480432
+  },
+  {
+   "name": "Flex Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Flex_Manager.pkg",
+   "size": 2786416
+  },
+  {
+   "name": "FreeFlash Mounter",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/FreeFlash_Mounter.pkg",
+   "size": 1112848
+  },
+  {
+   "name": "Funny Mamba Autoloader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Funny_Mamba_Autoloader.pkg",
+   "size": 54953872
+  },
+  {
+   "name": "Gaia Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Gaia_Manager.pkg",
+   "size": 381696
+  },
+  {
+   "name": "Gameboot Collection",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Gameboot_Collection.pkg",
+   "size": 1029632
+  },
+  {
+   "name": "gamePKG",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/gamePKG.pkg",
+   "size": 1579088
+  },
+  {
+   "name": "GameSonic Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/GameSonic_Manager.pkg",
+   "size": 2777952
+  },
+  {
+   "name": "Greek XMB Pack",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Greek_XMB_Pack.pkg",
+   "size": 16023264
+  },
+  {
+   "name": "Habib QA Toggle 4.21+",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Habib_QA_Toggle_4.21%2B.pkg",
+   "size": 148464
+  },
+  {
+   "name": "Habib Toolbox",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Habib_Toolbox.pkg",
+   "size": 189872
+  },
+  {
+   "name": "HAN Toolbox",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/HAN_Toolbox.pkg",
+   "size": 1160784
+  },
+  {
+   "name": "HENBrew Store",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/HENBrew_Store.pkg",
+   "size": 419744
+  },
+  {
+   "name": "HEN Toolbox",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/HEN_Toolbox.pkg",
+   "size": 52602560
+  },
+  {
+   "name": "Hermers Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Hermers_Manager.pkg",
+   "size": 600656
+  },
+  {
+   "name": "Homebrew Package Network",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Homebrew_Package_Network.pkg",
+   "size": 411312
+  },
+  {
+   "name": "HVDebug Enabler",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/HVDebug_Enabler.pkg",
+   "size": 102400
+  },
+  {
+   "name": "Hybrid Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Hybrid_Manager.pkg",
+   "size": 2482624
+  },
+  {
+   "name": "IDPS Viewer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/IDPS_Viewer.pkg",
+   "size": 152560
+  },
+  {
+   "name": "Install Fake BDemu DEX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Install_Fake_BDemu_DEX.pkg",
+   "size": 2186016
+  },
+  {
+   "name": "Install Package Files",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Install_Package_Files.pkg",
+   "size": 497312
+  },
+  {
+   "name": "Install Package Homebrew",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Install_Package_Homebrew.pkg",
+   "size": 621888
+  },
+  {
+   "name": "IrisManager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/IrisManager.pkg",
+   "size": 4166160
+  },
+  {
+   "name": "JuicyFix - Game Update Prompt Fix",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/JuicyFix_-_Game_Update_Prompt_Fix.pkg",
+   "size": 102400
+  },
+  {
+   "name": "LED Changer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LED_Changer.pkg",
+   "size": 153296
+  },
+  {
+   "name": "LuaFPS3",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LuaFPS3.pkg",
+   "size": 1652848
+  },
+  {
+   "name": "LuaPlayer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LuaPlayer.pkg",
+   "size": 2364512
+  },
+  {
+   "name": "LV2 Dump",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LV2_Dump.pkg",
+   "size": 564016
+  },
+  {
+   "name": "LV2 Loader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LV2_Loader.pkg",
+   "size": 130784
+  },
+  {
+   "name": "LV2 Patcher",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/LV2_Patcher.pkg",
+   "size": 114000
+  },
+  {
+   "name": "MAMBA PRX Loader 4.84.2",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/MAMBA_PRX_Loader_4.84.2.pkg",
+   "size": 88419456
+  },
+  {
+   "name": "MemDump",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/MemDump.pkg",
+   "size": 2045760
+  },
+  {
+   "name": "MhuFreeStore",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/MhuFreeStore.pkg",
+   "size": 670672
+  },
+  {
+   "name": "Monster Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Monster_Manager.pkg",
+   "size": 5171296
+  },
+  {
+   "name": "Mount Alejandro",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Mount_Alejandro.pkg",
+   "size": 435280
+  },
+  {
+   "name": "n4ru Flash Loader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/n4ru_Flash_Loader.pkg",
+   "size": 211936
+  },
+  {
+   "name": "Open AsbestOS Loader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_AsbestOS_Loader.pkg",
+   "size": 6868208
+  },
+  {
+   "name": "Open Copy Install",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_Copy_Install.pkg",
+   "size": 2584272
+  },
+  {
+   "name": "Open Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_Manager.pkg",
+   "size": 212400
+  },
+  {
+   "name": "Open Manager v2",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_Manager_v2.pkg",
+   "size": 1819904
+  },
+  {
+   "name": "Open PS3FTP",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_PS3FTP.pkg",
+   "size": 465056
+  },
+  {
+   "name": "Open PS3 FTPsplit",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Open_PS3_FTPsplit.pkg",
+   "size": 102400
+  },
+  {
+   "name": "PL3 Permission Fix",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PL3_Permission_Fix.pkg",
+   "size": 102400
+  },
+  {
+   "name": "PlayStation Home 0.41",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PlayStation_Home_0.41.pkg",
+   "size": 2029266048
+  },
+  {
+   "name": "Play Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Play_Manager.pkg",
+   "size": 2987088
+  },
+  {
+   "name": "PluginX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PluginX.pkg",
+   "size": 5176656
+  },
+  {
+   "name": "Plugin Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Plugin_Manager.pkg",
+   "size": 1587360
+  },
+  {
+   "name": "Polygonal Demo",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Polygonal_Demo.pkg",
+   "size": 10317104
+  },
+  {
+   "name": "Pretty Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Pretty_Manager.pkg",
+   "size": 1118272
+  },
+  {
+   "name": "PS2 Netemu Selector",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS2_Netemu_Selector.pkg",
+   "size": 25750400
+  },
+  {
+   "name": "PS3Extra XMB Mods Collection",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Extra_XMB_Mods_Collection.pkg",
+   "size": 35479792
+  },
+  {
+   "name": "PS3FTP.NoGui",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3FTP.NoGui.pkg",
+   "size": 424112
+  },
+  {
+   "name": "PS3FTPserver",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3FTPserver.pkg",
+   "size": 122608
+  },
+  {
+   "name": "PS3ITA Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3ITA_Manager.pkg",
+   "size": 24460416
+  },
+  {
+   "name": "PS3Kara",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Kara.pkg",
+   "size": 2909616
+  },
+  {
+   "name": "PS3Load",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Load.pkg",
+   "size": 539584
+  },
+  {
+   "name": "PS3LoadX",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3LoadX.pkg",
+   "size": 539584
+  },
+  {
+   "name": "PS3Lock Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Lock_Installer.pkg",
+   "size": 2302384
+  },
+  {
+   "name": "PS3Manager API Mamba Launcher",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Manager_API_Mamba_Launcher.pkg",
+   "size": 1855824
+  },
+  {
+   "name": "PS3MAPI Dynarec Test",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3MAPI_Dynarec_Test.pkg",
+   "size": 163120
+  },
+  {
+   "name": "PS3Messenger",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3Messenger.pkg",
+   "size": 994016
+  },
+  {
+   "name": "PS3OnTime",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3OnTime.pkg",
+   "size": 652560
+  },
+  {
+   "name": "PS3 Cloud Drive",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3_Cloud_Drive.pkg",
+   "size": 3899776
+  },
+  {
+   "name": "PS3 ExtraNET",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3_ExtraNET.pkg",
+   "size": 2799584
+  },
+  {
+   "name": "PS3 IRC",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3_IRC.pkg",
+   "size": 3779536
+  },
+  {
+   "name": "PS3 Model Detection",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3_Model_Detection.pkg",
+   "size": 72480
+  },
+  {
+   "name": "PS3 XDR Ram Dumper",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS3_XDR_Ram_Dumper.pkg",
+   "size": 102400
+  },
+  {
+   "name": "PSChannel",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSChannel.pkg",
+   "size": 35133088
+  },
+  {
+   "name": "PSID Patch",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSID_Patch.pkg",
+   "size": 594464
+  },
+  {
+   "name": "PSNinja",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSNinja.pkg",
+   "size": 698608
+  },
+  {
+   "name": "PSNope",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSNope.pkg",
+   "size": 191360
+  },
+  {
+   "name": "PSPoke",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSPoke.pkg",
+   "size": 615072
+  },
+  {
+   "name": "PSX Launcher NTSC on PAL Systems and Vice Versa",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PSX_Launcher_NTSC_on_PAL_Systems_and_Vice_Versa.pkg",
+   "size": 998352
+  },
+  {
+   "name": "PS Seismograph",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS_Seismograph.pkg",
+   "size": 845136
+  },
+  {
+   "name": "PS Unban",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/PS_Unban.pkg",
+   "size": 807648
+  },
+  {
+   "name": "QA Flag Tools Extra",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/QA_Flag_Tools_Extra.pkg",
+   "size": 71664
+  },
+  {
+   "name": "QuickDumpR",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/QuickDumpR.pkg",
+   "size": 123984
+  },
+  {
+   "name": "RAP Installer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/RAP_Installer.pkg",
+   "size": 356624,
+   "sha256": "b689eded60527842a6c3e178b1f61edc8e9992174edfe1762b1b42dd11f98fc1"
+  },
+  {
+   "name": "Rebuild Database",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Rebuild_Database.pkg",
+   "size": 202048,
+   "sha256": "77b076629deed3607d7fbf0a452ba7bbed52f943d93b0c60a99ec1e9bee834e6"
+  },
+  {
+   "name": "Rogero Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Rogero_Manager.pkg",
+   "size": 27245168
+  },
+  {
+   "name": "SACD-Ripper",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/SACD-Ripper.pkg",
+   "size": 2096544
+  },
+  {
+   "name": "SConsole",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/SConsole.pkg",
+   "size": 413872
+  },
+  {
+   "name": "SELF SPRX Decrypter",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/SELF_SPRX_Decrypter.pkg",
+   "size": 2866624
+  },
+  {
+   "name": "SEN Enabler",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/SEN_Enabler.pkg",
+   "size": 6001328
+  },
+  {
+   "name": "Sexy Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Sexy_Manager.pkg",
+   "size": 2170112
+  },
+  {
+   "name": "ShowTime DISC11",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/ShowTime_DISC11.pkg",
+   "size": 185488
+  },
+  {
+   "name": "Simple AVCHD Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Simple_AVCHD_Manager.pkg",
+   "size": 127456
+  },
+  {
+   "name": "Simple File Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Simple_File_Manager.pkg",
+   "size": 1183024
+  },
+  {
+   "name": "Simple NTFS ISO Mounter",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Simple_NTFS_ISO_Mounter.pkg",
+   "size": 5907552
+  },
+  {
+   "name": "Simplicity Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Simplicity_Manager.pkg",
+   "size": 1143952
+  },
+  {
+   "name": "Solar",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Solar.pkg",
+   "size": 28877328
+  },
+  {
+   "name": "SuiteApp",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/SuiteApp.pkg",
+   "size": 1127360
+  },
+  {
+   "name": "TempMON",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/TempMON.pkg",
+   "size": 543968
+  },
+  {
+   "name": "TextReader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/TextReader.pkg",
+   "size": 1500336
+  },
+  {
+   "name": "ThankYou Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/ThankYou_Manager.pkg",
+   "size": 8725264
+  },
+  {
+   "name": "Toggle QA",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Toggle_QA.pkg",
+   "size": 96480
+  },
+  {
+   "name": "Ultimate Toolbox",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Ultimate_Toolbox.pkg",
+   "size": 505446368
+  },
+  {
+   "name": "Unofficial IrisMAN",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Unofficial_IrisMAN.pkg",
+   "size": 5944576
+  },
+  {
+   "name": "Unofficial REBUG Updater",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Unofficial_REBUG_Updater.pkg",
+   "size": 2274400
+  },
+  {
+   "name": "USB Firm Loader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/USB_Firm_Loader.pkg",
+   "size": 248416
+  },
+  {
+   "name": "USB Game Launcher",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/USB_Game_Launcher.pkg",
+   "size": 56128
+  },
+  {
+   "name": "VNC Viewer",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/VNC_Viewer.pkg",
+   "size": 741824,
+   "sha256": "50e6603f5e52967619bb40416ca419d9eee322db0098b83274a4a39663e965a0"
+  },
+  {
+   "name": "VSH PRXLoader",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/VSH_PRXLoader.pkg",
+   "size": 279280
+  },
+  {
+   "name": "webMAN LaunchPAD",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/webMAN_LaunchPAD.pkg",
+   "size": 63381936
+  },
+  {
+   "name": "Web Browser Plus",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Web_Browser_Plus.pkg",
+   "size": 203168
+  },
+  {
+   "name": "Whats New on PSX-Place",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Whats_New_on_PSX-Place.pkg",
+   "size": 10547488
+  },
+  {
+   "name": "Wipe History",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/Wipe_History.pkg",
+   "size": 366032
+  },
+  {
+   "name": "XMBLock",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/XMBLock.pkg",
+   "size": 7411904
+  },
+  {
+   "name": "XMBM+ 2017",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/XMBM%2B_2017.pkg",
+   "size": 4143488
+  },
+  {
+   "name": "XMBPD",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/XMBPD.pkg",
+   "size": 28390048
+  },
+  {
+   "name": "XMB Modify Collection",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/XMB_Modify_Collection.pkg",
+   "size": 35206576
+  },
+  {
+   "name": "XMB MOD Manager",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/XMB_MOD_Manager.pkg",
+   "size": 51458496
+  },
+  {
+   "name": "xReg Plus",
+   "category": "Outros",
+   "description": "Pacote publicado por PS3-Pro/Packages, seção Legacy.",
+   "url": "https://github.com/PS3-Pro/Packages/releases/download/Legacy/xReg_Plus.pkg",
+   "size": 102400
+  }
+ ]
+}
