@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84" role="img" aria-label="Buy me a martini">
+  <rect x="2" y="2" width="316" height="80" rx="20" fill="#0b0d10" stroke="#a8b545" stroke-width="4"/>
+  <g transform="translate(14 8) scale(.133)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 120H434M256 366V428M160 428H352" fill="none" stroke="#f4f1e9" stroke-width="32"/>
+    <path d="M118 168H394L256 328z" fill="#d4bd94" stroke="#d4bd94" stroke-width="18"/>
+    <path d="M322 206L406 58" stroke="#0b0d10" stroke-width="42"/><circle cx="318" cy="212" r="61" fill="#0b0d10"/>
+    <path d="M322 206L406 58" stroke="#f4f1e9" stroke-width="18"/><circle cx="318" cy="212" r="46" fill="#a8b545"/>
+  </g>
+  <text x="194" y="51" text-anchor="middle" textLength="212" lengthAdjust="spacingAndGlyphs" fill="#f4f1e9" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="26" font-weight="700">Buy me a martini</text>
+</svg>

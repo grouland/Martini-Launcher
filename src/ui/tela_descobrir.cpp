@@ -1,4 +1,4 @@
-// Telas Jogos e Portados: os jogos de todas as lojas ligadas, com destaque, prateleiras, sistemas, ordem, filtros e busca.
+// Telas Jogos e Homebrews: os jogos de todas as lojas ligadas, com destaque, prateleiras, sistemas, ordem, filtros e busca.
 #include "telas.hpp"
 
 #include <algorithm>
@@ -9,13 +9,10 @@
 namespace martini {
 namespace {
 
-enum { SecVitrine, SecTodos, SecGenero };  // de SecGenero em diante, uma pílula por grupo: os aparelhos, os homebrews e os gêneros deles
-const char kHomebrews[] = "Homebrews";     // só em Jogos: os Portados são todos homebrews
-bool DoGrupo(const ItemLoja &it, const std::string &grupo) { return grupo.empty() || (grupo == kHomebrews ? it.caseiro : it.genero == grupo); }
+enum { SecVitrine, SecTodos, SecGenero };  // de SecGenero em diante, uma pílula por gênero
+bool DoGrupo(const ItemLoja &it, const std::string &grupo) { return grupo.empty() || it.genero == grupo; }
 int Peso(const std::string &grupo) {
-    const char *ordem[] = {kGeneroPs3, kGeneroPs2, kGeneroPs1, kGeneroPsp, kGeneroPce, kHomebrews};
-    for(int i = 0; i < 6; ++i) if(grupo == ordem[i]) return i;
-    return grupo == kGeneroDemo ? 8 : 7;
+    return grupo == kGeneroPs3 ? 0 : grupo == kGeneroDemo ? 2 : 1;
 }
 enum { QualquerTamanho, AteDez, AteCinquenta, MaisDeCinquenta, TamanhoTotal };
 const char *const kTamanhos[] = {"Qualquer tamanho", "Até 10 MB", "De 10 a 50 MB", "Mais de 50 MB"};
@@ -36,12 +33,12 @@ struct Vista {
     std::vector<int> coluna;      // o foco de cada prateleira
     std::vector<float> desliza;
 };
-Vista g_vistas[2];                // Jogos e Portados
+Vista g_vistas[2];                // Jogos e Homebrews
 AcervoLido g_acervo;
 EstadoDoAcervo g_estado;
 
 const std::vector<ItemLoja> &Jogos() { static const std::vector<ItemLoja> nada; return g_acervo ? g_acervo->jogos : nada; }
-Vista &V() { return g_vistas[g.aba == AbaPortados]; }
+Vista &V() { return g_vistas[g.aba == AbaHomebrews]; }
 int Secoes(const Vista &v) { return SecGenero + int(v.generos.size()); }
 std::string NomeDaSecao(const Vista &v, int s) { return s == SecVitrine ? "Descobrir" : s == SecTodos ? "Todos" : v.generos[s - SecGenero].first; }
 bool NaVitrine(const Vista &v) { return v.secao == SecVitrine && v.busca.empty(); }
@@ -75,9 +72,8 @@ void Montar(int qual) {
     v.todos.clear();
     for(std::size_t i = 0; i < a.size(); ++i) {
         const ItemLoja &it = a[i];
-        if(it.portado != (qual == 1)) continue;
+        if(it.caseiro != (qual == 1)) continue;
         const bool cabe = Cabe(v, it);
-        if(qual == 0 && it.caseiro) conta[kHomebrews] += cabe;
         conta[it.genero] += cabe;  // o gênero continua na lista mesmo que o filtro o esvazie: as pílulas não pulam
         if(cabe) v.todos.push_back(int(i));
     }
@@ -100,7 +96,6 @@ void Montar(int qual) {
     por("Melhor avaliados", MelhorNota, [](const ItemLoja &i) { return i.nota > 0; });
     por("Mais baixados", MaisBaixados, [](const ItemLoja &i) { return i.downloads > 0; });
     por("Novidades", Novidades, [](const ItemLoja &i) { return !i.data.empty(); });
-    if(qual == 0) for(const char *s : {kGeneroPs2, kGeneroPs1, kHomebrews}) por(s == kHomebrews ? "Homebrews" : std::string("Clássicos de ") + s, MelhorNota, [s](const ItemLoja &i) { return DoGrupo(i, s) && (i.caseiro || i.nota > 0); });
     por("Baixam num instante: até 5 MB", MaisBaixados, [](const ItemLoja &i) { return i.tamanho && i.tamanho <= 5u << 20; });
     por("Pior avaliados", PiorNota, [](const ItemLoja &i) { return i.nota > 0; });
     por("Menos baixados", MenosBaixados, [](const ItemLoja &i) { return i.downloads > 0; });
@@ -132,7 +127,7 @@ void VerLista(Vista &v) {
     v.foco = 0;
     v.rola = 0;
     v.lado = false;
-    Montar(g.aba == AbaPortados);
+    Montar(g.aba == AbaHomebrews);
 }
 
 int IndiceEmFoco(const Vista &v) {
@@ -145,7 +140,7 @@ int IndiceEmFoco(const Vista &v) {
 void EscolherOrdem() {
     std::vector<Opcao> op;
     for(int i = 0; i < OrdemTotal; ++i) op.push_back(Opcao{kOrdens[i], [i]() { Vista &v = V(); v.ordem = i; VerLista(v); }, false});
-    AbrirMenu("Ordenar", g.aba == AbaPortados ? "A nota é a do jogo original no Metacritic. Quem não tem vai para o fim." : "A nota é a do Metacritic, que não avalia a maioria dos jogos caseiros. Sem nota, valem os downloads.", op, V().ordem);
+    AbrirMenu("Ordenar", "A nota é a do Metacritic. Sem nota, valem os downloads.", op, V().ordem);
 }
 void EscolherFiltro() {
     std::vector<Opcao> op;
@@ -324,7 +319,7 @@ void TratarDescobrir(u32 b) {
     const int n = int(v.grade.size());
     const bool vitrine = NaVitrine(v), cheio = vitrine ? !v.destaques.empty() : n > 0;
     if(b & BSelect) {
-        if(Teclado(g.aba == AbaPortados ? "Buscar nos portados" : "Buscar nos jogos", v.busca)) { v.foco = 0; v.rola = 0; v.lado = false; MontarGrade(v); }
+        if(Teclado(g.aba == AbaHomebrews ? "Buscar nos homebrews" : "Buscar nos jogos", v.busca)) { v.foco = 0; v.rola = 0; v.lado = false; MontarGrade(v); }
         return;
     }
     if(b & BQuadrado) { EscolherOrdem(); return; }
@@ -370,10 +365,10 @@ void DesenharDescobrir(float dt) {
     Vista &v = V();
     const bool vitrine = NaVitrine(v);
     const std::vector<Transferencia> fila = Fila();
-    const bool tem = !Jogos().empty();
+    const bool tem = !v.generos.empty();
     if(!tem) {
         if(g_estado.atualizando) Girador(640, 330, g.tempo);
-        else Vazio("Nenhuma loja ligada", "Em Ajustes, Lojas, ative uma loja e escolha\nMostrar em Jogos e Portados.", 640, 280);
+        else Vazio("Catálogo vazio", "Em Ajustes → Lojas, ative uma fonte para este catálogo.", 640, 280);
     } else if(vitrine) DesenharVitrine(v, fila, dt);
     else if(v.grade.empty()) Vazio("Nenhum resultado", "Mude o filtro com triângulo, ou aperte SELECT para buscar outra coisa.", 640, 300);
     else DesenharGrade(v, fila, dt);
@@ -381,12 +376,12 @@ void DesenharDescobrir(float dt) {
     const ItemLoja *foco = i < 0 ? 0 : &Jogos()[i];
     if(foco) Iluminar(CapaDe(*foco));
 
-    const float wt = Texto(FTitulo, kMargem, 88, g.aba == AbaPortados ? "Portados" : "Jogos", kTexto);
+    const float wt = Texto(FTitulo, kMargem, 88, g.aba == AbaHomebrews ? "Homebrews" : "Jogos", kTexto);
     char t[48];
     std::string s;
     const auto junta = [&s](const std::string &q) { s += (s.empty() ? "" : "   ") + q; };
     if(tem && !vitrine) {
-        snprintf(t, sizeof t, v.grade.size() == 1 ? "%s jogo" : "%s jogos", Milhar(std::uint32_t(v.grade.size())).c_str());
+        snprintf(t, sizeof t, v.grade.size() == 1 ? "%s item" : "%s itens", Milhar(std::uint32_t(v.grade.size())).c_str());
         junta(t);
         junta(kOrdens[v.ordem]);
     }
@@ -398,7 +393,7 @@ void DesenharDescobrir(float dt) {
         const float w = 380, x = 1280 - kMargem - w;
         Vidro(x, 92, w, 40, 20, v.busca.empty() ? 0 : 0.6f);
         const float wb = DesenharBotao(BSelect, x + 14, 99, 26);
-        snprintf(t, sizeof t, "Buscar em %s jogos", Milhar(std::uint32_t(v.total)).c_str());
+        snprintf(t, sizeof t, "Buscar em %s itens", Milhar(std::uint32_t(v.total)).c_str());
         Texto(FCorpo, x + wb + 26, 92 + (40 - AlturaLinha(FCorpo)) / 2, v.busca.empty() ? t : v.busca, v.busca.empty() ? kTexto3 : kTexto, w - wb - 46);
         DesenharPilulas(v, dt);
     }

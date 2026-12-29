@@ -609,9 +609,7 @@ void DesenharTitulo(float dt) {
         Texto(FBotao, x + 62, 150 + (48 - AlturaLinha(FBotao)) / 2, acao, kEscuro);
         const int n = jogo ? p.jogo.nota : p.item.nota;
         if(n || (jogo && !p.jogo.Caseiro()) || (loja && !p.item.genero.empty())) {
-            const float we = Etiqueta(x + w + 20, 162, n, 1, 24);
-            // Homebrew com nota só pode ser um portado: a tabela o acha pelo código.
-            if(n && (loja ? p.item.portado : p.jogo.Caseiro())) Texto(FPequena, x + w + 34 + we, 162, "Nota do jogo original", kTexto2);
+            Etiqueta(x + w + 20, 162, n, 1, 24);
         }
     }
 

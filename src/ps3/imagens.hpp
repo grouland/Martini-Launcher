@@ -6,7 +6,7 @@
 namespace martini {
 
 const int kMiniL = 320, kMiniA = 180;  // captura de tela na página do jogo
-const int kFaixaL = 784, kFaixaA = 290;  // o destaque de Jogos e Portados
+const int kFaixaL = 784, kFaixaA = 290;  // o destaque de Jogos e Homebrews
 const int kCapaL = 256, kCapaA = 256;  // quadrada: a caixa do jogo é cortada, e o ICON0 fica inteiro sobre o halo
 
 struct Capa { Capa() : pronta(false), falhou(false), entrada(0) {} bool pronta, falhou; float entrada; Textura arte, halo; };  // halo: a arte borrada

@@ -29,8 +29,8 @@ u64 g_acordou = 0;
 
 // Um ícone da barra. Quem está com o controle, ou acabou de ser aberto, mostra o nome.
 float IconeDoTopo(int i, float x, float dt) {
-    static const char *n[] = {"Início", "Biblioteca", "Troféus", "Jogos", "Portados", "Loja", "Downloads", "Ajustes", "Desligar"};
-    static const Simbolo s[] = {SInicio, SBiblioteca, STrofeus, SJogos, SPortados, SLoja, SDownloads, SAjustes, SEnergia};
+    static const char *n[] = {"Início", "Biblioteca", "Troféus", "Jogos", "Homebrews", "Downloads", "Ajustes", "Desligar"};
+    static const Simbolo s[] = {SInicio, SBiblioteca, STrofeus, SJogos, SHomebrew, SDownloads, SAjustes, SEnergia};
     const bool on = i == g.aba, foco = i == g.topo;
     g_abas[i] = Aproximar(g_abas[i], foco || (g.topo < 0 && on && g_mostra > 0) ? 1 : 0, dt, 16);
     float w = 44;
@@ -55,7 +55,7 @@ void Topo(float dt) {
     float x = kMargem + 48;
     DesenharBotao(BL2, x, 30, 24, 0xFFFFFF90);
     x += 36;
-    for(int i = AbaInicio; i <= AbaLoja; ++i) x += IconeDoTopo(i, x, dt) + 8;
+    for(int i = AbaInicio; i <= AbaHomebrews; ++i) x += IconeDoTopo(i, x, dt) + 8;
     DesenharBotao(BR2, x + 4, 30, 24, 0xFFFFFF90);
 
     const u64 s = Agora();
@@ -91,10 +91,9 @@ void Conteudo(float dt) {
     else switch(g.aba) {
         case AbaInicio: DesenharJogos(dt); break;
         case AbaJogos:
-        case AbaPortados: DesenharDescobrir(dt); break;
+        case AbaHomebrews: DesenharDescobrir(dt); break;
         case AbaBiblioteca: DesenharBiblioteca(dt); break;
         case AbaTrofeus: DesenharTrofeus(dt); break;
-        case AbaLoja: DesenharLoja(dt); break;
         case AbaDownloads: DesenharDownloads(dt); break;
         case AbaAjustes: DesenharAjustes(dt); break;
     }
@@ -135,6 +134,7 @@ void VigiarFluidez() {
 
 void Fotografar() {
 #ifdef MARTINI_TESTE
+    if(Filmando() && FilmarQuadro(std::string(kPasta) + "/filme.rgb")) Filmando(true);
     const std::string f = FotoPedida();
     if(!f.empty()) Registrar("foto %s: %s", f.c_str(), SalvarQuadro(std::string(kPasta) + "/" + f + ".png") ? "ok" : "falhou");
 #endif
@@ -170,6 +170,9 @@ void Quadro() {
     float dt = g_ultimo ? (agora - g_ultimo) / 1000000.0f : 0.016f;
     g_ultimo = agora;
     if(dt > 0.05f) dt = 0.05f;
+#ifdef MARTINI_TESTE
+    if(Filmando()) dt = 1 / 30.0f;  // gravar atrasa o quadro; assim o vídeo sai a 30 por segundo, no ritmo certo
+#endif
     g.tempo += dt;
     g_relogio = g.tempo;
     AvancarImagens(dt);
@@ -207,13 +210,13 @@ void LuzesDeFundo(float t) {
     Brilho(-80 + std::cos(t * 0.11f) * 80, 480, 360, 260, 340, 0x5A6B2A58);
 }
 void Escurecer() { g_entra = 1; }
-void IrPara(int a) { g.topo = -1; if(a != g.aba) { g.aba = a; g_mostra = 1.6f; Escurecer(); } }
+void IrPara(int a) { g.topo = -1; if(a != g.aba) { if(g.aba == AbaAjustes) FecharCatalogosNosAjustes(); g.aba = a; g_mostra = 1.6f; Escurecer(); } }
 void SubirAoTopo() { g.topo = g.aba; }
 void Suspender() { g_suspenso = true; g_suspensoHa = 0; Registrar("suspenso"); }
 
 namespace {
 u32 Posicao() {
-    static u32 (*const telas[])() = {PosicaoDeJogos, PosicaoDaBiblioteca, PosicaoDosTrofeus, PosicaoDeDescobrir, PosicaoDeDescobrir, PosicaoDaLoja, PosicaoDosDownloads, PosicaoDeAjustes};
+    static u32 (*const telas[])() = {PosicaoDeJogos, PosicaoDaBiblioteca, PosicaoDosTrofeus, PosicaoDeDescobrir, PosicaoDeDescobrir, PosicaoDosDownloads, PosicaoDeAjustes};
     return Juntar(Juntar(g.aba * 16 + g.topo, telas[g.aba]()), Juntar(PosicaoDoModal(), PosicaoDoTitulo()));
 }
 // Direção que não leva a lugar nenhum avisa uma vez, e não a cada repetição.
@@ -394,10 +397,9 @@ void Rodar() {
             else switch(g.aba) {
                 case AbaInicio: TratarJogos(b); break;
                 case AbaJogos:
-                case AbaPortados: TratarDescobrir(b); break;
+                case AbaHomebrews: TratarDescobrir(b); break;
                 case AbaBiblioteca: TratarBiblioteca(b); break;
                 case AbaTrofeus: TratarTrofeus(b); break;
-                case AbaLoja: TratarLoja(b); break;
                 case AbaDownloads: TratarDownloads(b); break;
                 case AbaAjustes: TratarAjustes(b); break;
             }

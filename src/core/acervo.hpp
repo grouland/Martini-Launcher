@@ -1,4 +1,4 @@
-// Acervo: os jogos de todas as lojas numa lista só, um cartão por jogo, para as telas Jogos e Portados.
+// Acervo: os jogos de todas as lojas numa lista só, um cartão por jogo, para as telas Jogos e Homebrews.
 #pragma once
 #include <string>
 #include <vector>
@@ -17,11 +17,12 @@ struct Acervo {
 // Junta por código do título e por nome (sem marca, sistema, idioma e "demo"). Homebrew só se junta com homebrew: pode
 // ter o nome de um jogo comercial. Nenhum arquivo é descartado por ter o mesmo código: vira mais uma versão.
 // |tabela| é a generos.tsv, |base| a jogos.tsv e |classes| a classes.tsv. Esvazia |listas|, para não dobrar a memória.
+void FiltrarCatalogoPs3(std::vector<ItemLoja> &itens, const std::string &tabela);
 void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string &tabela, const std::string &base, const Classes &classes, Acervo &a);
 // Os arquivos que servem para o jogo instalado com este código: complementos e atualizações.
 std::vector<ItemLoja> ExtrasDoCodigo(const Acervo &a, const std::string &codigo);
 
-extern const char kGeneroPs3[], kGeneroPs2[], kGeneroPs1[], kGeneroPsp[], kGeneroPce[], kGeneroDemo[];  // o "gênero" dos oficiais, que as listas trazem sem etiqueta
+extern const char kGeneroPs3[], kGeneroDemo[];  // o "gênero" dos oficiais, que as listas trazem sem etiqueta
 
 enum Ordem { MelhorNota, PiorNota, MaisBaixados, MenosBaixados, Novidades, Menores, Maiores, PorNome, OrdemTotal };
 // Quem não tem o dado que decide a ordem vai para o fim, e não para o começo. Notas iguais: o mais baixado primeiro.

@@ -27,6 +27,7 @@ void ComecarQuadro(u32 fundo, bool soVeu = false);  // pinta a cena; |soVeu| qua
 void TerminarQuadro();
 float QuadrosPorSegundo();
 bool SalvarQuadro(const std::string &png);  // só na versão de teste
+bool FilmarQuadro(const std::string &rgb);  // idem: acrescenta o quadro, sem compressão, ao arquivo
 
 Textura NovaTextura(int larg, int alt);     // vive até o fim do programa
 bool CarregarPng(const std::string &arquivo, Textura &t);

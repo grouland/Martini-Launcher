@@ -407,6 +407,7 @@ void ProcurarLojas() {
     std::vector<LojaDeArquivo> l;
     if(pasta.empty()) r.erro = "Não achei o arquivo lojas.json na raiz de um pendrive.";
     else if(LerLojas(corpo, l, r.erro)) for(const LojaDeArquivo &a : l) {
+        if(CatalogoDescontinuado(a.endereco)) continue;
         Loja x;
         x.nome = a.nome; x.endereco = a.endereco; x.ativa = a.ativa; x.jogos = a.jogos;
         if(!EhHttp(a.endereco) && a.endereco[0] != '/') {
@@ -518,7 +519,11 @@ void LerAcervo(const std::string &de, const std::vector<Loja> &lojas) {
             try {
                 if(copia) LerCatalogoGuardado(p, f->guardada.c_str(), volta == 1, nada); else LerPagina(p, nada);
                 DarNotas(p.itens);
-                for(ItemLoja &it : p.itens) it.loja = loja.nome;
+                const bool homebrews = f && (f->endereco == "homebrews.json" || f->guardada == "catalogos/homebrew.json");
+                for(ItemLoja &it : p.itens) {
+                    it.loja = loja.nome;
+                    if(homebrews && Extensao(it.arquivo) == "pkg") { it.caseiro = true; it.nota = 0; }
+                }
                 listas.push_back(std::vector<ItemLoja>());
             } catch(const std::bad_alloc &) { Registrar("acervo: faltou memória para %s", e.c_str()); continue; }
             guardado = guardado || p.guardada || (EhHttp(e) && p.estado == ListaErro);
@@ -641,7 +646,14 @@ void TarefaLoja() {
         if(pedida) {
             int id = p.id;
             // Se já pediram outra, esta é descartada.
-            const auto publicar = [&]() { Guarda g(*g_t); if(g_pagina.id == id) { p.id = ++id; DarNotas(p.itens); g_pagina = p; } };
+            std::string tabela;
+            LerArquivo(Local("catalogos/generos.tsv"), tabela);
+            const auto publicar = [&]() {
+                FiltrarCatalogoPs3(p.itens, tabela);
+                DarNotas(p.itens);
+                Guarda g(*g_t);
+                if(g_pagina.id == id) { p.id = ++id; g_pagina = p; }
+            };
             const u64 t0 = Milis();
             try { LerPagina(p, publicar); } catch(const std::bad_alloc &) { p.itens.clear(); p.estado = ListaErro; p.erro = "A lista é grande demais para o PS3."; }
             Registrar("loja \"%s\": %d itens em %d ms%s%s", p.titulo.c_str(), int(p.itens.size()), int(Milis() - t0), p.guardada ? ", lista guardada" : p.erro.empty() ? "" : ", ", p.erro.c_str());
@@ -650,6 +662,11 @@ void TarefaLoja() {
         Dormir(30);
     }
 }
+}
+
+bool CatalogoDescontinuado(const std::string &endereco) {
+    const std::string nome = Minusculas(NomeDoArquivo(endereco));
+    return nome == "ports.json" || nome == "ps3-pro-ports.json" || nome == "ported_games_downloader.xml";
 }
 
 void CarregarConfig() {
@@ -700,7 +717,7 @@ void CarregarConfig() {
         for(const Json &x : j["lojas"].Itens()) {
             Loja l;
             l.nome = x["nome"].Str(); l.endereco = x["endereco"].Str(); l.ativa = x["ativa"].Log(true);
-            if(l.endereco.empty()) continue;
+            if(l.endereco.empty() || CatalogoDescontinuado(l.endereco)) continue;
             const LojaDeArquivo *f = DoPacote(l.endereco);
             l.jogos = x["jogos"].Log(!f || f->jogos);
             // Antes, loja digitada entrava fora destas telas, e os complementos e as demonstrações não tinham lugar nelas.
@@ -708,11 +725,13 @@ void CarregarConfig() {
             c.lojas.push_back(l);
         }
         for(const Json &x : j["lojas_vistas"].Itens()) c.lojasVistas.push_back(x.Str());
-        // Antes, só a quantidade era gravada; na 1.0.0, nem ela: havia uma loja.
-        if(!j["lojas_vistas"].EhLista()) for(std::size_t i = 0; i < g_fabrica.size() && (i == 0 || i < std::size_t(j["lojas_de_fabrica"].Num())); ++i) c.lojasVistas.push_back(g_fabrica[i].endereco);
+        // Configurações antigas não identificam as lojas vistas por endereço.
+        // Preserva-se a decisão sobre a primeira loja, sem marcar fontes novas como vistas.
+        if(!j["lojas_vistas"].EhLista()) c.lojasVistas.push_back("homebrews.json");
     }
     // Cada loja que vem no pacote entra uma vez só: quem a tirar da lista não a recebe de novo.
     for(const LojaDeArquivo &f : g_fabrica) {
+        if(CatalogoDescontinuado(f.endereco)) continue;
         if(std::find(c.lojasVistas.begin(), c.lojasVistas.end(), f.endereco) != c.lojasVistas.end()) continue;
         c.lojasVistas.push_back(f.endereco);
         Loja l;
@@ -723,6 +742,13 @@ void CarregarConfig() {
         if(std::any_of(c.lojas.begin(), c.lojas.end(), [&l](const Loja &x) { return x.endereco == l.endereco; })) continue;  // a pessoa já tinha cadastrado
         c.lojas.push_back(l);
     }
+    if(!j["catalogos_ps3"].Log()) {
+        for(Loja &l : c.lojas) if(l.endereco == Local("homebrews.json")) l.jogos = true;
+    }
+    std::stable_partition(c.lojas.begin(), c.lojas.end(), [](const Loja &l) {
+        const LojaDeArquivo *f = DoPacote(l.endereco);
+        return f && f->guardada.compare(0, 14, "catalogos/nps-") == 0;
+    });
     c.lojasReunidas = true;
     g_config = c;
 }
@@ -743,6 +769,7 @@ void SalvarConfig() {
     Json vistas = Json::NovaLista();
     for(const std::string &x : g_config.lojasVistas) vistas.Juntar(x);
     j.Por("lojas_vistas", vistas);
+    j.Por("catalogos_ps3", Json::DeLogico(true));
     j.Por("lojas_reunidas", Json::DeLogico(g_config.lojasReunidas));
     j.Por("tela_lenta", Json::DeLogico(g_config.telaLenta));
     j.Por("resolucao", Json::DeNumero(g_config.resolucao));
@@ -959,7 +986,7 @@ bool PaginaMudou(Pagina &p) {
 void PedirAcervo() {
     std::string de = "\n";
     std::vector<Loja> lojas;
-    for(const Loja &l : g_config.lojas) if(l.ativa && l.jogos) { de += l.endereco + "\n"; lojas.push_back(l); }
+    for(const Loja &l : g_config.lojas) if(l.ativa && l.jogos && !CatalogoDescontinuado(l.endereco)) { de += l.endereco + "\n"; lojas.push_back(l); }
     {
         Guarda g(*g_t);
         if(de == g_acervoDe) return;

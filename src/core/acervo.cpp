@@ -10,7 +10,7 @@
 
 namespace martini {
 
-const char kGeneroPs3[] = "PlayStation 3", kGeneroPs2[] = "PlayStation 2", kGeneroPs1[] = "PlayStation 1", kGeneroPsp[] = "PSP", kGeneroPce[] = "PC Engine", kGeneroDemo[] = "Demonstrações";
+const char kGeneroPs3[] = "PlayStation 3", kGeneroDemo[] = "Demonstrações";
 
 namespace {
 
@@ -33,7 +33,29 @@ std::map<std::string, Linha> LerTabela(const std::string &t) {
     return r;
 }
 
-bool EhJogo(const ItemLoja &it) { return it.categoria == "Ports" || it.categoria.compare(0, 5, "Jogos") == 0; }
+bool EhJogo(const ItemLoja &it) { return it.categoria.compare(0, 5, "Jogos") == 0; }
+
+// Séries de clássicos identificadas nas listas do PS3, inclusive quando o nome não diz a plataforma.
+bool CodigoDeOutroSistema(const std::string &id) {
+    if(id.size() != 9) return false;
+    const std::string serie = id.substr(0, 4);
+    for(const char *s : {"NPEE", "NPEF", "NPUI", "NPUJ", "NPJI", "NPJJ",
+                        "NPEC", "NPED", "NPUC", "NPUD", "NPJC", "NPJD", "NPHC", "NPHD", "NPUF", "NPUZ", "ULUS", "UCUS"}) {
+        if(serie == s) return true;
+    }
+    return false;
+}
+
+bool ExcluirPort(const ItemLoja &it, const std::map<std::string, Linha> &t) {
+    const auto k = t.find(it.titulo_id.empty() ? "?" + it.nome : it.titulo_id);
+    if(k != t.end() && k->second.aba == 'P') return true;
+    const std::string categoria = ParaBusca(it.categoria);
+    if(categoria == "ports" || categoria == "portados" || categoria == "ports de jogos") return true;
+    if(it.etiquetas.find(",port,") != std::string::npos || it.etiquetas.find(",source port,") != std::string::npos) return true;
+    const std::string d = " " + ParaBusca(it.descricao) + " ";
+    for(const char *s : {" own game data ", " source port ", " port of ", " native port "}) if(d.find(s) != std::string::npos) return true;
+    return false;
+}
 
 void Classificar(ItemLoja &it) {
     static const char *generos[][2] = {{"racing", "Corrida"}, {"fighting", "Luta"}, {"platform", "Plataforma"}, {"strategy", "Estratégia"}, {"rpg", "RPG"}, {"horror", "Terror"},
@@ -41,9 +63,6 @@ void Classificar(ItemLoja &it) {
     const auto tem = [&it](const std::string &e) { return it.etiquetas.find("," + e + ",") != std::string::npos; };
     it.genero = "Outros";
     for(const auto &g : generos) if(tem(g[0])) { it.genero = g[1]; break; }
-    const std::string d = ParaBusca(it.descricao + " " + it.nome);
-    it.portado = it.categoria == "Ports" || tem("port") || tem("source port");
-    for(const char *s : {"own copy", "own game data", "source port", "port of", "native port"}) it.portado = it.portado || d.find(s) != std::string::npos;
 }
 
 bool Idioma(const std::string &s) {
@@ -142,6 +161,18 @@ bool Oriental(const std::string &s) {
     return false;
 }
 
+void FiltrarCatalogoPs3(std::vector<ItemLoja> &itens, const std::string &tabela) {
+    const auto t = LerTabela(tabela);
+    itens.erase(std::remove_if(itens.begin(), itens.end(), [&t](const ItemLoja &it) {
+        if(ExcluirPort(it, t)) return true;
+        if(it.pasta) return false;
+        std::string sistema = it.sistema;
+        bool demo;
+        NomeLimpo(it.nome, sistema, demo);
+        return (!sistema.empty() && sistema != "PS3") || CodigoDeOutroSistema(it.titulo_id);
+    }), itens.end());
+}
+
 void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string &tabela, const std::string &base, const Classes &classes, Acervo &a) {
     const std::map<std::string, Linha> t = LerTabela(tabela);
     a = Acervo();
@@ -149,13 +180,13 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
     std::map<std::string, int> porUrl;
     for(std::vector<ItemLoja> &l : listas) {
         for(ItemLoja &it : l) {
-            if(it.pasta || it.tipo == ItemOutro) continue;
+            if(it.pasta || it.tipo == ItemOutro || ExcluirPort(it, t)) continue;
             const bool extra = it.tipo == ItemDlc || it.tipo == ItemAtualizacao;
-            if(!extra && it.tipo != ItemDemo && !EhJogo(it)) continue;
+            if(!extra && it.tipo != ItemDemo && !it.caseiro && !EhJogo(it)) continue;
             const auto k = t.find(it.titulo_id.empty() ? "?" + it.nome : it.titulo_id);
             if(k != t.end() && k->second.aba == '-') continue;
             const auto c = classes.find(it.titulo_id);
-            if(k == t.end() && !it.titulo_id.empty() && c != classes.end() && c->second == ClasseApp) continue;  // Netflix, YouTube: aplicativo na lista de jogos
+            if(!it.caseiro && k == t.end() && !it.titulo_id.empty() && c != classes.end() && c->second == ClasseApp) continue;  // Netflix, YouTube: aplicativo na lista de jogos
             const auto u = porUrl.find(it.url);
             if(u != porUrl.end()) {  // o mesmo arquivo em duas lojas
                 ItemLoja &n = a.arquivos[u->second];
@@ -171,6 +202,7 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
             Ficha_ x;
             std::string sistema = it.sistema;
             x.limpo = NomeLimpo(it.nome, sistema, x.demo);
+            if((!sistema.empty() && sistema != "PS3") || (!it.caseiro && CodigoDeOutroSistema(it.titulo_id))) continue;
             it.sistema = sistema;
             martini::Ficha b;
             if(Oriental(x.limpo) && AcharNaBase(base, it.titulo_id, b) && !b.nome.empty()) {
@@ -181,9 +213,9 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
             if(x.demo && it.tipo == ItemJogo) it.tipo = ItemDemo;
             x.demo = it.tipo == ItemDemo;
             Classificar(it);
-            if(k != t.end()) { it.genero = k->second.genero; it.portado = k->second.aba == 'P'; x.limpo = k->second.nome; }
+            if(k != t.end()) { it.genero = k->second.genero; x.limpo = k->second.nome; }
             // Oficial: tem código de jogo de PS3, ou veio sem código de uma lista de PS3. Quem está na tabela, feita à mão, é caseiro.
-            it.caseiro = x.caseiro = k != t.end() || it.portado || !(CodigoDeJogo(it.titulo_id) || (it.titulo_id.empty() && it.sistema == "PS3"));
+            it.caseiro = x.caseiro = it.caseiro || k != t.end() || !(CodigoDeJogo(it.titulo_id) || (it.titulo_id.empty() && it.sistema == "PS3"));
             x.chave = Chave(x.limpo);
             x.linha = k == t.end() ? 0 : 1;
             porUrl[it.url] = int(a.arquivos.size());
@@ -203,11 +235,10 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
         if(std::find(n.begin(), n.end(), f[i].chave) == n.end()) n.push_back(f[i].chave);
     }
     Grupos g;
-    std::map<std::string, int> porCodigo, porNome;
+    std::map<std::string, int> porCodigo[2], porNome;
     std::vector<int> grupo(f.size(), -1);
     const auto nomeDe = [&](std::size_t i) {
-        const ItemLoja &it = a.arquivos[i];
-        return std::string(f[i].caseiro ? it.portado ? "p:" : "h:" : "o:" + (it.sistema.empty() ? std::string("PS3") : it.sistema) + ":") + f[i].chave;
+        return std::string(f[i].caseiro ? "h:" : "o:PS3:") + f[i].chave;
     };
     for(std::size_t i = 0; i < f.size(); ++i) {
         const ItemLoja &it = a.arquivos[i];
@@ -219,7 +250,7 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
             if(q < 0) q = g.Novo();
             m[k] = q;
         };
-        if(!it.titulo_id.empty() && nomesDe[it.titulo_id].size() <= 5) liga(porCodigo, it.titulo_id);
+        if(!it.titulo_id.empty() && nomesDe[it.titulo_id].size() <= 5) liga(porCodigo[it.caseiro], it.titulo_id);
         liga(porNome, f[i].chave.empty() ? "u:" + it.url : nomeDe(i));
         grupo[i] = q;
     }
@@ -228,15 +259,16 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
     for(std::size_t i = 0; i < f.size(); ++i) {
         const ItemLoja &it = a.arquivos[i];
         if(it.tipo != ItemDlc && it.tipo != ItemAtualizacao) continue;
-        auto o = porCodigo.find(it.titulo_id);
-        if(o != porCodigo.end() && !it.titulo_id.empty()) { grupo[i] = o->second; continue; }
+        const auto codigo = porCodigo[it.caseiro].find(it.titulo_id);
+        if(codigo != porCodigo[it.caseiro].end() && !it.titulo_id.empty()) { grupo[i] = codigo->second; continue; }
+        if(it.caseiro) continue;
         auto d = doDisco.find(it.titulo_id);
         if(d == doDisco.end()) {
             int q = -1;
             martini::Ficha b;
             std::string sistema;
             bool demo;
-            if(AcharNaBase(base, it.titulo_id, b)) { o = porNome.find("o:PS3:" + Chave(NomeLimpo(b.nome, sistema, demo))); if(o != porNome.end()) q = o->second; }
+            if(AcharNaBase(base, it.titulo_id, b)) { const auto o = porNome.find("o:PS3:" + Chave(NomeLimpo(b.nome, sistema, demo))); if(o != porNome.end()) q = o->second; }
             d = doDisco.insert(std::make_pair(it.titulo_id, q)).first;
         }
         grupo[i] = d->second;
@@ -285,7 +317,7 @@ void MontarAcervo(std::vector<std::vector<ItemLoja> > &listas, const std::string
                 if(!q.caseiro && AcharNaBase(base, q.titulo_id, b)) capa(CapasDoCodigo(q.titulo_id));
             }
         }
-        if(!n.caseiro) n.genero = n.tipo == ItemDemo ? kGeneroDemo : n.sistema == "PS1" ? kGeneroPs1 : n.sistema == "PS2" ? kGeneroPs2 : n.sistema == "PSP" ? kGeneroPsp : n.sistema == "PCE" ? kGeneroPce : kGeneroPs3;
+        if(!n.caseiro) n.genero = n.tipo == ItemDemo ? kGeneroDemo : kGeneroPs3;
         n.busca = ParaBusca(n.nome + outros + " " + n.autor + " " + n.genero + " " + n.descricao);
         ordem.push_back(ParaBusca(n.nome));
         a.jogos.push_back(ItemLoja());

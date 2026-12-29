@@ -24,6 +24,7 @@ int MinutosDoFuso();               // a hora do console vem em UTC
 
 #ifdef MARTINI_TESTE
 std::string FotoPedida();          // nome da captura pedida pelo roteiro neste quadro, ou ""
+bool Filmando(bool gravou = false);  // |gravou| conta mais um quadro, para as legendas
 bool TextoDoRoteiro(std::string &texto);  // o roteiro responde ao teclado com "texto ..."
 #endif
 

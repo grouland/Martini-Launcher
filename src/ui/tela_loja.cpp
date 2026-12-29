@@ -1,4 +1,4 @@
-// Aba Loja (listas de arquivos) e aba Downloads (fila).
+// Catálogos de Ajustes e aba Downloads (fila).
 #include "telas.hpp"
 
 #include <algorithm>
@@ -132,18 +132,19 @@ void DigitarLoja() {
     std::string e = "https://";
     if(!Teclado("Endereço da loja, ou caminho de um arquivo", e, true) || e.empty() || e == "https://") return;
     if(e[0] != '/' && !EhHttp(e)) e = "https://" + e;
+    if(CatalogoDescontinuado(e)) { Recado("Este catálogo foi descontinuado.", true); return; }
     for(const Loja &l : g_config.lojas) if(l.endereco == e) { Recado("Esta loja já está na lista", true); return; }
     std::string n = EhHttp(e) ? ServidorDe(e) : TituloDoArquivo(NomeSeguro(e));
     Teclado("Nome da loja", n);
     Loja l;
     l.endereco = e;
     l.nome = n.empty() ? "Loja" : n;
-    l.jogos = true;  // as telas Jogos e Portados reúnem todas
+    l.jogos = true;  // inclui a loja em Jogos e Homebrews
     g_config.lojas.push_back(l);
     SalvarConfig();
     g_loja = int(Ativas().size()) - 1;
     g_lado = 0;
-    IrPara(AbaLoja);
+    AbrirCatalogosNosAjustes();
     AbrirLoja(l);
 }
 }
@@ -160,6 +161,7 @@ void TratarLoja(u32 b) {
     const std::vector<int> at = Ativas();
     const int n = int(g_visiveis.size());
     if(g_lado == 0) {
+        if(b & BO) { FecharCatalogosNosAjustes(); return; }
         if(b & BCima) { if(g_loja > 0) --g_loja; else { SubirAoTopo(); return; } }
         if((b & BBaixo) && g_loja < int(at.size())) ++g_loja;  // a última posição é "Adicionar loja"
         if((b & BX) && g_loja == int(at.size())) { AdicionarLoja(); return; }
@@ -247,7 +249,7 @@ void DesenharLoja(float dt) {
     }
 
     if(g_lado == 1 && g_item < n && !g_pag.itens[g_visiveis[g_item]].pasta) Iluminar(CapaDe(g_pag.itens[g_visiveis[g_item]]));
-    Texto(FTitulo, kMargem, 92, "Loja", kTexto);
+    Texto(FTitulo, kMargem, 92, "Lojas", kTexto);
     std::string cab;
     for(std::size_t i = 0; i < g_caminho.size(); ++i) cab += (i ? " / " : "") + g_caminho[i].titulo;
     if(!g_categoria.empty()) cab += " / " + g_categoria;
@@ -261,7 +263,7 @@ void DesenharLoja(float dt) {
     Rodape();
     std::vector<Dica> d = {{BX, g_lado ? "Ver" : "Abrir"}, {BQuadrado, "Atualizar"}, {BSelect, "Buscar"}};
     if(g_temCategorias) d.push_back(Dica{BTriangulo, "Categoria"});
-    if(g_lado) d.push_back(Dica{BO, "Voltar"});
+    d.push_back(Dica{BO, "Voltar"});
     Dicas(d);
 }
 

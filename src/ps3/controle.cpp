@@ -27,11 +27,14 @@ void Evento(u64 s, u64, void *) {
 // Roteiro de teste: uma ordem por linha em USRDIR/roteiro.txt.
 //   espera 60 | x | o | quadrado | triangulo | cima | baixo | esq | dir | l1 | r1 | l2 | r2 | start | select | l3
 //   segura x 40 (aperta e mantém por 40 quadros) | texto <o que o teclado devolve> | foto <nome> | sair
+//   filme (liga e desliga a gravação de todos os quadros em USRDIR/filme.rgb.000, .001...) | legenda <texto do vídeo a partir daqui>
 std::vector<std::string> g_roteiro;
 std::size_t g_linha = 0;
 int g_espera = 0;
 u32 g_presoNoRoteiro = 0;
 std::string g_foto;
+bool g_filmando = false;
+int g_filmados = 0;
 
 u32 DoRoteiro() {
     g_foto.clear();
@@ -45,6 +48,8 @@ u32 DoRoteiro() {
         if(segura) cmd = arg.substr(0, arg.find(' '));
         if(cmd == "espera") { g_espera = std::atoi(arg.c_str()); return 0; }
         if(cmd == "foto") { g_foto = arg; g_espera = 2; return 0; }
+        if(cmd == "filme") { g_filmando = !g_filmando; continue; }
+        if(cmd == "legenda") { Registrar("legenda %d %s", g_filmados, arg.c_str()); continue; }
         if(cmd == "sair") { g_sair = true; return 0; }
         for(int i = 0; i < 15; ++i) if(cmd == nomes[i]) {
             g_espera = segura ? std::atoi(arg.c_str() + cmd.size()) : 3;
@@ -144,6 +149,7 @@ u32 LerControle() {
 
 #ifdef MARTINI_TESTE
 std::string FotoPedida() { return g_foto; }
+bool Filmando(bool gravou) { if(gravou) ++g_filmados; return g_filmando; }
 bool TextoDoRoteiro(std::string &t) {
     if(g_linha >= g_roteiro.size() || !ComecaCom(g_roteiro[g_linha], "texto ")) return false;
     t = g_roteiro[g_linha++].substr(6);

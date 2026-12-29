@@ -22,7 +22,7 @@ const Secao kSecoes[SecTotal] = {
     {SFone, "", "Música e sons", "O que se ouve no Martini.", "A música para sozinha ao abrir um jogo e ao suspender o console.", -1},
     {SJogos, "", "Jogos", "Como os jogos são abertos e o que fazer ao sair deles.", "Os jogos são procurados no disco do PS3 e nos pendrives, em PS3ISO, GAMES e PSXISO.", PagJogos},
     {SPacote, "", "Pacotes", "Instalar arquivos PKG e temas que já estão no console ou num pendrive.", "Copie os arquivos para a raiz do pendrive ou para a pasta packages.", -1},
-    {SLoja, "", "Lojas", "As listas de arquivos que aparecem na Loja.", "Uma loja é o endereço de uma lista na internet, ou um arquivo no console. Use as que você tem o direito de usar.", -1},
+    {SLoja, "", "Lojas", "Gerencie as fontes de Jogos e Homebrews.", "Uma loja é o endereço de uma lista na internet, ou um arquivo no console. Use as que você tem o direito de usar.", -1},
     {SAtualizar, "", "Atualização", "Versões novas do próprio Martini.", "Ajustes, lojas e horas de jogo continuam depois de atualizar.", -1},
     {SInfo, "", "Sobre", "Este console e este programa.", "Programa livre, sob a licença GPLv3. Notas dos jogos: Metacritic, pela Wikipédia.", -1},
     {SRede, "Console", "Rede", "A conexão do PS3 com a sua casa e com a internet.", kNaHora, PagRede},
@@ -40,6 +40,7 @@ const Secao kSecoes[SecTotal] = {
     {SFirmware, "", "Firmware", "O sistema do PS3 instalado neste console.", "Só atualize se já houver HEN para a versão nova.", -1},
 };
 int g_secao = 0, g_foco = 0;
+bool g_catalogos = false;
 bool g_dentro = false;  // controle nas opções da seção
 float g_rola = 0, g_rolaLista = 0;
 // O que vem do disco é lido ao entrar na seção, e não a cada quadro.
@@ -63,7 +64,7 @@ void OpcoesDaLoja(std::size_t i) {
     const Loja l = g_config.lojas[i];
     std::vector<Opcao> op;
     op.push_back(Opcao{l.ativa ? "Desativar" : "Ativar", [i]() { g_config.lojas[i].ativa = !g_config.lojas[i].ativa; SalvarConfig(); }, false});
-    op.push_back(Opcao{l.jogos ? "Tirar de Jogos e Portados" : "Mostrar em Jogos e Portados", [i]() { g_config.lojas[i].jogos = !g_config.lojas[i].jogos; SalvarConfig(); }, false});
+    op.push_back(Opcao{l.jogos ? "Tirar de Jogos e Homebrews" : "Mostrar em Jogos e Homebrews", [i]() { g_config.lojas[i].jogos = !g_config.lojas[i].jogos; SalvarConfig(); }, false});
     op.push_back(Opcao{"Mudar o nome", [i]() { std::string n = g_config.lojas[i].nome; if(Teclado("Nome da loja", n) && !n.empty()) { g_config.lojas[i].nome = n; SalvarConfig(); } }, false});
     op.push_back(Opcao{"Mudar o endereço", [i]() { std::string n = g_config.lojas[i].endereco; if(Teclado("Endereço da loja", n, true) && !n.empty()) { g_config.lojas[i].endereco = n; SalvarConfig(); } }, false});
     op.push_back(Opcao{"Remover", [i]() { g_config.lojas.erase(g_config.lojas.begin() + i); SalvarConfig(); Recado("Loja removida"); }, true});
@@ -346,6 +347,7 @@ std::vector<Linha> Linhas(int secao) {
         r.push_back(Linha{"Módulos de início", "Programas que o HEN carrega ao ser ativado, em boot_plugins.txt.", t, nada, ""});
         r.push_back(Linha{"Versão do HEN", "", VersaoDoHen(), nada, ""});
     } else if(secao == SecLojas) {
+        r.push_back(Linha{"Consultar catálogos", "Veja os arquivos das lojas ativas.", "", AbrirCatalogosNosAjustes, "Abrir"});
         for(std::size_t i = 0; i < g_config.lojas.size(); ++i) {
             const Loja &l = g_config.lojas[i];
             r.push_back(Linha{l.nome, l.endereco, l.ativa ? "Ativa" : "Desativada", [i]() { OpcoesDaLoja(i); }, "Opções"});
@@ -375,8 +377,12 @@ float AlturaDa(const Linha &l) { return l.detalhe.empty() ? 50 : 70; }
 
 }
 
-u32 PosicaoDeAjustes() { return Juntar(Juntar(g_secao, g_foco), g_dentro); }
+void AbrirCatalogosNosAjustes() { g_catalogos = true; Escurecer(); }
+void FecharCatalogosNosAjustes() { if(g_catalogos) { g_catalogos = false; Escurecer(); } }
+
+u32 PosicaoDeAjustes() { return Juntar(g_catalogos, g_catalogos ? PosicaoDaLoja() : Juntar(Juntar(g_secao, g_foco), g_dentro)); }
 void TratarAjustes(u32 b) {
+    if(g_catalogos) { TratarLoja(b); return; }
     const std::vector<Linha> l = Linhas(g_secao);
     if(!g_dentro) {
         const int antes = g_secao;
@@ -413,6 +419,7 @@ void ListaDeSecoes(float dt) {
 }
 
 void DesenharAjustes(float dt) {
+    if(g_catalogos) { DesenharLoja(dt); return; }
     if(g_secao == SecDesempenho && Modulo() == ModuloAtivo && (!g_mediu || Milis() - g_mediu > 3000)) { g_mediu = Milis(); PedirMedidas(); }
     CuidarDoPs3(kSecoes[g_secao].pagina);
     const std::vector<Linha> l = Linhas(g_secao);

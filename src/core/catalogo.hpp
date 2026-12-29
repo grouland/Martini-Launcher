@@ -11,7 +11,7 @@ namespace martini {
 enum TipoDoItem { ItemJogo, ItemDemo, ItemDlc, ItemAtualizacao, ItemOutro };
 
 struct ItemLoja {
-    ItemLoja() : tamanho(0), downloads(0), nota(0), tipo(ItemJogo), pasta(false), soCfw(false), portado(false), caseiro(false) {}
+    ItemLoja() : tamanho(0), downloads(0), nota(0), tipo(ItemJogo), pasta(false), soCfw(false), caseiro(false) {}
     std::string nome, url, arquivo, versao, descricao, autor, categoria, icone, fundo;
     std::string titulo_id;  // NP0APOLLO: diz se já está instalado
     std::string versaoApp;  // APP_VER do pacote (01.00), a que se compara com a instalada; vazia = usar |versao|
@@ -26,12 +26,11 @@ struct ItemLoja {
     std::string loja;       // nome da loja de onde veio
     std::uint64_t tamanho;  // 0 = desconhecido
     std::uint32_t downloads;  // 0 = desconhecido
-    int nota;               // do Metacritic, 0 = sem nota; num portado, a do jogo original
+    int nota;               // do Metacritic, 0 = sem nota
     int tipo;               // TipoDoItem
     bool pasta;             // leva a outro índice
     bool soCfw;             // a loja diz que não serve para o HEN
-    bool portado;           // só no acervo: jogo de outro aparelho trazido para o PS3
-    bool caseiro;           // só no acervo: homebrew ou portado; false = jogo oficial de PS3
+    bool caseiro;           // homebrew no acervo ou em uma fonte dedicada
 };
 
 // Aceita os formatos:
@@ -54,7 +53,7 @@ struct LojaDeArquivo {
     std::string nome, endereco;  // endereço http(s), caminho /dev_..., ou o nome de um arquivo ao lado deste
     std::string guardada;        // só no do pacote: a cópia da lista, para abrir sem internet
     bool ativa;
-    bool jogos;                  // os jogos desta loja também aparecem nas telas Jogos e Portados
+    bool jogos;                  // os jogos desta loja também aparecem nas telas Jogos e Homebrews
 };
 bool LerLojas(const std::string &corpo, std::vector<LojaDeArquivo> &saida, std::string &erro);
 

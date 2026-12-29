@@ -14,7 +14,7 @@
 
 namespace martini {
 
-struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Portados
+struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Homebrews
 enum EstadoItem { NaFila, Baixando, Instalando, ParaInstalar, Concluido, Falhou, Cancelado };
 struct Config {
     Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), voltar(true), instalarPeloPs3(true), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), webmanInstalando(0), musica("*"), sons("*") {}
@@ -26,7 +26,7 @@ struct Config {
     bool instalarPeloPs3;  // false: extraído pelo Martini, sem fechar, mas fora do menu do PS3 até refazer o banco dele
     bool mostrarFps;
     bool telaLenta;        // em 1080p a tela não chegou a 60 quadros por segundo: a automática abre em 720p
-    bool lojasReunidas;    // as lojas gravadas antes da 1.3 já foram postas em Jogos e Portados, uma vez
+    bool lojasReunidas;    // as lojas gravadas antes da 1.3 já foram postas em Jogos e Homebrews, uma vez
     int resolucao;         // ResolucaoAutomatica, Resolucao720 ou ResolucaoDoConsole (video.hpp)
     int ventoinha, alvo, fixa;  // ModoVentoinha, °C e %
     int webmanInstalando;      // 0 não, 1 o instalador dele está sendo extraído, 2 foi aberto (por aqui ou pela Biblioteca): na volta, o Martini confere
@@ -108,10 +108,11 @@ void AbrirPagina(const std::string &titulo, const std::string &endereco);  // ta
 bool PaginaMudou(Pagina &p);  // copia só quando há novidade
 
 // Procura um lojas.json na raiz de um pendrive ou do disco, em segundo plano. LojasIncluidas conta o resultado, uma vez.
+bool CatalogoDescontinuado(const std::string &endereco);
 void IncluirLojasDeArquivo();
 bool LojasIncluidas(std::string &titulo, std::string &texto);
 
-// Os jogos das lojas ligadas que têm a marca |jogos|, para as telas Jogos e Portados.
+// Os jogos das lojas ligadas que têm a marca |jogos|, para as telas Jogos e Homebrews.
 struct EstadoDoAcervo { EstadoDoAcervo() : atualizando(false), guardado(false) {} bool atualizando, guardado; };
 void PedirAcervo();  // pode ser chamada a cada quadro: só lê de novo quando muda quais lojas estão ligadas
 typedef std::shared_ptr<const Acervo> AcervoLido;  // são milhares de itens: todos olham para o mesmo

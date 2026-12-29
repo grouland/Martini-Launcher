@@ -505,16 +505,45 @@ void TerminarQuadro() {
 }
 float QuadrosPorSegundo() { return g_fps; }
 
-bool SalvarQuadro(const std::string &png) {
 #ifdef MARTINI_TESTE
-    // Chamar depois de TerminarQuadro: copia o quadro que acabou de ir para a tela.
+// Chamar depois de TerminarQuadro: copia o quadro que acabou de ir para a tela.
+static void CopiarQuadro(std::vector<u8> &d) {
     for(int i = 0; i < 5000 && gcmGetFlipStatus() != 0; ++i) usleep(200);
     const int w = Video_Resolution.width, h = Video_Resolution.height;
-    std::vector<u8> d(w * h * 3);
+    d.resize(w * h * 3);
     for(int y = 0; y < h; ++y) {
         const u32 *l = (const u32 *)((const u8 *)Video_buffer[!Video_currentBuffer] + y * Video_pitch);
         for(int x = 0; x < w; ++x) { const u32 v = l[x]; u8 *p = &d[(y * w + x) * 3]; p[0] = v >> 16; p[1] = v >> 8; p[2] = v; }
     }
+}
+#endif
+
+bool FilmarQuadro(const std::string &rgb) {
+#ifdef MARTINI_TESTE
+    static std::vector<u8> d;
+    static FILE *f = 0;
+    static int n = 0;
+    if(n % 300 == 0) {  // em partes: um arquivo só passaria do que o fopen daqui alcança
+        char t[8];
+        snprintf(t, sizeof t, ".%03d", n / 300);
+        if(f) fclose(f);
+        f = fopen((rgb + t).c_str(), "wb");
+    }
+    if(!f) return false;
+    ++n;
+    CopiarQuadro(d);
+    return fwrite(&d[0], 1, d.size(), f) == d.size();
+#else
+    (void)rgb;
+    return false;
+#endif
+}
+
+bool SalvarQuadro(const std::string &png) {
+#ifdef MARTINI_TESTE
+    const int w = Video_Resolution.width, h = Video_Resolution.height;
+    std::vector<u8> d;
+    CopiarQuadro(d);
     stbi_write_png_compression_level = 3;
     int n = 0;
     u8 *arq = stbi_write_png_to_mem(&d[0], w * 3, w, h, 3, &n);

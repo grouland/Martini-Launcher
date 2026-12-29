@@ -6,7 +6,7 @@
 
 namespace martini {
 
-enum Aba { AbaInicio, AbaBiblioteca, AbaTrofeus, AbaJogos, AbaPortados, AbaLoja, AbaDownloads, AbaAjustes, AbaTotal };
+enum Aba { AbaInicio, AbaBiblioteca, AbaTrofeus, AbaJogos, AbaHomebrews, AbaDownloads, AbaAjustes, AbaTotal };
 
 struct Estado {
     Estado() : aba(AbaInicio), topo(-1), carregou(false), sair(false), tempo(0) {}
@@ -80,7 +80,7 @@ u32 PosicaoDoTitulo();
 u32 PosicaoDosTrofeus();
 u32 PosicaoDeJogos();
 u32 PosicaoDaBiblioteca();
-u32 PosicaoDeDescobrir();             // Jogos ou Portados, a que estiver aberta
+u32 PosicaoDeDescobrir();             // Jogos ou Homebrews, a que estiver aberta
 u32 PosicaoDaLoja();
 u32 PosicaoDosDownloads();
 u32 PosicaoDeAjustes();
@@ -89,6 +89,8 @@ void TratarTrofeus(u32 b);    void DesenharTrofeus(float dt);
 void TratarJogos(u32 b);      void DesenharJogos(float dt);
 void TratarBiblioteca(u32 b); void DesenharBiblioteca(float dt);
 void TratarDescobrir(u32 b);  void DesenharDescobrir(float dt);
+void AbrirCatalogosNosAjustes();
+void FecharCatalogosNosAjustes();
 void TratarLoja(u32 b);       void DesenharLoja(float dt);
 void TratarDownloads(u32 b);  void DesenharDownloads(float dt);
 void TratarAjustes(u32 b);    void DesenharAjustes(float dt);

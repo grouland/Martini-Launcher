@@ -139,7 +139,7 @@ void Cartao(float x, const std::string &rotulo, const std::string &valor) {
 
 void SemJogos() {
     if(!g.carregou) { Girador(640, 330, g.tempo); Texto(FCorpo, 640 - LarguraTexto(FCorpo, "Procurando seus jogos") / 2, 372, "Procurando seus jogos", kTexto2); return; }
-    Vazio("Nada por aqui ainda", "Baixe um jogo em Jogos ou Portados, ou copie seus jogos para PS3ISO, GAMES ou PSXISO\nno disco do PS3 ou em um pendrive.", 640, 280);
+    Vazio("Nada por aqui ainda", "Baixe um título em Jogos ou Homebrews, ou copie seus jogos para PS3ISO, GAMES ou PSXISO\nno disco do PS3 ou em um pendrive.", 640, 280);
 }
 
 }
