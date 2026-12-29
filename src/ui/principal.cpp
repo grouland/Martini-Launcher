@@ -9,6 +9,7 @@
 #include "../core/texto.hpp"
 #include "../ps3/console.hpp"
 #include "../ps3/rede.hpp"
+#include "../ps3/som.hpp"
 
 SYS_PROCESS_PARAM(1001, 0x100000)
 
@@ -18,14 +19,17 @@ Estado g;
 
 namespace {
 Textura g_logo;
-float g_abas[AbaTotal] = {0}, g_mostra = 0, g_entra = 1;
+float g_abas[AbaTotal + 1] = {0}, g_mostra = 0, g_entra = 1;
 u64 g_ultimo = 0, g_livre = 0, g_livreEm = 0;
 int g_fuso = 0;
+bool g_suspenso = false, g_cortado = false;
+float g_suspensoHa = 0;   // segundos desde que a tela apagou
+u64 g_acordou = 0;
 
 // Um ícone da barra. Quem está com o controle, ou acabou de ser aberto, mostra o nome.
 float IconeDoTopo(int i, float x, float dt) {
-    static const char *n[] = {"Jogos", "Biblioteca", "Troféus", "Loja", "Downloads", "Ajustes"};
-    static const Simbolo s[] = {SJogos, SBiblioteca, STrofeus, SLoja, SDownloads, SAjustes};
+    static const char *n[] = {"Início", "Biblioteca", "Troféus", "Jogos", "Portados", "Loja", "Downloads", "Ajustes", "Desligar"};
+    static const Simbolo s[] = {SInicio, SBiblioteca, STrofeus, SJogos, SPortados, SLoja, SDownloads, SAjustes, SEnergia};
     const bool on = i == g.aba, foco = i == g.topo;
     g_abas[i] = Aproximar(g_abas[i], foco || (g.topo < 0 && on && g_mostra > 0) ? 1 : 0, dt, 16);
     float w = 44;
@@ -50,17 +54,18 @@ void Topo(float dt) {
     float x = kMargem + 48;
     DesenharBotao(BL2, x, 30, 24, 0xFFFFFF90);
     x += 36;
-    for(int i = AbaJogos; i <= AbaLoja; ++i) x += IconeDoTopo(i, x, dt) + 8;
+    for(int i = AbaInicio; i <= AbaLoja; ++i) x += IconeDoTopo(i, x, dt) + 8;
     DesenharBotao(BR2, x + 4, 30, 24, 0xFFFFFF90);
 
     const u64 s = Agora();
-    if(!g_livreEm || s - g_livreEm > 10) { g_livreEm = s; g_livre = EspacoLivre(); g_fuso = MinutosDoFuso(); }
+    if(!g_livreEm || s - g_livreEm > 10) { g_livreEm = s; g_fuso = MinutosDoFuso(); }
+    g_livre = LivreNoDisco();
     const u32 m = u32((s / 60 + g_fuso) % 1440);
     char h[8];
     snprintf(h, sizeof h, "%02u:%02u", (unsigned)(m / 60), (unsigned)(m % 60));
     float d = 1280 - kMargem - LarguraTexto(FMedia, h);
     Texto(FMedia, d, 24, h, kTexto);
-    const std::string l = TamanhoLegivel(g_livre) + " livres";
+    const std::string l = g_livre ? TamanhoLegivel(g_livre) + " livres" : "";
     d -= LarguraTexto(FPequena, l) + 24;
     Texto(FPequena, d, 31, l, kTexto2);
     const std::string e = Console().hen ? "HEN" : Console().cobra ? "Cobra" : "Sem HEN";
@@ -68,16 +73,99 @@ void Topo(float dt) {
     Texto(FPequena, d, 31, e, kTexto2);
     RetRedondo(d - 16, 38, 8, 8, 4, Console().cobra ? kOliva : kErro);
     d -= 40;
-    static float w[2] = {44, 44};  // a largura do quadro anterior basta para alinhar pela direita
-    d -= w[1];
+    static float w[3] = {44, 44, 44};  // a largura do quadro anterior basta para alinhar pela direita
+    d -= w[2];
+    const float xe = d;
+    d -= 8 + w[1];
     const float xa = d, xd = d - 8 - w[0];
+    w[2] = IconeDoTopo(AbaTotal, xe, dt);
     w[1] = IconeDoTopo(AbaAjustes, xa, dt);
     w[0] = IconeDoTopo(AbaDownloads, xd, dt);
 }
 
+// A tela aberta e a barra do alto: tudo o que um painel cobre.
+void Conteudo(float dt) {
+    g_focoAceso = g.topo < 0;
+    if(TituloAberto()) DesenharTitulo(dt);
+    else switch(g.aba) {
+        case AbaInicio: DesenharJogos(dt); break;
+        case AbaJogos:
+        case AbaPortados: DesenharDescobrir(dt); break;
+        case AbaBiblioteca: DesenharBiblioteca(dt); break;
+        case AbaTrofeus: DesenharTrofeus(dt); break;
+        case AbaLoja: DesenharLoja(dt); break;
+        case AbaDownloads: DesenharDownloads(dt); break;
+        case AbaAjustes: DesenharAjustes(dt); break;
+    }
+    g_focoAceso = true;
+    // Troca de aba: a tela nova surge do escuro, sem deslocar o conteúdo.
+    g_entra = Aproximar(g_entra, 0, dt, 12);
+    if(g_entra > 0.01f) FundoDesfocado(TituloAberto() ? 0 : 70, TituloAberto() ? 720 : 650, g_entra, g_entra);
+    if(!TituloAberto()) Topo(dt);
+}
+
+void Fps() {
+    char t[24];
+    snprintf(t, sizeof t, "%.0f fps  %s", QuadrosPorSegundo(), ResolucaoAtual().c_str());
+    const float w = LarguraTexto(FMini, t) + 16;
+    Ret(0, 0, w, 20, 0x000000A0);
+    Texto(FMini, 8, 1, t, kOliva);
+}
+
+// Na resolução automática, uma tela que não chega a 60 quadros por segundo em 1080p abre em 720p da próxima vez.
+void VigiarFluidez() {
+    static u64 vez = 0;
+    static float soma = 0;
+    static int n = 0, inicio = 0;
+    if(g_config.resolucao != ResolucaoAutomatica || g_config.telaLenta || ResolucaoAtual() != "1080p" || Agora() == vez || Agora() - g_acordou < 4) return;
+    vez = Agora();
+    if(++inicio <= 10) return;  // a abertura lê o disco inteiro e não serve de medida
+    soma += QuadrosPorSegundo();
+    if(++n < 20) return;
+    const float media = soma / n;
+    soma = 0;
+    n = 0;
+    if(media >= 57) return;
+    Registrar("video: média de %.1f quadros em 1080p; a próxima abertura será em 720p", media);
+    g_config.telaLenta = true;
+    SalvarConfig();
+    Recado("Para ficar mais fluido, o Martini vai abrir em 720p da próxima vez");
+}
+
+void Fotografar() {
+#ifdef MARTINI_TESTE
+    const std::string f = FotoPedida();
+    if(!f.empty()) Registrar("foto %s: %s", f.c_str(), SalvarQuadro(std::string(kPasta) + "/" + f + ".png") ? "ok" : "falhou");
+#endif
+}
+
+// Suspenso: depois do aviso, o módulo corta o HDMI e nada mais é desenhado; o chip gráfico esfria. Sem o módulo, tela preta.
+void QuadroSuspenso(u32 botoes) {
+    if(botoes || MenuDoSistemaAberto()) {
+        if(g_cortado) { CortarTela(false); Dormir(1200); ReacenderVideo(); }  // o módulo olha o arquivo várias vezes por segundo
+        g_suspenso = g_cortado = false;
+        g_acordou = Agora();
+        g_ultimo = 0;
+        Escurecer();
+        Registrar("de volta da suspensão");
+        return;
+    }
+    g_suspensoHa += 0.05f;
+    if(g_cortado) { Dormir(100); return; }
+    if(g_suspensoHa >= 4) g_cortado = CortarTela(true);
+    ComecarQuadro(0x000000FF);
+    Ret(0, 0, 1280, 720, 0x000000FF);
+    const float a = std::min(1.0f, 4 - g_suspensoHa);
+    const std::string s = "Console suspenso. Aperte qualquer botão para voltar";
+    if(a > 0) Texto(FCorpo, 640 - LarguraTexto(FCorpo, s) / 2, 345, s, ComAlfa(kTexto2, a));
+    TerminarQuadro();
+    Fotografar();
+    Dormir(50);
+}
+
 void Quadro() {
-    const u64 agora = Milis();
-    float dt = g_ultimo ? (agora - g_ultimo) / 1000.0f : 0.016f;
+    const u64 agora = Micros();
+    float dt = g_ultimo ? (agora - g_ultimo) / 1000000.0f : 0.016f;
     g_ultimo = agora;
     if(dt > 0.05f) dt = 0.05f;
     g.tempo += dt;
@@ -91,52 +179,59 @@ void Quadro() {
     if(TrofeusProntos(g.trofeus))
         std::stable_sort(g.trofeus.begin(), g.trofeus.end(), [](const Conjunto &a, const Conjunto &b) { return a.Ultimo() > b.Ultimo(); });
 
-    ComecarQuadro(kFundo);
-    // Brilho discreto de fundo, para as abas sem imagem não ficarem chapadas.
-    Brilho(860 + std::sin(g.tempo * 0.13f) * 90, -160, 420, 320, 380, 0x3B4A8A70);
-    Brilho(-80 + std::cos(g.tempo * 0.11f) * 80, 480, 360, 260, 340, 0x5A6B2A58);
-    if(TituloAberto()) DesenharTitulo(dt);
-    else DesenharAmbiente(dt);
-    g_focoAceso = g.topo < 0;
-    if(!TituloAberto()) switch(g.aba) {
-        case AbaJogos: DesenharJogos(dt); break;
-        case AbaBiblioteca: DesenharBiblioteca(dt); break;
-        case AbaTrofeus: DesenharTrofeus(dt); break;
-        case AbaLoja: DesenharLoja(dt); break;
-        case AbaDownloads: DesenharDownloads(dt); break;
-        case AbaAjustes: DesenharAjustes(dt); break;
+    // Atrás de um painel já aberto só há o véu, que é uma imagem pronta.
+    const bool soVeu = Coberto() && (ModalAberto() || TecladoAberto());
+    if(!soVeu) {
+        if(TituloAberto()) CenaDoTitulo(dt);
+        else if(TemCenaDeJogo()) CenaDoJogo(dt);
+        else CenaAmbiente(dt);
     }
-    g_focoAceso = true;
-    // Troca de aba: a tela nova surge do escuro, sem deslocar o conteúdo.
-    g_entra = Aproximar(g_entra, 0, dt, 12);
-    if(g_entra > 0.01f) FundoDesfocado(TituloAberto() ? 0 : 70, TituloAberto() ? 720 : 650, g_entra, g_entra);
-    if(!TituloAberto()) Topo(dt);
+    ComecarQuadro(kFundo, soVeu);
+    if(!soVeu) Conteudo(dt);
     DesenharModal(dt);
     DesenharTeclado(dt);
     DesenharAbertura(dt);
     DesenharRecado(dt);
+    if(g_config.mostrarFps) Fps();
     TerminarQuadro();
-#ifdef MARTINI_TESTE
-    const std::string f = FotoPedida();
-    if(!f.empty()) Registrar("foto %s: %s", f.c_str(), SalvarQuadro(std::string(kPasta) + "/" + f + ".png") ? "ok" : "falhou");
-#endif
+    Fotografar();
 }
 
 }
 
+// Brilho discreto, para o fundo sem imagem não ficar chapado.
+void LuzesDeFundo(float t) {
+    Brilho(860 + std::sin(t * 0.13f) * 90, -160, 420, 320, 380, 0x3B4A8A70);
+    Brilho(-80 + std::cos(t * 0.11f) * 80, 480, 360, 260, 340, 0x5A6B2A58);
+}
 void Escurecer() { g_entra = 1; }
 void IrPara(int a) { g.topo = -1; if(a != g.aba) { g.aba = a; g_mostra = 1.6f; Escurecer(); } }
 void SubirAoTopo() { g.topo = g.aba; }
+void Suspender() { g_suspenso = true; g_suspensoHa = 0; Registrar("suspenso"); }
 
 namespace {
+u32 Posicao() {
+    static u32 (*const telas[])() = {PosicaoDeJogos, PosicaoDaBiblioteca, PosicaoDosTrofeus, PosicaoDeDescobrir, PosicaoDeDescobrir, PosicaoDaLoja, PosicaoDosDownloads, PosicaoDeAjustes};
+    return Juntar(Juntar(g.aba * 16 + g.topo, telas[g.aba]()), Juntar(PosicaoDoModal(), PosicaoDoTitulo()));
+}
+// Direção que não leva a lugar nenhum avisa uma vez, e não a cada repetição.
+void SomDoBotao(u32 b, bool mudou) {
+    const bool teclado = HouveTeclado();
+    if(HouveAviso()) Tocar(SomAviso);
+    else if(teclado || !b) return;
+    else if(b & BX) Tocar(SomEntrar);
+    else if(b & BO) { if(mudou) Tocar(SomVoltar); }
+    else if(b & (BCima | BBaixo | BEsq | BDir)) { if(mudou) Tocar(SomMover); else if(!Repetindo()) Tocar(SomAviso); }
+    else if(mudou) Tocar(b & (BL1 | BR1 | BL2 | BR2) ? SomMover : SomEntrar);
+}
 void OferecerInicio() {
     g_config.perguntouInicio = true;
     SalvarConfig();
     std::vector<Opcao> op;
     op.push_back(Opcao{"Sim, abrir com o console", []() { MudarInicio(true); }, false});
     op.push_back(Opcao{"Agora não", std::function<void()>(), false});
-    AbrirMenu("Deixar o Martini como tela inicial?", "Toda vez que o HEN for ativado, o Martini abre sozinho. Ao fechar um jogo, o console volta para cá. "
-              "Quando quiser ficar no menu do PS3, aperte R2 durante o aviso. Você pode mudar isso em Ajustes.", op);
+    AbrirMenu("Deixar o Martini como tela inicial?", "Toda vez que o HEN for ativado, o Martini abre sozinho. Para ficar no menu do PS3, aperte R2 durante o aviso. "
+              "Se um dia o HEN não terminar de ativar, segure R2 ao ativá-lo: ele liga sem o Martini. Você pode mudar isso em Ajustes.", op);
 }
 }
 void DesenharQuadro() { Quadro(); }
@@ -157,6 +252,7 @@ void Rodar() {
     if(AplicarPendente()) { Reabrir(); return; }
     DetectarConsole();
     IniciarControle();
+    EscolherResolucao(g_config.resolucao == ResolucaoAutomatica && g_config.telaLenta ? int(Resolucao720) : g_config.resolucao);
     if(!IniciarVideo()) { Registrar("o vídeo não abriu"); return; }
     CarregarPng(std::string(kPasta) + "/logo.png", g_logo);
     Apresentar();
@@ -167,15 +263,20 @@ void Rodar() {
     CriarTarefa("rede", IniciarRede);
     IniciarAtualizador();
     IniciarServicos();
+    IniciarSom(g_config.musica, g_config.sons);
     Registrar("pronto em %d ms", int(Milis() - t0));
     int quadros = 0;
     while(!PediuSair() && !g.sair && !PrecisaReabrir()) {
+        PausarMusica(g_suspenso || Abrindo());
+        if(g_suspenso) { QuadroSuspenso(LerControle()); continue; }
         std::string titulo, texto;
         bool erro = false;
         if(!ModalAberto() && AvisoDaAtualizacao(titulo, texto, erro)) { if(titulo.empty()) Recado(texto, erro); else Avisar(titulo, texto); }
+        std::string tituloLojas, textoLojas;
+        if(!ModalAberto() && LojasIncluidas(tituloLojas, textoLojas)) Avisar(tituloLojas, textoLojas);
         if(!ModalAberto() && g.carregou && !g_config.perguntouInicio && Modulo() == ModuloAtivo) OferecerInicio();
-        const u32 b = LerControle();
-        if(b && !Abrindo()) {
+        const u32 lido = LerControle(), b = Abrindo() ? 0 : lido, antes = Posicao();
+        if(b) {
             if(ModalAberto()) TratarModal(b);
             else if(TituloAberto()) TratarTitulo(b);
             else if(b & BL2) IrPara((g.aba + AbaTotal - 1) % AbaTotal);
@@ -183,12 +284,15 @@ void Rodar() {
             else if(b & BStart) IrPara(AbaAjustes);
             else if(g.topo >= 0) {
                 if((b & BEsq) && g.topo > 0) --g.topo;
-                if((b & BDir) && g.topo + 1 < AbaTotal) ++g.topo;
-                if(b & BX) IrPara(g.topo);
+                if((b & BDir) && g.topo < AbaTotal) ++g.topo;
+                if((b & BX) && g.topo == AbaTotal) MenuDeEnergia();
+                else if(b & BX) IrPara(g.topo);
                 else if(b & (BBaixo | BO)) g.topo = -1;
             }
             else switch(g.aba) {
-                case AbaJogos: TratarJogos(b); break;
+                case AbaInicio: TratarJogos(b); break;
+                case AbaJogos:
+                case AbaPortados: TratarDescobrir(b); break;
                 case AbaBiblioteca: TratarBiblioteca(b); break;
                 case AbaTrofeus: TratarTrofeus(b); break;
                 case AbaLoja: TratarLoja(b); break;
@@ -196,10 +300,13 @@ void Rodar() {
                 case AbaAjustes: TratarAjustes(b); break;
             }
         }
+        SomDoBotao(b, Posicao() != antes);
         Quadro();
         // Só depois de desenhar de verdade: se a tela não vier, o módulo do menu para de insistir.
+        VigiarFluidez();
         if(++quadros == 30) { ConfirmarAbertura(); Registrar("tela no ar em %d ms", int(Milis() - t0)); }
     }
+    EncerrarSom();
     EncerrarServicos();
     if(PrecisaReabrir() && !PediuSair()) Reabrir();
     Registrar("saindo");

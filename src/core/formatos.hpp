@@ -31,6 +31,9 @@ struct Faixa { std::uint32_t lba; bool audio; };
 // false: um BIN por faixa, que o Cobra não monta.
 bool LerCue(const std::string &texto, std::string &bin, std::vector<Faixa> &faixas);
 
+// Cartão de memória de PS1 formatado e vazio (128 KB), no formato .VM1 do PS3.
+std::string CartaoDePs1();
+
 // BLES01234, NPUB30000...: título comercial. Homebrew usa outros códigos.
 bool CodigoDeJogo(const std::string &id);
 

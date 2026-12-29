@@ -11,7 +11,7 @@ OBJ    := $(patsubst src/%.cpp,$(B)/%.o,$(FONTES))
 PPU    := /ps3dev/ppu
 MAQ    := -mhard-float -fmodulo-sched -ffunction-sections -fdata-sections -mcpu=cell
 CXXF   := -std=gnu++14 -O2 -Wall -Wno-unused-function $(MAQ) -I$(PPU)/include -I/ps3dev/portlibs/ppu/include $(if $(TESTE),-DMARTINI_TESTE)
-LIBS   := -ltiny3d -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lz -lrsx -lgcm_sys -lio -lsysutil -lsysmodule -lnetctl -lnet -lsysfs -lrt -llv2 -lm
+LIBS   := -ltiny3d -lcurl -lmbedtls -lmbedx509 -lmbedcrypto -lz -lrsx -lgcm_sys -lio -laudio -lsysutil -lsysmodule -lnetctl -lnet -lsysfs -lrt -llv2 -lm
 
 # Módulo do menu do PS3: feito na imagem martini-modulo ("make modulo"), entra no pacote como martini.sprx.
 MODULO   := /build/modulo
@@ -46,7 +46,7 @@ $(SAIDA)/MartiniLauncher.pkg: $(B)/pkg/USRDIR/EBOOT.BIN
 
 .PHONY: modulo pacote pasta
 modulo: $(MODULO)/martini.sprx
-$(MODULO)/martini.sprx: src/residente/residente.c src/residente/xsetting.nids src/ps3/sistema.hpp
+$(MODULO)/martini.sprx: src/residente/residente.c src/residente/xsetting.nids src/ps3/sistema.hpp src/core/opcoes.def
 	@mkdir -p $(MODULO)
 	@prxgen nids src/residente/xsetting.nids -o $(MODULO)/exports.h
 	@printf '#define LIBRARY_NAME "xsetting"\n#define LIBRARY_SYMBOL __martini_xsetting_fnids\n#define LIBRARY_HEADER_1 0x2c000001\n#define LIBRARY_HEADER_2 0x0009\n' > $(MODULO)/config.h

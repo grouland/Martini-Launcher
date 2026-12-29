@@ -15,9 +15,13 @@
 | Abre a Biblioteca | Tudo o que está no console, em uma grade com filtros, favoritos e busca |
 | Abre os detalhes de um título | Capa, banner, estúdio, ano, gênero, horas jogadas e troféus |
 | Abre os Troféus | Todos os jogos com troféus, a porcentagem de cada um e o que falta |
+| Abre Jogos ou Portados | Os jogos de todos os catálogos juntos: os melhor e os pior avaliados, os mais baixados, as novidades, gêneros, ordem, filtros e busca |
 | Escolhe um item na Loja | O arquivo é baixado, conferido e instalado; dá para abrir em seguida |
-| Abre a Loja sem internet | Os homebrews essenciais já vêm dentro do Martini e são instalados na hora, menos o ManaGunZ, que é baixado |
-| Adiciona uma loja | Uma lista sua, por endereço de internet ou por arquivo no console |
+| Abre um PKG do pendrive | Ele é instalado em Ajustes → Pacotes, sem sair do Martini |
+| Quer ajustar o console | Rede, vídeo, som, idioma, energia, controle dos pais, ventoinha e opções do HEN, sem sair do Martini |
+| Quer desligar | O botão ao lado de Ajustes tem Desligar, Reiniciar e Suspender, que corta a imagem na TV e deixa os downloads seguirem; qualquer botão do controle volta. O PS3 não tem modo de repouso: suspenso, ele continua ligado |
+| Abre a Loja sem internet | As listas e as capas já vêm no pacote. Os homebrews essenciais já vêm dentro do Martini e são instalados na hora, menos o ManaGunZ, que é baixado |
+| Adiciona uma loja | Uma lista sua, por endereço de internet, por arquivo no console, ou várias de uma vez com um `lojas.json` no pendrive |
 | Abre o Martini quando saiu versão nova | Um aviso, e a atualização em um botão, sem pendrive |
 | Fecha no meio de um download | Ele continua de onde parou quando você voltar |
 
@@ -42,8 +46,34 @@ Você muda isso em **Ajustes → Tela inicial**. Não precisa do webMAN MOD, e n
 memória interna do sistema: o Martini acrescenta uma linha ao `/dev_hdd0/boot_plugins.txt`, a lista de módulos
 que o próprio HEN carrega, e mantém as que já estavam lá.
 
-**Se algo der errado:** segure R2 ao ativar o HEN, e ele não carrega nenhum módulo. Depois de duas aberturas sem
-sucesso, o Martini desiste sozinho. Se você reinstalar o HEN, abra o Martini uma vez para ligar de novo.
+**Se o HEN não terminar de ativar:** segure **R2** ao escolher Enable HEN, até aparecer "Welcome to PS3HEN". Ele liga sem
+carregar nenhum módulo; abra o Martini e desligue a opção. Se não bastar, ponha um arquivo `boot_plugins.txt` vazio na raiz de um
+pendrive FAT32, na porta USB mais à direita: o HEN usa esse no lugar do que está no disco. Se uma partida não termina, o Martini não
+abre sozinho na seguinte. Se você reinstalar o HEN, abra o Martini uma vez para ligar de novo.
+
+## Ajustes do console
+
+![Ajustes](docs/imagens/ajustes.png)
+
+| Seção | O que tem |
+|---|---|
+| Tela inicial | Abrir com o console, resolução do Martini e quadros por segundo |
+| Música e sons | Quatro músicas de fundo e três conjuntos de sons de navegação, ou desligados |
+| Jogos | Abrir direto ou só montar, voltar ao Martini ao sair de um jogo, módulo |
+| Pacotes | PKG e temas no console ou no pendrive, pelo Martini ou pelo instalador do PS3 |
+| Rede | Cabo ou sem fio, procurar redes, senha, IP, DNS, proxy, UPnP e servidores de mídia |
+| Vídeo e Som | Resolução, cores, descanso de tela e saída de som |
+| Filmes e Música | Idiomas, ampliação e som de BD e DVD, cópia de CDs e reprodução |
+| Sistema, Data e hora, Controles | Idioma, nome, avisos, fuso, formatos, vibração e bateria |
+| Energia | Desligar sozinho, refazer o banco de dados, reiniciar e desligar |
+| Controle dos pais | Níveis de jogos e filmes, navegador e senha. Pede a senha do PS3 |
+| Desempenho | Temperaturas, ventoinha automática, por temperatura ou fixa, e velocidade do chip gráfico |
+| HEN | As opções do próprio HEN |
+| Firmware | Versão instalada, a mais nova da Sony e a do pendrive, e o atualizador do PS3. **Só atualize se já houver HEN para a versão nova** |
+
+**Ventoinha:** a partir de 78 °C ela acelera, qualquer que seja a escolha. **Velocidade do chip gráfico:** só em console com acesso à LV1,
+o que o HEN não oferece; nos outros a opção aparece como indisponível. O que só a tela
+do PS3 faz, como Bluetooth, usuários, backup e acertar o relógio à mão, abre por "Mais opções no PS3". As seções do console precisam do módulo do Martini ligado.
 
 ## Horas e troféus
 
@@ -67,8 +97,6 @@ desenha uma capa com o nome. O banner é o do jogo; sem ele, a capa ampliada e d
 
 Em **Ajustes → Atualização**:
 
-![Ajustes](docs/imagens/ajustes.png)
-
 | Opção | O que faz |
 |---|---|
 | Procurar atualização | Procura agora. Se houver versão nova, mostra as novidades e **Atualizar agora**: baixa, troca e reabre |
@@ -87,8 +115,8 @@ No disco do PS3 (`/dev_hdd0`) ou em um pendrive:
 | `GAMES` ou `GAMEZ` | Jogos de PS3 em pasta |
 | `PSXISO` | Jogos de PS1 em `.cue` com `.bin`, ou `.iso`. Arquivos `.chd` não são aceitos: converta antes |
 
-Jogos e aplicativos instalados aparecem sozinhos. ISO e pasta exigem o HEN ativo. Um jogo de PS1 é
-montado, e você o abre pelo ícone de disco no menu do PS3.
+Jogos e aplicativos instalados aparecem sozinhos, inclusive os de PS1, PS2 e PSP da PlayStation Store. ISO e pasta exigem o HEN ativo.
+Imagens de PS2 e de PSP não abrem no HEN: só em console com CFW.
 
 ## Controles
 
@@ -96,12 +124,12 @@ montado, e você o abre pelo ícone de disco no menu do PS3.
 |---|---|
 | L2 e R2 | Trocam de tela |
 | Para cima, no alto da tela | Leva à barra de ícones: escolha com esquerda e direita e entre com X |
-| Para baixo, em Jogos | Leva aos botões do jogo: abrir, favoritar, detalhes e opções |
-| L1 e R1 | Trocam o filtro; na loja, pulam 5 itens |
+| Para baixo, no Início | Leva aos botões do jogo: abrir, favoritar, detalhes e opções |
+| L1 e R1 | Trocam o filtro ou o gênero; na Loja, pulam 5 itens |
 | X e círculo | Confirmam e voltam |
-| Triângulo | Opções do jogo, como desinstalar |
-| Quadrado | Favorita; na Loja, atualiza; em Downloads, limpa os terminados |
-| SELECT | Detalhes do jogo em Jogos; busca na Biblioteca e na Loja |
+| Triângulo | Opções do jogo, como desinstalar; filtra em Jogos e Portados; categoria na Loja |
+| Quadrado | Favorita; ordena em Jogos e Portados; na Loja, atualiza; em Downloads, limpa os terminados |
+| SELECT | Detalhes do jogo no Início; busca na Biblioteca, em Jogos, em Portados e na Loja |
 | START | Ajustes |
 
 ![Menu de um jogo](docs/imagens/menu.png)
@@ -110,6 +138,55 @@ No teclado: quadrado apaga, triângulo dá espaço, L1 e R1 movem o cursor, L2 �
 símbolos e R2 conclui. Segure X em uma vogal, no C ou no N para ver os acentos.
 
 ![Teclado](docs/imagens/teclado.png)
+
+## Jogos e Portados
+
+![Portados](docs/imagens/jogos.png)
+
+**Jogos** tem os feitos para o PS3 e os livres; **Portados**, os de outros aparelhos trazidos para ele. As duas juntam as lojas ligadas em
+Ajustes → Lojas que têm a opção "Mostrar em Jogos e Portados".
+
+**A etiqueta sob cada jogo, nestas telas e na Biblioteca,** é a nota do Metacritic (0 a 100; verde a partir de 75, amarela a partir de 50, vermelha abaixo disso).
+É ela que ordena "Melhor avaliados". Num portado, a nota é a do jogo original. Um traço quer dizer sem nota: é o caso da maioria dos jogos caseiros.
+
+**Os portados trazem só o motor.** Os arquivos do jogo são os da sua cópia e não vêm junto; na página de vários deles está escrito o que copiar e para onde.
+
+## Lojas que já vêm
+
+- **Homebrews essenciais:** seis programas, cinco deles dentro do próprio Martini.
+- **Jogos e emuladores livres:** 32 itens de código aberto, baixados do GitHub dos autores: jogos de PS3, PS1 e PS2, emuladores e
+  utilitários. Nenhum traz BIOS nem jogo comercial. É também um exemplo para copiar: [`jogos-livres.json`](pkg/USRDIR/jogos-livres.json).
+
+- **Ports de jogos:** 22 pacotes, do GitHub dos autores, com o que falta copiar escrito em português.
+- **Homebrew Catalog** e **Crossflow:** perto de 200 itens cada um, atualizados pela internet pelos autores dessas listas. O Martini não escolhe nem confere o que entra nelas.
+
+Pacotes que podem trocar arquivos do sistema do PS3 pedem confirmação antes. Para tirar uma loja, vá em Ajustes → Lojas.
+
+## Incluir as suas lojas
+
+Use lojas e arquivos que você tem o direito de usar: o Martini não confere isso por você. Há três jeitos:
+
+1. **Pelo controle:** Loja → Adicionar loja → Digitar o endereço.
+2. **Por um arquivo no pendrive:** grave um `lojas.json` na raiz dele e escolha Loja → Adicionar loja → Ler o lojas.json de um pendrive. Serve também `/dev_hdd0/lojas.json`, enviado por FTP.
+3. **Antes de compilar:** acrescente a loja em [`pkg/USRDIR/lojas.json`](pkg/USRDIR/lojas.json), o arquivo que diz quais já vêm no Martini.
+
+```json
+{
+  "lojas": [
+    { "nome": "Minha loja", "endereco": "https://exemplo.com/lista.json", "jogos": true },
+    { "nome": "Lista do pendrive", "endereco": "minha-lista.json", "ativa": false }
+  ]
+}
+```
+
+| Campo | O que é |
+|---|---|
+| `endereco` | Obrigatório. Um endereço de internet, um caminho do console, ou o nome de uma lista que está ao lado do `lojas.json`; ela é copiada para o console |
+| `nome` | Como a loja aparece. Sem ele, vale o servidor ou o nome do arquivo |
+| `jogos` | `true` leva os jogos dela para Jogos e Portados |
+| `ativa` | `false` inclui a loja desligada |
+
+Loja que já está na lista não entra de novo. Um exemplo pronto, com uma lista de cada formato, está em [`docs/exemplo-de-lojas`](docs/exemplo-de-lojas): copie os arquivos para a raiz do pendrive.
 
 ## Fazer uma loja
 
@@ -127,6 +204,7 @@ Uma loja é um arquivo JSON, em qualquer servidor ou no próprio console:
       "icon": "https://exemplo.com/icone.png",
       "banner": "https://exemplo.com/fundo.png",
       "description": "O que ele faz",
+      "system": "PS1, PS2, PSP ou PS3, só para imagens de disco",
       "sha256": "soma do arquivo, opcional"
     }
   ],
@@ -136,7 +214,8 @@ Uma loja é um arquivo JSON, em qualquer servidor ou no próprio console:
 
 Só `url` é obrigatório. Sem `icon` e `banner`, as imagens saem de dentro do pacote, se o servidor aceitar
 download em partes; com `title_id` de um jogo comercial, a capa e os dados vêm da GameTDB. Também servem listas CSV e TSV do PKGi e um texto com um endereço por linha.
-Um `.pkg` é instalado, um `.iso` vai para `PS3ISO` e o resto vai para `/dev_hdd0/packages`.
+Um `.pkg` é instalado, um `.iso` vai para `PS3ISO` e o resto vai para `/dev_hdd0/packages`. De um `.zip`, o Martini tira o `.pkg` e o instala; se houver vários, guarda todos para você escolher em Ajustes → Pacotes. Com `"system": "PS1"`, um `.bin`, `.iso` ou
+`.zip` com a imagem vai para `PSXISO`, e a folha `.cue` é criada se faltar.
 
 ## Compilar
 
@@ -151,17 +230,22 @@ Precisa do Docker aberto e do Windows com PowerShell.
 GPLv3, em [`LICENSE`](LICENSE). O Martini reaproveita ou segue o trabalho de:
 
 - [GameTDB](https://www.gametdb.com): nomes, estúdios, anos, gêneros e capas dos jogos de PS3.
+- [Metacritic](https://www.metacritic.com): notas da crítica, como citadas nos artigos da [Wikipédia](https://en.wikipedia.org) em inglês (CC BY-SA 4.0). Consoles de cada jogo do [Wikidata](https://www.wikidata.org).
 - [psx-covers](https://github.com/xlenore/psx-covers): capas dos jogos de PS1.
-- [webMAN MOD](https://github.com/aldostools/webMAN-MOD) (GPLv3): sequência de montagem de discos, disco vazio e comandos do menu do PS3.
-- [Prism](https://github.com/Bananafuzzbuddy/prism-ps3) (GPLv3): conversa com o menu do PS3 a partir de um módulo.
+- [webMAN MOD](https://github.com/aldostools/webMAN-MOD) (GPLv3): sequência de montagem de discos, disco vazio, ventoinha, energia e comandos do menu do PS3.
+- [Prism](https://github.com/Bananafuzzbuddy/prism-ps3) (GPLv3): conversa com o menu do PS3 a partir de um módulo, e abertura de jogos.
+- [PS3HEN](https://github.com/PS3-Pro/PS3HEN): como os módulos de início são carregados, e as opções dele.
 - [NewBrew](https://github.com/grouland/NewBrew), baseado no PortNX: formato das lojas, visual de vidro e organização dos ajustes.
 - [psEmuShell](https://github.com/felipeAguiarCode/psEmuShell): a referência principal do visual e da organização das telas, e a origem dos ícones.
 - [PSL1GHT](https://github.com/ps3dev/PSL1GHT), [tiny3D](https://github.com/wargio/tiny3D), [cURL](https://curl.se),
   [Mbed TLS](https://github.com/Mbed-TLS/mbedtls) e [stb](https://github.com/nothings/stb).
 - [Apollo Save Tool](https://github.com/bucanero/apollo-ps3): receita do ambiente de compilação e formato dos troféus.
+- [PS3 Homebrew Catalog](https://github.com/HunterBowTen/ps3-homebrew-catalog) e [Crossflow](https://github.com/bvilleretro/database-ps3): as listas de homebrews, e os autores de cada programa delas.
 - Homebrews que vão no pacote, sem mudança, cada um com a sua licença: [Apollo Save Tool](https://github.com/bucanero/apollo-ps3) (GPLv3),
   [Artemis PS3](https://github.com/bucanero/ArtemisPS3) (MIT), [PKGi PS3](https://github.com/bucanero/pkgi-ps3) (GPLv2),
   [IRISMAN](https://github.com/aldostools/IRISMAN) (GPLv3) e [prepISO](https://github.com/aldostools/webMAN-MOD) (GPLv3).
+- Músicas de fundo: Sonata ao Luar, de Beethoven; Passacaglia, sobre o tema de Bach; La Folia, tradicional; e Cortina, original. As obras antigas estão em domínio público, e tudo é tocado por síntese feita
+  para o Martini, como os sons de navegação.
 - Fonte [Source Sans 3](https://github.com/adobe-fonts/source-sans), licença OFL.
 
 Sem relação com a Sony. Use com jogos que são seus.

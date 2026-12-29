@@ -151,7 +151,7 @@ const Jogo *JogoPeloCodigo(const std::string &id) {
 }
 std::string VersaoAqui(const std::string &id) {
     if(id == MARTINI_ID) return MARTINI_VERSAO;
-    if(!id.empty()) for(const Jogo &j : g.jogos) if(j.id == id && (j.tipo == TipoApp || j.tipo == TipoPs3Hd)) return j.versao.empty() ? "?" : j.versao;
+    if(!id.empty()) for(const Jogo &j : g.jogos) if(j.id == id && j.Instalado()) return j.versao.empty() ? "?" : j.versao;
     return "";
 }
 const Conjunto *TrofeusDe(const Jogo &j) {
@@ -200,7 +200,7 @@ Arte FundoDe(const ItemLoja &it) {
 }
 Capa *Pedir(const Arte &a) { return PedirCapa(a.fonte, a.pos, a.tam); }
 
-void BannerDoTitulo(const std::string &chave, const Arte &capa, const Arte &fundo, float dt) {
+void CenaComBanner(const std::string &chave, const Arte &capa, const Arte &fundo, void (*sombra)(), float dt) {
     static std::string atual;
     static float parado = 0, troca = 1;
     if(chave != atual) { atual = chave; parado = troca = 0; }
@@ -208,16 +208,28 @@ void BannerDoTitulo(const std::string &chave, const Arte &capa, const Arte &fund
     troca = Aproximar(troca, 1, dt, 6);
     // Embaixo, a própria capa ampliada e fora de foco: é o banner de quem não tem um.
     Capa *c = Pedir(capa);
-    if(c && c->pronta) Imagem(c->halo, -80, -60, 1440, 840, ComAlfa(kTexto, 0.55f * c->entrada * (0.4f + 0.6f * troca)));
     // Só depois de parar no título: passar correndo pela fileira não lê fundos à toa.
-    if(parado > 0.35f && !fundo.fonte.empty()) {
-        float o = 0;
-        const Textura *t = PedirFundo(fundo.fonte, fundo.pos, fundo.tam, o);
-        if(t) Imagem(*t, 0, 0, 1280, 720, ComAlfa(kTexto, o));
+    float o = 0;
+    const Textura *t = parado > 0.35f && !fundo.fonte.empty() ? PedirFundo(fundo.fonte, fundo.pos, fundo.tam, o) : 0;
+    const u32 halo = c && c->pronta ? ComAlfa(kTexto, 0.55f * c->entrada * (0.4f + 0.6f * troca)) : 0, banner = t ? ComAlfa(kTexto, o) : 0;
+    // Só refaz a cena quando muda algo que aparece: parada, ela é uma imagem pronta.
+    u32 estado = 5381;
+    for(char q : chave) estado = estado * 33 + (unsigned char)q;
+    for(const u32 v : {halo & 0xFF, banner & 0xFF, halo ? c->halo.rsx : 0, banner ? t->rsx : 0}) estado = (estado ^ v) * 16777619u;
+    if(!ComecarCena(true, estado)) return;
+    if((banner & 0xFF) < 0xFF) {
+        LuzesDeFundo(0);
+        if(halo) Imagem(c->halo, -80, -60, 1440, 840, halo);
     }
+    if(banner) Imagem(*t, 0, 0, 1280, 720, banner);
+    sombra();
+    TerminarCena();
 }
 
 // --- Página ---
+namespace {
+Arte CapaDaPagina() { return p.tipo == PgJogo ? CapaDe(p.jogo) : p.tipo == PgLoja ? CapaDe(p.item) : Arte(p.trofeus.pasta + "/ICON0.PNG", 0, 0); }
+}
 void AbrirTitulo(const Jogo &j) {
     p = Pagina_();
     p.jogo = j;
@@ -247,6 +259,8 @@ void AbrirTitulo(const Conjunto &c) {
 }
 bool TituloAberto() { return p.tipo != PgFechada; }
 
+u32 PosicaoDoTitulo() { return Juntar(Juntar(p.tipo, p.filtro), p.foco); }
+u32 PosicaoDosTrofeus() { return g_foco; }
 void TratarTitulo(u32 b) {
     const int n = int(Visiveis().size());
     if(b & BO) { p.tipo = PgFechada; Escurecer(); return; }
@@ -267,19 +281,22 @@ void TratarTitulo(u32 b) {
     }
 }
 
+void CenaDoTitulo(float dt) {
+    const bool loja = p.tipo == PgLoja, jogo = p.tipo == PgJogo;
+    CenaComBanner("titulo" + (loja ? p.item.url : jogo ? p.jogo.Chave() : p.trofeus.codigo), CapaDaPagina(), jogo ? FundoDe(p.jogo) : loja ? FundoDe(p.item) : Arte(), []() {
+        RetGradV(0, 0, 1280, 300, 0x04060CBC, 0x04060CA8);
+        RetGradV(0, 300, 1280, 420, 0x04060CA8, 0x04060CF0);
+    }, dt);
+}
+
 void DesenharTitulo(float dt) {
     VerFichaDoPacote();
     // Desinstalado, ou o pendrive saiu: a página não tem mais o que abrir.
     if(p.tipo == PgJogo && std::none_of(g.jogos.begin(), g.jogos.end(), [](const Jogo &j) { return j.caminho == p.jogo.caminho; })) { p.tipo = PgFechada; Escurecer(); return; }
     if(p.tipo == PgLoja) p.aqui = VersaoAqui(p.codigo);
     const bool loja = p.tipo == PgLoja, jogo = p.tipo == PgJogo;
-    const Arte capa = jogo ? CapaDe(p.jogo) : loja ? CapaDe(p.item) : Arte(p.trofeus.pasta + "/ICON0.PNG", 0, 0);
+    const Arte capa = CapaDaPagina();
     const std::string nome = loja ? p.item.nome : p.nome;
-    BannerDoTitulo("titulo" + (loja ? p.item.url : jogo ? p.jogo.Chave() : p.trofeus.codigo), capa, jogo ? FundoDe(p.jogo) : loja ? FundoDe(p.item) : Arte(), dt);
-    RetGradV(0, 0, 1280, 300, 0x04060C98, 0x04060C78);
-    RetGradV(0, 300, 1280, 420, 0x04060C78, 0x04060CE8);
-    Desfocar();
-
     DesenharCapa(Pedir(capa), kMargem, 48, 150, 150, nome, 0);
     const float x = 236, larg = 1280 - kMargem - x;
     Texto(FTitulo, x, 42, nome, kTexto, larg);
@@ -299,7 +316,7 @@ void DesenharTitulo(float dt) {
     const Transferencia *t = loja ? NaFilaDe(fila, p.item.url) : 0;
     if(jogo || loja) {
         const bool abre = jogo || (!p.aqui.empty() && JogoPeloCodigo(p.codigo));
-        std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : Extensao(p.item.arquivo) == "pkg" ? "Baixar e instalar" : "Baixar";
+        std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : Extensao(p.item.arquivo) == "pkg" || (Extensao(p.item.arquivo) == "zip" && !DiscoEmZip(p.item) && !p.item.titulo_id.empty()) ? "Baixar e instalar" : "Baixar";
         if(t && !abre) {
             char v[40];
             acao = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando";
@@ -309,6 +326,12 @@ void DesenharTitulo(float dt) {
         RetRedondo(x, 150, w, 48, 24, t && !abre ? kOliva : kTexto);
         DesenharBotao(BX, x + 26, 161, 26, 0x2A3144FF);
         Texto(FBotao, x + 62, 150 + (48 - AlturaLinha(FBotao)) / 2, acao, kEscuro);
+        const int n = jogo ? p.jogo.nota : p.item.nota;
+        if(n || (jogo && p.jogo.tipo != TipoApp) || (loja && !p.item.genero.empty())) {
+            const float we = Etiqueta(x + w + 20, 162, n, 1, 24);
+            // Aplicativo com nota só pode ser um portado: a tabela o acha pelo código.
+            if(n && (loja ? p.item.portado : p.jogo.tipo == TipoApp)) Texto(FPequena, x + w + 34 + we, 162, "Nota do jogo original", kTexto2);
+        }
     }
 
     std::vector<std::pair<std::string, std::string> > c;
@@ -349,7 +372,7 @@ void DesenharTitulo(float dt) {
             if(texto.empty()) texto = "A loja não mandou uma descrição. O arquivo é " + p.item.arquivo + ".";
         } else {
             titulo = "Troféus";
-            texto = p.jogo.trofeus.empty() ? (p.jogo.tipo == TipoPs1 ? "Jogos de PS1 não têm troféus." : "Este título não tem troféus.") : "Os troféus aparecem aqui depois da primeira vez que você jogar.";
+            texto = p.jogo.trofeus.empty() ? (p.jogo.tipo == TipoPs1 || p.jogo.tipo >= TipoPs1Hd ? "Jogos de PS1, PS2 e PSP não têm troféus." : "Este título não tem troféus.") : "Os troféus aparecem aqui depois da primeira vez que você jogar.";
         }
         Texto(FMedia, kMargem, 316, titulo, kTexto);
         Paragrafo(FCorpo, kMargem, 356, 1100, 8, texto, kTexto2);

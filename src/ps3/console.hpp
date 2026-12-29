@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "../core/biblioteca.hpp"
+#include "../core/opcoes.hpp"
 #include "../core/trofeus.hpp"
 
 namespace martini {
@@ -16,7 +17,8 @@ std::vector<Jogo> VarrerBiblioteca();
 
 // Monta o disco do jogo. Só com Cobra ou HEN.
 bool Montar(const Jogo &j, std::string &erro);
-// Fecha o Martini e abre o programa, avisando o módulo residente. Só volta se o arquivo não existir.
+// Pede ao console para abrir o título. true: feche o Martini agora; é a saída dele que dá a vez ao jogo.
+// O PS1 e o próprio Martini trocam de programa na hora, e aí esta função não volta.
 bool Iniciar(const Jogo &j, std::string &erro);
 
 // --- Módulo residente (src/residente): fica no menu do PS3, abre o Martini sozinho e mede as horas de jogo ---
@@ -28,9 +30,38 @@ void DesligarModulo();
 // Abrir com o HEN e voltar ao fim de cada jogo. Só muda a lista de início do HEN com o módulo ativo.
 bool MudarTelaInicial(bool liga, std::string &erro);
 bool ListaDeInicioEmDia();        // a linha do Martini está lá: reinstalar o HEN apaga a lista
+void MudarVolta(bool liga);       // voltar ao Martini quando um jogo aberto por ele termina
 void ConfirmarAbertura();         // o Martini abriu bem: zera a conta de tentativas do módulo
 std::string RecolherSessoes();    // o texto das sessões de jogo terminadas
 void EsquecerSessoes();           // depois de somadas e salvas
+
+// --- Ventoinha, relógio, energia e menu do PS3: quem faz é o módulo ---
+struct Medidas { Medidas() : cpu(0), rsx(0), ventoinha(0), nucleo(0), memoria(0) {} int cpu, rsx, ventoinha, nucleo, memoria; };  // °C, %, MHz; 0 = não deu para ler
+bool Medir(Medidas &m);  // até 2 s: chame de uma tarefa
+enum ModoVentoinha { VentoinhaDoPs3, VentoinhaPorTemperatura, VentoinhaFixa };
+void MudarVentoinha(int modo, int alvo, int porcento);  // vale também durante os jogos
+void MudarRelogio(int nucleo, int memoria);  // 0, 0: como o console ligou
+// Para fazer no menu do PS3 quando o Martini fechar: "ajustes", "firmware" ou "instalar<TAB>arquivo". false: sem o módulo.
+bool PedirAoMenu(const std::string &pedido);
+enum Energia { Reiniciar, Desligar, ReconstruirBanco };
+// true: feche o Martini, e o módulo faz o resto. Sem o módulo, tenta daqui e só volta se o console recusar.
+bool MudarEnergia(Energia e);
+
+// --- Configurações do PS3: quem lê e grava é o módulo, com as funções do próprio menu ---
+// |linhas| segue core/opcoes.hpp. Espera a resposta até |segundos|: chame de uma tarefa. false: sem o módulo, ou ele não respondeu.
+bool ConversarComMenu(const std::string &linhas, int segundos, Opcoes &o, std::vector<RedeSemFio> &redes);
+// Tira a imagem do HDMI, ou a traz de volta. false: sem o módulo, e a tela fica só preta.
+bool CortarTela(bool corta);
+// PS3UPDAT.PUP num pendrive, na pasta PS3/UPDATE: "versão" ou "".
+std::string FirmwareNoPendrive();
+
+// --- Opções do HEN: cada uma é um arquivo que existe ou não. Valem na próxima vez que ele for ativado. ---
+struct OpcaoDoHen { const char *nome, *explicacao, *arquivo; bool ligaComArquivo; };
+const std::vector<OpcaoDoHen> &OpcoesDoHen();
+bool LigadaNoHen(const OpcaoDoHen &o);
+bool MudarNoHen(const OpcaoDoHen &o, bool liga);
+std::string VersaoDoHen();   // "3.4.0"; "" sem o HEN
+int ModulosDeInicio();       // quantos o HEN carrega ao ligar
 
 // Troféus do usuário ligado, um conjunto por jogo.
 std::vector<Conjunto> LerTrofeus();

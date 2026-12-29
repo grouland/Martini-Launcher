@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <map>
 #include "../core/texto.hpp"
 #include "../ps3/console.hpp"
 
@@ -13,7 +14,8 @@ Pagina g_pag;
 struct Passo { std::string titulo, endereco; };
 std::vector<Passo> g_caminho;      // pastas abertas dentro da loja
 std::vector<int> g_visiveis;
-std::string g_busca, g_lojaAberta;
+std::string g_busca, g_categoria, g_lojaAberta;
+bool g_temCategorias = false;
 int g_lado = 0;                    // 0 lojas, 1 itens
 int g_loja = 0, g_item = 0, g_dFoco = 0;
 float g_rola = 0, g_dRola = 0;
@@ -23,13 +25,46 @@ std::vector<int> Ativas() { std::vector<int> r; for(std::size_t i = 0; i < g_con
 void Filtrar() {
     g_visiveis.clear();
     const std::string b = ParaBusca(g_busca);
-    for(std::size_t i = 0; i < g_pag.itens.size(); ++i) if(b.empty() || ParaBusca(g_pag.itens[i].nome).find(b) != std::string::npos) g_visiveis.push_back(int(i));
+    for(std::size_t i = 0; i < g_pag.itens.size(); ++i) {
+        const ItemLoja &it = g_pag.itens[i];
+        if((g_categoria.empty() || it.categoria == g_categoria) && (b.empty() || ParaBusca(it.nome).find(b) != std::string::npos)) g_visiveis.push_back(int(i));
+    }
     g_item = std::min(g_item, std::max(0, int(g_visiveis.size()) - 1));
+}
+std::map<std::string, int> Categorias() {
+    std::map<std::string, int> r;
+    for(const ItemLoja &it : g_pag.itens) if(!it.categoria.empty()) ++r[it.categoria];
+    return r;
+}
+void EscolherCategoria() {
+    const std::map<std::string, int> c = Categorias();
+    if(g_pag.estado != ListaPronta || c.size() < 2) return;
+    std::vector<Opcao> op;
+    int foco = 0;
+    const auto por = [&op](const std::string &nome, int n, const std::string &valor) {
+        char t[16];
+        snprintf(t, sizeof t, " (%d)", n);
+        op.push_back(Opcao{nome + t, [valor]() { g_categoria = valor; g_item = 0; g_rola = 0; Filtrar(); if(!g_visiveis.empty()) g_lado = 1; }, false});
+    };
+    por("Todas", int(g_pag.itens.size()), "");
+    for(const auto &x : c) { if(x.first == g_categoria) foco = int(op.size()); por(x.first, x.second, x.first); }
+    AbrirMenu("Categoria", g_caminho.empty() ? "" : g_caminho.back().titulo, op, foco);
+}
+// A lista guardada dá lugar à nova com a pessoa já andando nela: o foco continua no mesmo item.
+void TrocarLista() {
+    const std::string antes = g_pag.estado == ListaPronta && g_item < int(g_visiveis.size()) ? g_pag.itens[g_visiveis[g_item]].nome : "";
+    if(!PaginaMudou(g_pag) || g_lojaAberta.empty()) return;
+    g_temCategorias = Categorias().size() > 1;
+    if(g_pag.estado == ListaPronta && !g_categoria.empty() && !Categorias().count(g_categoria)) g_categoria.clear();
+    Filtrar();
+    if(!antes.empty()) for(std::size_t i = 0; i < g_visiveis.size(); ++i) if(g_pag.itens[g_visiveis[i]].nome == antes) { g_item = int(i); break; }
+    if(g_visiveis.empty() && g_lado == 1 && g_pag.estado != ListaCarregando) g_lado = 0;
 }
 void AbrirLoja(const Loja &l) {
     g_lojaAberta = l.endereco;
     g_caminho.assign(1, Passo{l.nome, l.endereco});
     g_busca.clear();
+    g_categoria.clear();
     g_item = 0;
     AbrirPagina(l.nome, l.endereco);
 }
@@ -55,13 +90,26 @@ const char *NomeDoEstado(EstadoItem e) {
 
 }
 
-void PedirDownload(const ItemLoja &it) {
+namespace {
+void PorNaFila(const ItemLoja &it) {
     std::string e;
     if(Enfileirar(it, e)) Recado(it.nome + " entrou na fila");
     else Recado(e, true);
 }
+}
+void PedirDownload(const ItemLoja &it) {
+    std::string aviso;
+    if(MexeNoSistema(it)) aviso = "Este pacote pode trocar arquivos do sistema do PS3. Na versão de firmware errada, o console pode parar de ligar. Confira antes na página do autor.";
+    else if(it.soCfw && !VersaoDoHen().empty()) aviso = "A loja diz que este é só para CFW. Neste console, com HEN, ele pode não abrir.";
+    if(aviso.empty()) { PorNaFila(it); return; }
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Não instalar", std::function<void()>(), false});
+    op.push_back(Opcao{"Instalar assim mesmo", [it]() { PorNaFila(it); }, true});
+    AbrirMenu("Instalar " + it.nome + "?", aviso, op);
+}
 
-void AdicionarLoja() {
+namespace {
+void DigitarLoja() {
     std::string e = "https://";
     if(!Teclado("Endereço da loja, ou caminho de um arquivo", e, true) || e.empty() || e == "https://") return;
     if(e[0] != '/' && !EhHttp(e)) e = "https://" + e;
@@ -78,7 +126,16 @@ void AdicionarLoja() {
     IrPara(AbaLoja);
     AbrirLoja(l);
 }
+}
+void AdicionarLoja() {
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Digitar o endereço", DigitarLoja, false});
+    op.push_back(Opcao{"Ler o lojas.json de um pendrive", []() { Recado("Procurando o arquivo"); IncluirLojasDeArquivo(); }, false});
+    AbrirMenu("Adicionar loja", "Uma loja é uma lista de arquivos, na internet ou no console. Use as que você tem o direito de usar.", op);
+}
 
+u32 PosicaoDaLoja() { return Juntar(Juntar(Juntar(g_lado, g_loja), Juntar(g_item, u32(g_caminho.size()))), u32(g_busca.size() * 64 + g_categoria.size())); }
+u32 PosicaoDosDownloads() { return g_dFoco; }
 void TratarLoja(u32 b) {
     const std::vector<int> at = Ativas();
     const int n = int(g_visiveis.size());
@@ -96,6 +153,7 @@ void TratarLoja(u32 b) {
         if(b & BEsq) g_lado = 0;
         if(b & BO) {
             if(!g_busca.empty()) { g_busca.clear(); Filtrar(); }
+            else if(!g_categoria.empty()) { g_categoria.clear(); g_item = 0; Filtrar(); }
             else if(g_caminho.size() > 1) { g_caminho.pop_back(); g_item = 0; Recarregar(); }
             else g_lado = 0;
             return;
@@ -103,12 +161,13 @@ void TratarLoja(u32 b) {
         if((b & BX) && g_item < n) {
             const int k = g_visiveis[g_item];
             const ItemLoja it = g_pag.itens[k];
-            if(it.pasta) { g_caminho.push_back(Passo{it.nome, it.url}); g_busca.clear(); g_item = 0; Recarregar(); }
+            if(it.pasta) { g_caminho.push_back(Passo{it.nome, it.url}); g_busca.clear(); g_categoria.clear(); g_item = 0; Recarregar(); }
             else AbrirTitulo(it);
             return;
         }
     }
     if(b & BQuadrado) { Recado("Atualizando a lista"); Recarregar(); }
+    if(b & BTriangulo) { EscolherCategoria(); return; }
     if((b & BSelect) && g_pag.estado == ListaPronta && Teclado("Buscar nesta loja", g_busca)) { g_item = 0; Filtrar(); if(!g_visiveis.empty()) g_lado = 1; }
 }
 
@@ -122,10 +181,12 @@ void DesenharLoja(float dt) {
         g_caminho.clear();
         g_lojaAberta.clear();
         g_busca.clear();
+        g_categoria.clear();
+        g_temCategorias = false;
         g_lado = g_loja = g_item = 0;
     }
     if(g_lojaAberta.empty() && !at.empty()) AbrirLoja(g_config.lojas[at[0]]);
-    if(PaginaMudou(g_pag) && !g_lojaAberta.empty()) { Filtrar(); if(g_visiveis.empty() && g_lado == 1 && g_pag.estado != ListaCarregando) g_lado = 0; }
+    TrocarLista();
 
     const float gx = 341, gy = 156, passo = 82, gw = 1280 - kMargem - gx;
     const int n = int(g_visiveis.size());
@@ -153,7 +214,7 @@ void DesenharLoja(float dt) {
             cor = kOliva;
             if(t.estado != NaFila && t.total) { char p[8]; snprintf(p, sizeof p, " %d%%", int(t.feito * 100 / t.total)); est += p; }
         }
-        if(est.empty() && !aqui.empty()) { est = TemAtualizacao(it.versao, aqui) ? "Atualização" : "Instalado"; if(est != "Instalado") cor = kOliva; }
+        if(est.empty() && !aqui.empty()) { est = TemAtualizacao(it.versaoApp.empty() ? it.versao : it.versaoApp, aqui) ? "Atualização" : "Instalado"; if(est != "Instalado") cor = kOliva; }
         const float we = est.empty() ? 0 : LarguraTexto(FPequena, est) + 20;
         if(we > 0) Texto(FPequena, gx + gw - we, y + 25, est, ComAlfa(cor, a));
         Texto(FCorpo, gx + 80, y + 9, it.nome, ComAlfa(kTexto, a), gw - 100 - we);
@@ -169,15 +230,17 @@ void DesenharLoja(float dt) {
     Texto(FTitulo, kMargem, 92, "Loja", kTexto);
     std::string cab;
     for(std::size_t i = 0; i < g_caminho.size(); ++i) cab += (i ? " / " : "") + g_caminho[i].titulo;
+    if(!g_categoria.empty()) cab += " / " + g_categoria;
     if(!g_busca.empty()) cab = "Busca: " + g_busca;
     const float wt = Texto(FMedia, gx, 98, cab, kTexto, 640);
-    if(g_pag.estado == ListaPronta) { char t[24]; snprintf(t, sizeof t, n == 1 ? "%d item" : "%d itens", n); Texto(FPequena, gx + wt + 14, 106, t, kTexto2); }
+    if(g_pag.estado == ListaPronta) { char t[64]; snprintf(t, sizeof t, n == 1 ? "%d item%s" : "%d itens%s", n, g_pag.atualizando ? "   atualizando" : g_pag.guardada ? "   sem internet, lista guardada" : ""); Texto(FPequena, gx + wt + 14, 106, t, kTexto2); }
     for(int i = 0; i <= int(at.size()); ++i) {
         const bool loja = i < int(at.size());
         ItemLateral(loja ? SLoja : SMais, loja ? g_config.lojas[at[i]].nome : "Adicionar loja", "", 156 + i * 50, loja && g_config.lojas[at[i]].endereco == g_lojaAberta, g_lado == 0 && i == g_loja);
     }
     Rodape();
     std::vector<Dica> d = {{BX, g_lado ? "Ver" : "Abrir"}, {BQuadrado, "Atualizar"}, {BSelect, "Buscar"}};
+    if(g_temCategorias) d.push_back(Dica{BTriangulo, "Categoria"});
     if(g_lado) d.push_back(Dica{BO, "Voltar"});
     Dicas(d);
 }

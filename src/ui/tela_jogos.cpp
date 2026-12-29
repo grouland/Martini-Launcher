@@ -1,5 +1,6 @@
 // Abas Jogos (fileira) e Biblioteca (grade), e tudo o que se faz com um jogo.
 #include "telas.hpp"
+#include "../ps3/som.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -31,9 +32,11 @@ float g_abrirV = 0;
 Jogo g_abrirJogo;
 
 const Jogo *Atual() { return g_foco < int(g_fila.size()) ? &g.jogos[g_fila[g_foco]] : 0; }
-int Contar(int f) { int n = 0; for(const Jogo &j : g.jogos) n += Passa(j, g_usos, f); return n; }
+int g_contagem[FiltroTotal];  // refeita em Refiltrar: contar a biblioteca a cada quadro pesava
+int Contar(int f) { return g_contagem[f]; }
 
 void Refiltrar() {
+    for(int f = 0; f < FiltroTotal; ++f) { g_contagem[f] = 0; for(const Jogo &j : g.jogos) g_contagem[f] += Passa(j, g_usos, f); }
     g_fila = Selecionar(g.jogos, g_usos, g_filtro, "", true);
     if(int(g_fila.size()) > kNaFileira) g_fila.resize(kNaFileira);
     g_grade = Selecionar(g.jogos, g_usos, g_bFiltro, g_busca, false);
@@ -48,16 +51,8 @@ int TrocarFiltro(int f, int passo) {
 }
 
 Simbolo SimboloDoFiltro(int f) {
-    static const Simbolo s[] = {SBiblioteca, SEstrela, SPs3, SPs1, SApp};
+    static const Simbolo s[] = {SBiblioteca, SEstrela, SPs3, SPs2, SPs1, SPsp, SApp};
     return s[f];
-}
-
-void Fundo(const Jogo &j, float dt) {
-    BannerDoTitulo(j.Chave(), CapaDe(j), FundoDe(j), dt);
-    RetGradV(0, 0, 1280, 300, 0x04060CD0, 0x04060C40);
-    RetGradV(0, 300, 1280, 420, 0x04060C40, 0x04060CF0);
-    RetGradH(0, 0, 900, 720, 0x04060C90, 0x04060C00);
-    Desfocar();
 }
 
 // Luz ambiente: a capa do último jogo em foco, desfocada, ilumina o alto da tela e some até embaixo.
@@ -72,7 +67,7 @@ void Cartao(float x, const std::string &rotulo, const std::string &valor) {
 
 void SemJogos() {
     if(!g.carregou) { Girador(640, 330, g.tempo); Texto(FCorpo, 640 - LarguraTexto(FCorpo, "Procurando seus jogos") / 2, 372, "Procurando seus jogos", kTexto2); return; }
-    Vazio("Nada por aqui ainda", "Instale um aplicativo pela Loja, ou copie seus jogos para PS3ISO, GAMES ou PSXISO\nno disco do PS3 ou em um pendrive.", 640, 280);
+    Vazio("Nada por aqui ainda", "Baixe um jogo em Jogos ou Portados, ou copie seus jogos para PS3ISO, GAMES ou PSXISO\nno disco do PS3 ou em um pendrive.", 640, 280);
 }
 
 }
@@ -86,17 +81,33 @@ void Iluminar(const Arte &a) {
     g_luzV = 0;
 }
 
-void DesenharAmbiente(float dt) {
-    if(g.aba == AbaJogos && Atual()) Iluminar(CapaDe(*Atual()));
+bool TemCenaDeJogo() { return g.aba == AbaInicio && Atual(); }
+
+void CenaDoJogo(float dt) {
+    const Jogo &j = *Atual();
+    Iluminar(CapaDe(j));  // ao sair daqui, a luz das outras abas já é a deste título
+    g_luzV = 1;
+    CenaComBanner(j.Chave(), CapaDe(j), FundoDe(j), []() {
+        RetGradV(0, 0, 1280, 300, 0x04060CD0, 0x04060C40);
+        RetGradV(0, 300, 1280, 420, 0x04060C40, 0x04060CF0);
+        RetGradH(0, 0, 900, 720, 0x04060C90, 0x04060C00);
+    }, dt);
+}
+
+void CenaAmbiente(float dt) {
     if(g.aba == AbaBiblioteca && g_bFoco < int(g_grade.size())) Iluminar(CapaDe(g.jogos[g_grade[g_bFoco]]));
-    if(g.aba == AbaJogos && Atual()) { g_luzV = 1; return; }  // esta aba tem o próprio fundo
     g_luzV = std::min(1.0f, g_luzV + dt / 0.7f);
+    // O movimento é lento: quadro sim, quadro não, ninguém percebe.
+    static u32 vez = 0;
+    ++vez;
+    if(!ComecarCena(false, vez / 2)) return;
+    LuzesDeFundo(g.tempo);
     const float dx = std::sin(g.tempo * 0.13f) * 40, dy = std::cos(g.tempo * 0.11f) * 24;
     Capa *a = g_luzV < 1 ? Pedir(g_luzAntes) : 0, *b = Pedir(g_luz);
     if(a && a->pronta) Imagem(a->halo, -140 + dx, -120 + dy, 1560, 900, ComAlfa(kTexto, 0.5f * (1 - g_luzV)));
     if(b && b->pronta) Imagem(b->halo, -140 + dx, -120 + dy, 1560, 900, ComAlfa(kTexto, 0.5f * g_luzV * b->entrada));
     RetGradV(0, 0, 1280, 720, 0x04060C30, 0x04060CD8);
-    Desfocar();
+    TerminarCena();
 }
 
 bool Abrindo() { return g_abrir != 0; }
@@ -125,26 +136,29 @@ void DesenharAbertura(float dt) {
     const Jogo j = g_abrirJogo;
     // Um download pode ter chegado à instalação enquanto esta tela aparecia.
     if(AlgoInstalando()) { Avisar("Espere a instalação terminar", "Um pacote começou a ser instalado agora. Abrir um jogo o interromperia. Acompanhe em Downloads."); return; }
-    const bool disco = j.tipo == TipoPs3Iso || j.tipo == TipoPs3Pasta || j.tipo == TipoPs1;
+    const bool disco = j.DeDisco();
     std::string erro;
     if(disco && !Montar(j, erro)) { Avisar("Não consegui abrir", erro); return; }
     Uso &u = g_usos[j.Chave()];
-    // Disco de PS3 que a pessoa abre pelo menu do PS3: quem conta é o módulo, quando ela abrir.
-    if(!disco || j.tipo == TipoPs1 || g_config.discoDireto || Modulo() != ModuloAtivo) ++u.vezes;
+    // Disco que a pessoa abre pelo menu do PS3: quem conta é o módulo, quando ela abrir.
+    if(!disco || g_config.discoDireto || Modulo() != ModuloAtivo) ++u.vezes;
     u.ultima = Agora();
     SalvarUsos();
-    if(disco && (j.tipo == TipoPs1 || !g_config.discoDireto)) {
+    if(disco && !g_config.discoDireto) {
         std::vector<Opcao> op;
-        op.push_back(Opcao{"Sair para o menu do PS3", []() { g.sair = true; }, false});
+        op.push_back(Opcao{"Sair para o menu do PS3", []() { if(AlgoInstalando()) Recado("Espere a instalação terminar", true); else g.sair = true; }, false});
         op.push_back(Opcao{"Continuar aqui", std::function<void()>(), false});
         AbrirMenu("Disco pronto", j.nome + " está no leitor virtual. Abra pelo ícone de disco, na coluna Jogo do menu do PS3.", op);
         return;
     }
     EncerrarServicos();
-    if(!Iniciar(j, erro)) Avisar("Não consegui abrir", erro);
+    // O console só abre o jogo depois que o Martini fecha. Esta tela continua no ar até lá.
+    if(Iniciar(j, erro)) { g_abrir = 2; g.sair = true; }
+    else Avisar("Não consegui abrir", erro);
 }
 
 void Favoritar(const Jogo &j) {
+    Tocar(SomEntrar);
     Uso &u = g_usos[j.Chave()];
     u.favorito = !u.favorito;
     Recado(u.favorito ? "Adicionado aos favoritos" : "Removido dos favoritos");
@@ -154,7 +168,7 @@ void Favoritar(const Jogo &j) {
 
 void OpcoesDoJogo(const Jogo &j) {
     std::vector<Opcao> op;
-    const bool fav = UsoDe(j).favorito, hd = j.tipo == TipoApp || j.tipo == TipoPs3Hd;
+    const bool fav = UsoDe(j).favorito, hd = j.Instalado();
     op.push_back(Opcao{"Abrir", [j]() { Abrir(j); }, false});
     op.push_back(Opcao{fav ? "Tirar dos favoritos" : "Adicionar aos favoritos", [j]() { Favoritar(j); }, false});
     if(!TituloAberto()) op.push_back(Opcao{"Detalhes e troféus", [j]() { AbrirTitulo(j); }, false});
@@ -171,10 +185,12 @@ void OpcoesDoJogo(const Jogo &j) {
     AbrirMenu(j.nome, "", op);
 }
 
+u32 PosicaoDeJogos() { return Juntar(Juntar(g_filtro, g_foco), g_acao); }
+u32 PosicaoDaBiblioteca() { return Juntar(Juntar(Juntar(g_bFiltro, g_bFoco), g_bLado), u32(g_busca.size())); }
 void TratarJogos(u32 b) {
     const int n = int(g_fila.size());
     if(b & (BL1 | BR1)) { g_filtro = TrocarFiltro(g_filtro, b & BR1 ? 1 : -1); g_foco = 0; g_pos = 0; g_acao = -1; Refiltrar(); return; }
-    if(g.jogos.empty()) { if(b & BCima) SubirAoTopo(); if(b & BX) IrPara(AbaLoja); return; }
+    if(g.jogos.empty()) { if(b & BCima) SubirAoTopo(); if(b & BX) IrPara(AbaJogos); return; }
     if(g_acao < 0) {
         if((b & BEsq) && g_foco > 0) --g_foco;
         if((b & BDir) && g_foco < n) ++g_foco;
@@ -268,9 +284,8 @@ void Acoes(const Jogo &j, float dt) {
 }
 
 void DesenharJogos(float dt) {
-    if(g.jogos.empty()) { SemJogos(); if(g.carregou) Dicas({{BX, "Ir para a Loja"}, {BR2, "Próxima tela"}}); return; }
+    if(g.jogos.empty()) { SemJogos(); if(g.carregou) Dicas({{BX, "Descobrir jogos"}, {BR2, "Próxima tela"}}); return; }
     const Jogo *j = Atual();
-    if(j) Fundo(*j, dt);
     Filtros();
     const float tx = Fileira(dt);
     if(!j) {
@@ -297,8 +312,7 @@ void DesenharJogos(float dt) {
         Dicas({{BX, "Abrir a Biblioteca"}, {BL1, ""}, {BR1, "Filtro"}});
         return;
     }
-    const std::string tipo = j->tipo == TipoApp ? "APP" : j->tipo == TipoPs1 ? "PS1" : "PS3";
-    const float ws = Selo(tx, 250, tipo);
+    const float ws = Selo(tx, 250, SistemaDoTipo(j->tipo));
     Texto(FTitulo, tx + ws + 14, 238, j->nome, kTexto, 1280 - kMargem - tx - ws - 14);
 
     const Uso u = UsoDe(*j);
@@ -307,12 +321,13 @@ void DesenharJogos(float dt) {
     if(!j->id.empty()) sub += "   " + j->id;
     const std::string resumo = ResumoDe(j->id);
     if(!resumo.empty()) sub += "   " + resumo;
-    Texto(FCorpo, kMargem, 312, sub, kTexto2, 1280 - 2 * kMargem);
+    const float we = j->tipo != TipoApp || j->nota ? Etiqueta(kMargem, 314, j->nota, 1, 22) + 16 : 0;
+    Texto(FCorpo, kMargem + we, 312, sub, kTexto2, 1280 - 2 * kMargem - we);
     Acoes(*j, dt);
 
     Cartao(kMargem, "Tempo de jogo", TempoDeJogo(u.segundos));
     Cartao(kMargem + 230, "Última vez", QuandoLegivel(u.ultima, Agora()));
-    std::string trofeus = j->tipo == TipoPs1 || j->trofeus.empty() ? "Não tem" : "0%";
+    std::string trofeus = j->trofeus.empty() ? "Não tem" : "0%";
     if(tr) {
         char v[40];
         snprintf(v, sizeof v, "%d%%   %d de %d", tr->Porcento(), tr->Ganhos(), tr->Total());
@@ -355,7 +370,7 @@ void TratarBiblioteca(u32 b) {
 void DesenharBiblioteca(float dt) {
     if(g.jogos.empty()) { SemJogos(); return; }
     const int n = int(g_grade.size());
-    const float gx = 341, gy = 156, cw = 156, ch = 156, passoX = 177, passoY = 231;
+    const float gx = 341, gy = 156, cw = 156, ch = 156, passoX = 177, passoY = 250;
     const int linhas = (n + kCol - 1) / kCol, linha = g_bFoco / kCol;
     // Cabem duas linhas: a do foco fica embaixo, com a anterior à vista.
     const float alvo = linhas > 2 && linha > 0 ? (linha - 1) * passoY : 0;
@@ -376,6 +391,7 @@ void DesenharBiblioteca(float dt) {
         if(seg >= 60) sub = TempoDeJogo(seg);
         if(tr) { char v[12]; snprintf(v, sizeof v, "   %d%%", tr->Porcento()); sub += v; }
         Texto(FMini, x + 2, y + ch + 32, sub, ComAlfa(kTexto3, a), cw - 4);
+        if(q.tipo != TipoApp || q.nota) Etiqueta(x + 2, y + ch + 52, q.nota, a);
     }
 
     Texto(FTitulo, kMargem, 92, "Biblioteca", kTexto);

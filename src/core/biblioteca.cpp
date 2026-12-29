@@ -2,13 +2,14 @@
 
 #include <algorithm>
 #include <cstdio>
+#include "formatos.hpp"
 #include "json.hpp"
 #include "texto.hpp"
 
 namespace martini {
 
 const char *NomeDoFiltro(int f) {
-    static const char *n[] = {"Todos", "Favoritos", "PlayStation 3", "PlayStation", "Aplicativos"};
+    static const char *n[] = {"Todos", "Favoritos", "PlayStation 3", "PlayStation 2", "PlayStation", "PSP", "Aplicativos"};
     return f >= 0 && f < FiltroTotal ? n[f] : "";
 }
 
@@ -19,15 +20,39 @@ const char *NomeDoTipo(Tipo t) {
         case TipoPs3Iso: return "PS3 em ISO";
         case TipoPs3Pasta: return "PS3 em pasta";
         case TipoPs1: return "PS1";
+        case TipoPs1Hd: return "PS1 instalado";
+        case TipoPs2Hd: return "PS2 instalado";
+        case TipoPspHd: return "PSP instalado";
     }
     return "";
+}
+
+const char *SistemaDoTipo(Tipo t) {
+    switch(t) {
+        case TipoApp: return "APP";
+        case TipoPs1: case TipoPs1Hd: return "PS1";
+        case TipoPs2Hd: return "PS2";
+        case TipoPspHd: return "PSP";
+        default: return "PS3";
+    }
+}
+
+bool TipoDaCategoria(const std::string &c, const std::string &id, Tipo &t) {
+    if(c == "GD" || c == "SD" || c == "2D") return false;
+    if(c == "1P" || c == "PE") t = TipoPs1Hd;
+    else if(c == "2P" || c == "2G") t = TipoPs2Hd;
+    else if(c == "MN" || c == "PP" || c == "PC") t = TipoPspHd;
+    else t = CodigoDeJogo(id) ? TipoPs3Hd : TipoApp;
+    return true;
 }
 
 bool Passa(const Jogo &j, const Usos &u, int f) {
     switch(f) {
         case FiltroFavoritos: { const Usos::const_iterator i = u.find(j.Chave()); return i != u.end() && i->second.favorito; }
         case FiltroPs3: return j.tipo == TipoPs3Hd || j.tipo == TipoPs3Iso || j.tipo == TipoPs3Pasta;
-        case FiltroPs1: return j.tipo == TipoPs1;
+        case FiltroPs2: return j.tipo == TipoPs2Hd;
+        case FiltroPs1: return j.tipo == TipoPs1 || j.tipo == TipoPs1Hd;
+        case FiltroPsp: return j.tipo == TipoPspHd;
         case FiltroApps: return j.tipo == TipoApp;
     }
     return true;

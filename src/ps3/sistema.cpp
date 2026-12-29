@@ -64,13 +64,14 @@ void Entrar(void *p) {
 }
 }
 
-void CriarTarefa(const char *nome, std::function<void()> f) {
+void CriarTarefa(const char *nome, std::function<void()> f, int prioridade) {
     sys_ppu_thread_t id;
-    if(sysThreadCreate(&id, Entrar, new std::function<void()>(f), 1500, 512 * 1024, 0, (char *)nome) != 0) Registrar("tarefa %s não abriu", nome);
+    if(sysThreadCreate(&id, Entrar, new std::function<void()>(f), prioridade, 512 * 1024, 0, (char *)nome) != 0) Registrar("tarefa %s não abriu", nome);
 }
 
 void Dormir(unsigned ms) { sysUsleep(ms * 1000); }
 u64 Agora() { u64 s = 0, n = 0; sysGetCurrentTime(&s, &n); return s; }
+u64 Micros() { u64 s = 0, n = 0; sysGetCurrentTime(&s, &n); return s * 1000000 + n / 1000; }
 u64 Milis() { u64 s = 0, n = 0; sysGetCurrentTime(&s, &n); return s * 1000 + n / 1000000; }
 
 std::vector<Entrada> Listar(const std::string &pasta) {
@@ -100,6 +101,8 @@ bool CriarPastas(const std::string &c) {
     sysLv2FsMkdir(c.c_str(), 0777);
     return Existe(c);
 }
+
+bool ApagarArquivo(const std::string &c) { return ComecaCom(c, "/dev_hdd0/") && c.find("..") == std::string::npos && sysLv2FsUnlink(c.c_str()) == 0; }
 
 bool ApagarTudo(const std::string &c) {
     // Exige /dev_hdd0/<pasta>/<algo>: um caminho vazio ou curto por engano não apaga o disco.

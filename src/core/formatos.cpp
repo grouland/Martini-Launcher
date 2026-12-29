@@ -132,6 +132,21 @@ bool LerCue(const std::string &texto, std::string &bin, std::vector<Faixa> &faix
     return arquivos <= 1;
 }
 
+std::string CartaoDePs1() {
+    std::string c(131072, '\0');
+    const auto somar = [&c](int quadro) {
+        char x = 0;
+        for(int i = 0; i < 127; ++i) x ^= c[quadro * 128 + i];
+        c[quadro * 128 + 127] = x;
+    };
+    c[0] = 'M'; c[1] = 'C';
+    somar(0);
+    for(int q = 1; q < 16; ++q) { c[q * 128] = char(0xA0); c[q * 128 + 8] = c[q * 128 + 9] = char(0xFF); somar(q); }  // blocos livres
+    for(int q = 16; q < 36; ++q) { for(int i = 0; i < 4; ++i) c[q * 128 + i] = char(0xFF); c[q * 128 + 8] = c[q * 128 + 9] = char(0xFF); somar(q); }  // sem setor trocado
+    for(int i = 0; i < 128; ++i) c[63 * 128 + i] = c[i];
+    return c;
+}
+
 bool CodigoDeJogo(const std::string &id) {
     if(id.size() != 9) return false;
     const std::string p = id.substr(0, 2);

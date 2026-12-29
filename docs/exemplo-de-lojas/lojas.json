@@ -1,0 +1,9 @@
+{
+ "lojas": [
+  {"nome": "Homebrew Catalog", "endereco": "https://raw.githubusercontent.com/HunterBowTen/ps3-homebrew-catalog/main/catalog/HOMEBREW.json", "jogos": true},
+  {"nome": "Crossflow", "endereco": "https://raw.githubusercontent.com/bvilleretro/database-ps3/HEAD/catalog.json", "jogos": true},
+  {"nome": "Teste: lista JSON", "endereco": "teste.json", "jogos": true},
+  {"nome": "Teste: lista do PKGi", "endereco": "teste-pkgi.txt"},
+  {"nome": "Teste: só endereços", "endereco": "teste-enderecos.txt", "ativa": true}
+ ]
+}

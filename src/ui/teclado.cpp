@@ -1,5 +1,6 @@
 // Teclado próprio, no lugar do teclado do sistema. Os atalhos seguem os do PS5.
 #include "telas.hpp"
+#include "../ps3/som.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -11,6 +12,7 @@ namespace {
 enum Acao { Digitar, Maiuscula, Simbolos, CursorEsq, CursorDir, Apagar, Concluir };
 struct Tecla { int linha; float x, w; std::string valor; Acao acao; u32 botao; std::string rotulo; };
 
+bool g_usado = false;  // desde o último HouveTeclado
 bool g_aberto = false, g_endereco = false, g_simbolos = false;
 int g_maiuscula = 0;               // 0 minúscula, 1 só a próxima, 2 presa
 std::string g_titulo, g_texto;
@@ -213,6 +215,9 @@ void DesenharTecla(const Tecla &t, float x, float y, bool foco) {
 
 }
 
+bool TecladoAberto() { return g_aberto; }
+bool HouveTeclado() { const bool u = g_usado; g_usado = false; return u; }
+
 void DesenharTeclado(float dt) {
     if(!g_aberto) return;
     g_entra = Aproximar(g_entra, 1, dt, 18);
@@ -220,10 +225,7 @@ void DesenharTeclado(float dt) {
     VerSeSegura(dt);
     const float w = 10 * kUnidade - kVao + 48, linhas = g_teclas.back().linha + 1, h = 122 + linhas * kPasso + 14;
     const float x = (1280 - w) / 2, y = 720 - h - 28 + (1 - g_entra) * 60;
-    Desfocar();
-    FundoDesfocado(0, 720, g_entra, g_entra);
-    Ret(0, 0, 1280, 720, ComAlfa(0x00000078, g_entra));
-    Desfocar();
+    Cobrir(g_entra);
     Brilho(x, y + 10, w, h, 50, ComAlfa(0x000000A0, g_entra));
     Vidro(x, y, w, h, 24, 0.2f, g_entra);
     Texto(FPequena, x + 26, y + 16, g_titulo, ComAlfa(kTexto2, g_entra), w - 200);
@@ -241,7 +243,6 @@ void DesenharTeclado(float dt) {
     const Tecla &t = g_teclas[g_foco];
     const float pw = g_acentos.size() * 56 + 12;
     const float px = std::max(x + 12, std::min(x + w - pw - 12, tx + (t.x + t.w / 2) * kUnidade - pw / 2)), py = ty + t.linha * kPasso - 66;
-    Desfocar();
     Brilho(px, py + 6, pw, 60, 24, 0x000000A0);
     Vidro(px, py, pw, 60, 16, 1);
     for(int i = 0; i < int(g_acentos.size()); ++i) {
@@ -268,12 +269,19 @@ bool Teclado(const std::string &titulo, std::string &texto, bool endereco) {
     Montar();
     while(g_foco + 1 < int(g_teclas.size()) && g_teclas[g_foco].valor != "g") ++g_foco;  // nasce no meio do teclado
     g_coluna = g_teclas[g_foco].x + 0.5f;
-    g_aberto = true;
+    g_aberto = g_usado = true;
+    Tocar(SomEntrar);
     int r = 0;
     RepetirEdicao(true);
     while(!r && !PediuSair()) {
         const u32 b = LerControle();
-        if(b) r = Tratar(b);
+        if(b) {
+            const auto onde = []() { return Juntar(Juntar(g_foco, u32(g_cursor)), Juntar(u32(g_texto.size() * 64 + g_acentos.size() * 8 + g_acento), g_simbolos * 4 + g_maiuscula)); };
+            const u32 antes = onde();
+            r = Tratar(b);
+            if(r) Tocar(r > 0 ? SomEntrar : SomVoltar);
+            else if(onde() != antes) Tocar(SomMover);
+        }
         DesenharQuadro();
     }
     RepetirEdicao(false);

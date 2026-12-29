@@ -85,6 +85,7 @@ u32 BotoesSegurados() {
 #endif
     return g_antes;
 }
+bool Repetindo() { return g_segurando > 0; }
 bool PediuSair() { return g_sair; }
 bool MenuDoSistemaAberto() { return g_menu; }
 
@@ -119,6 +120,7 @@ u32 LerControle() {
         if(a & 0x08) b |= BStart;
         if(a & 0x01) b |= BSelect;
         if(a & 0x02) b |= BL3;
+        if(a & 0x04) b |= BR3;
         if(c & 0x40) b |= g_xConfirma ? BX : BO;
         if(c & 0x20) b |= g_xConfirma ? BO : BX;
         if(c & 0x80) b |= BQuadrado;

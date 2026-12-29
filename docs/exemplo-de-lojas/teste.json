@@ -1,0 +1,55 @@
+{
+ "files": [
+  {
+   "name": "Hexahedron",
+   "url": "https://github.com/markxma1/hexahedron/releases/download/v0.1/HEXAHEDRON-ps3.pkg",
+   "size": 870736,
+   "version": "0.1",
+   "title_id": "HEXA00001",
+   "category": "Jogos",
+   "author": "Xma1 (markxma1)",
+   "description": "Quebra-cabeça 3D em que você rola dados e junta números iguais.",
+   "sha256": "decb316684fe9388915f51e4a956f953172e900512f0e186861f07b525cf74a4"
+  },
+  {
+   "name": "Novuss",
+   "url": "https://github.com/kaspars1985/novuss-ps3/releases/download/v1.2/NOVUSS.pkg",
+   "size": 5065776,
+   "version": "1.2",
+   "title_id": "NOVU00001",
+   "category": "Jogos",
+   "author": "Kaspars Ciematnieks",
+   "description": "Versão digital do novuss, jogo de mesa da Letônia com taco e discos.",
+   "sha256": "5ecefc89ad6eaa807cf630aa74d252ae495bd530ed0a397c166e90e0bcd63e46"
+  },
+  {
+   "name": "Tetrade",
+   "url": "https://github.com/Logan-Campbell/Tetrade/releases/download/v1.0/TETRADE_PSX.bin",
+   "size": 3196368,
+   "version": "1.0",
+   "category": "Jogos de PS1",
+   "author": "Logan Campbell",
+   "description": "Jogo de blocos que caem, com dois modos.",
+   "system": "PS1",
+   "sha256": "2f41feba2023cbdcd9c1c3d4cfc3d8d1a7f1a2de0afea2e7a050b84640d6eaf8"
+  },
+  {
+   "name": "Prism Launcher (ZIP com um PKG)",
+   "url": "https://github.com/Bananafuzzbuddy/prism-ps3/releases/download/v0.97/Prism_0.97.zip",
+   "version": "0.97",
+   "title_id": "PRSM00001",
+   "category": "Teste de ZIP",
+   "compat": [
+    "CFW"
+   ],
+   "description": "Serve para testar o ZIP: o Martini tira o pacote de dentro e instala. O programa é só para CFW.",
+   "sha256": "5e5ae3f41919c18492af20970157f7797cb61e0cfa449b67bfc1f0c42ff5bd78"
+  }
+ ],
+ "directories": [
+  {
+   "name": "Uma pasta: o Crossflow",
+   "url": "https://raw.githubusercontent.com/bvilleretro/database-ps3/HEAD/catalog.json"
+  }
+ ]
+}

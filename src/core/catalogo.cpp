@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <map>
 #include "json.hpp"
 #include "texto.hpp"
 
@@ -11,6 +12,22 @@ namespace {
 std::string Sha256Valido(const std::string &s) {  // formato errado é ignorado: recusaria todo download
     const std::string m = Minusculas(Aparar(s));
     return m.size() == 64 && m.find_first_not_of("0123456789abcdef") == std::string::npos ? m : std::string();
+}
+
+std::string SistemaValido(const std::string &s) {
+    const std::string m = Minusculas(s);
+    if(m == "ps1" || m == "psx" || m == "psone") return "PS1";
+    if(m == "ps2" || m == "ps3" || m == "psp") return m == "ps2" ? "PS2" : m == "ps3" ? "PS3" : "PSP";
+    return "";
+}
+
+// Os catálogos conhecidos dão às mesmas prateleiras nomes diferentes, e em inglês.
+std::string Categoria(const std::string &s) {
+    static const char *nomes[][2] = {{"games", "Jogos"}, {"emulators", "Emuladores"}, {"retro", "Emuladores"}, {"utilities", "Utilitários"}, {"tools", "Utilitários"},
+        {"media", "Vídeo e música"}, {"system", "Sistema"}, {"other", "Outros"}};
+    const std::string m = Minusculas(s);
+    for(const auto &n : nomes) if(m == n[0]) return n[1];
+    return s;
 }
 
 std::string Primeiro(const Json &j, const char *a, const char *b, const char *c = "") {
@@ -35,22 +52,36 @@ void Completar(ItemLoja &it, const std::string &url, const std::string &base) {
 
 const std::size_t kMaximo = 20000;  // itens por lista: mais que isso não cabe na memória do PS3
 
-void Item(const Json &j, bool pasta, const std::string &base, std::vector<ItemLoja> &saida) {
+void Item(const Json &j, bool pasta, const std::string &base, std::vector<ItemLoja> &saida, const std::string &chave = "") {
     ItemLoja it;
     it.pasta = pasta;
     std::string url;
     if(j.EhTexto()) url = j.Str();
     else {
-        url = Primeiro(j, "url", "link");
+        const Json &pacote = j["package"], &midia = j["media"];
+        const bool dentro = pacote.EhObjeto();
+        url = !chave.empty() ? chave : dentro ? pacote["url"].Str() : Primeiro(j, "url", "link");
         it.nome = Primeiro(j, "name", "title", "nome");
         it.versao = Primeiro(j, "version", "versao");
         it.descricao = Primeiro(j, "description", "descricao");
         it.autor = Primeiro(j, "author", "publisher", "autor");
-        it.categoria = Primeiro(j, "category", "genre", "categoria");
-        it.titulo_id = Primeiro(j, "title_id", "titleid", "id");
-        it.sha256 = Sha256Valido(Primeiro(j, "sha256", "checksum"));
+        if(it.autor.empty()) it.autor = Aparar(j["developer"].Str());
+        it.categoria = Categoria(chave.empty() ? Primeiro(j, "category", "genre", "categoria") : Primeiro(j, "homebrew_category", "category"));
+        it.titulo_id = dentro ? pacote["titleId"].Str() : Primeiro(j, "title_id", "titleid", "id");
+        it.versaoApp = dentro ? pacote["appVer"].Str() : j["app_ver"].Str();
+        it.sha256 = Sha256Valido(dentro ? pacote["sha256"].Str() : Primeiro(j, "sha256", "checksum"));
+        it.sistema = SistemaValido(Primeiro(j, "system", "platform", "sistema"));
         it.tamanho = j["size"].Num();
-        const std::string ic = Primeiro(j, "icon", "iconUrl", "icone"), fu = Primeiro(j, "banner", "background", "fundo");
+        if(!it.tamanho && j["sizeMB"].Real() > 0 && j["sizeMB"].Real() < 1e6) it.tamanho = std::uint64_t(j["sizeMB"].Real() * 1048576);
+        it.downloads = std::uint32_t(std::min<std::uint64_t>(j["downloads"].Num(), 0xFFFFFFFF));
+        it.data = Primeiro(j, "date", "release_date", "updated");
+        if(it.data.size() != 10 || it.data[4] != '-') it.data.clear();
+        for(const Json &x : j["tags"].Itens()) it.etiquetas += (it.etiquetas.empty() ? "," : "") + Minusculas(x.Str()) + ",";
+        const std::vector<Json> &serve = j["compat"].Itens();
+        it.soCfw = !serve.empty() && std::none_of(serve.begin(), serve.end(), [](const Json &x) { return x.Str() == "HEN"; });
+        std::string ic = Primeiro(j, "icon", "iconUrl", "icone"), fu = Primeiro(j, "banner", "background", "fundo");
+        if(ic.empty()) ic = midia.EhObjeto() ? midia["cover"].Str() : j["cover_url"].Str();
+        if(fu.empty()) fu = midia["banner"].Str();
         if(!ic.empty()) it.icone = ImagemDe(ic, base);
         if(!fu.empty()) it.fundo = ImagemDe(fu, base);
         if(it.titulo_id.size() > 9) it.titulo_id = TituloDoConteudo(it.titulo_id);
@@ -93,15 +124,138 @@ bool LerTexto(const std::string &corpo, const std::string &base, std::vector<Ite
     return !saida.empty();
 }
 
-bool Ordem(const ItemLoja &a, const ItemLoja &b) {
+bool PelaPasta(const ItemLoja &a, const ItemLoja &b) {
     if(a.pasta != b.pasta) return a.pasta;
     return ParaBusca(a.nome) < ParaBusca(b.nome);
 }
 
 }
 
+namespace {
+struct Classe { char aba; std::string genero, nome; };
+
+std::map<std::string, Classe> LerTabela(const std::string &t) {
+    std::map<std::string, Classe> r;
+    for(std::size_t i = 0; i < t.size();) {
+        std::size_t f = t.find('\n', i);
+        if(f == std::string::npos) f = t.size();
+        const std::vector<std::string> c = Colunas(Aparar(t.substr(i, f - i)), '\t');
+        i = f + 1;
+        if(c.size() < 4 || c[0].empty() || c[0][0] == '#' || c[1].size() != 1) continue;
+        const Classe k = {c[1][0], c[2], c[3]};
+        r[c[0]] = k;
+    }
+    return r;
+}
+
+bool EhJogo(const ItemLoja &it) { return it.categoria == "Ports" || it.categoria.compare(0, 5, "Jogos") == 0; }
+
+void Classificar(ItemLoja &it) {
+    static const char *generos[][2] = {{"racing", "Corrida"}, {"fighting", "Luta"}, {"platform", "Plataforma"}, {"strategy", "Estratégia"}, {"rpg", "RPG"}, {"horror", "Terror"},
+        {"puzzle", "Quebra-cabeça"}, {"rhythm", "Música"}, {"music", "Música"}, {"table game", "Tabuleiro"}, {"shooter", "Tiro"}, {"adventure", "Aventura"}, {"action", "Ação"}, {"arcade", "Arcade"}};
+    const auto tem = [&it](const std::string &e) { return it.etiquetas.find("," + e + ",") != std::string::npos; };
+    it.genero = "Outros";
+    for(const auto &g : generos) if(tem(g[0])) { it.genero = g[1]; break; }
+    const std::string d = ParaBusca(it.descricao + " " + it.nome);
+    it.portado = it.categoria == "Ports" || tem("port") || tem("source port");
+    for(const char *s : {"own copy", "own game data", "source port", "port of", "native port"}) it.portado = it.portado || d.find(s) != std::string::npos;
+}
+}
+
+std::vector<ItemLoja> MontarAcervo(const std::vector<std::vector<ItemLoja> > &listas, const std::string &tabela) {
+    const std::map<std::string, Classe> t = LerTabela(tabela);
+    std::vector<ItemLoja> r;
+    std::map<std::string, std::size_t> onde;
+    for(const std::vector<ItemLoja> &l : listas) for(const ItemLoja &it : l) {
+        if(it.pasta || !EhJogo(it)) continue;
+        const std::string chave = it.titulo_id.empty() ? "?" + it.nome : it.titulo_id;
+        const auto k = t.find(chave);
+        if(k != t.end() && k->second.aba == '-') continue;
+        const auto o = onde.find(chave);
+        if(o == onde.end()) {
+            onde[chave] = r.size();
+            r.push_back(it);
+            ItemLoja &n = r.back();
+            Classificar(n);
+            if(k != t.end()) { n.genero = k->second.genero; n.nome = k->second.nome; n.portado = k->second.aba == 'P'; }
+            continue;
+        }
+        ItemLoja &n = r[o->second];
+        if(it.data > n.data) {
+            n.url = it.url; n.arquivo = it.arquivo; n.versao = it.versao; n.versaoApp = it.versaoApp;
+            n.sha256 = it.sha256; n.tamanho = it.tamanho; n.data = it.data; n.soCfw = it.soCfw;
+        }
+        if(n.descricao.empty()) n.descricao = it.descricao;
+        if(n.icone.empty()) n.icone = it.icone;
+        if(n.fundo.empty()) n.fundo = it.fundo;
+        if(!n.nota) n.nota = it.nota;
+        n.downloads = std::max(n.downloads, it.downloads);
+    }
+    return r;
+}
+
+void Ordenar(std::vector<int> &q, const std::vector<ItemLoja> &a, int ordem) {
+    std::stable_sort(q.begin(), q.end(), [&a, ordem](int i, int j) {
+        const ItemLoja &x = a[i], &y = a[j];
+        if(ordem == MelhorNota && x.nota != y.nota) return x.nota > y.nota;
+        if(ordem == PiorNota && x.nota != y.nota) return x.nota && (!y.nota || x.nota < y.nota);
+        if(ordem <= MaisBaixados && x.downloads != y.downloads) return x.downloads > y.downloads;
+        if(ordem == MenosBaixados && x.downloads != y.downloads) return x.downloads && (!y.downloads || x.downloads < y.downloads);
+        if(ordem == Novidades && x.data != y.data) return x.data > y.data;
+        if(ordem == Menores && x.tamanho != y.tamanho) return x.tamanho && (!y.tamanho || x.tamanho < y.tamanho);
+        if(ordem == Maiores && x.tamanho != y.tamanho) return x.tamanho > y.tamanho;
+        return ParaBusca(x.nome) < ParaBusca(y.nome);
+    });
+}
+
+bool CasaBusca(const ItemLoja &it, const std::string &busca) {
+    const std::string onde = ParaBusca(it.nome + " " + it.autor + " " + it.genero + " " + it.descricao), b = ParaBusca(busca);
+    for(std::size_t i = 0; i < b.size();) {
+        const std::size_t f = std::min(b.size(), b.find(' ', i));
+        if(f > i && onde.find(b.substr(i, f - i)) == std::string::npos) return false;
+        i = f + 1;
+    }
+    return true;
+}
+
+std::string PastaDoItem(const ItemLoja &it) {
+    const std::string x = Extensao(it.arquivo);
+    const bool disco = x == "iso" || x == "bin" || x == "cue" || x == "img" || x == "zip";
+    if(disco && it.sistema == "PS1") return "PSXISO";
+    if(disco && it.sistema == "PS2") return "PS2ISO";
+    if(disco && it.sistema == "PSP") return "PSPISO";
+    return x == "iso" || (x == "zip" && it.sistema == "PS3") ? "PS3ISO" : "packages";
+}
+
+bool DiscoEmZip(const ItemLoja &it) { return Extensao(it.arquivo) == "zip" && !it.sistema.empty(); }
+
+bool MexeNoSistema(const ItemLoja &it) {
+    for(const char *c : {"INSTALLER", "ULTOOLBOX", "RBGTLBOX2", "PS1NMPTCH", "PS2NMPTCH"}) if(it.titulo_id == c) return true;
+    return false;
+}
+
 std::string TituloDoConteudo(const std::string &c) {
     return c.size() >= 16 && c[6] == '-' ? c.substr(7, 9) : c.size() == 9 ? c : std::string();
+}
+
+bool LerLojas(const std::string &corpo, std::vector<LojaDeArquivo> &saida, std::string &erro) {
+    saida.clear();
+    Json j;
+    if(!Json::Ler(corpo.compare(0, 3, "\xEF\xBB\xBF") == 0 ? corpo.substr(3) : corpo, j, erro)) { erro = "O arquivo de lojas tem um erro: " + erro + "."; return false; }
+    for(const Json &x : (j.EhLista() ? j : j["lojas"].EhLista() ? j["lojas"] : j["stores"]).Itens()) {
+        LojaDeArquivo l;
+        l.endereco = x.EhTexto() ? Aparar(x.Str()) : Primeiro(x, "endereco", "url");
+        l.nome = Primeiro(x, "nome", "name");
+        l.guardada = x["guardada"].Str();
+        l.ativa = x["ativa"].Log(true);
+        l.jogos = x["jogos"].Log();
+        if(l.endereco.empty() || l.endereco.find("..") != std::string::npos || (l.endereco[0] == '/' && l.endereco.compare(0, 5, "/dev_"))) continue;
+        if(!l.guardada.empty() && (l.guardada[0] == '/' || l.guardada.find("..") != std::string::npos)) l.guardada.clear();
+        if(l.nome.empty()) l.nome = EhHttp(l.endereco) ? ServidorDe(l.endereco) : TituloDoArquivo(NomeSeguro(l.endereco));
+        saida.push_back(l);
+    }
+    if(saida.empty()) erro = "O arquivo de lojas não tem nenhuma loja com endereço.";
+    return !saida.empty();
 }
 
 bool LerCatalogo(const std::string &corpo, const std::string &base, std::vector<ItemLoja> &saida, std::string &erro) {
@@ -113,17 +267,18 @@ bool LerCatalogo(const std::string &corpo, const std::string &base, std::vector<
     if(corpo[i] == '{' || corpo[i] == '[') {
         Json j;
         if(!Json::Ler(corpo, j, erro)) { erro = "A lista da loja tem um erro: " + erro + "."; return false; }
-        const char *listas[] = {"files", "packages", "items"};
+        const char *listas[] = {"files", "packages", "zipped", "items"};
         if(j.EhLista()) for(const Json &x : j.Itens()) Item(x, false, base, saida);
         for(const Json &x : j["directories"].Itens()) Item(x, true, base, saida);
         for(const char *n : listas) for(const Json &x : j[n].Itens()) Item(x, false, base, saida);
+        for(const auto &x : j["DATA"].Campos()) if(EhHttp(x.first)) Item(x.second, false, base, saida, x.first);
         if(saida.empty()) {
             erro = j["error"].Str();
             if(erro.empty()) erro = "A loja não tem nenhum arquivo que eu consiga baixar.";
             return false;
         }
     } else if(!LerTexto(corpo, base, saida)) { erro = "Não reconheci o formato desta lista."; return false; }
-    std::stable_sort(saida.begin(), saida.end(), Ordem);
+    std::stable_sort(saida.begin(), saida.end(), PelaPasta);
     return true;
 }
 

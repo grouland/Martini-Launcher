@@ -1,0 +1,9 @@
+{
+ "lojas": [
+  {"nome": "Homebrews essenciais", "endereco": "homebrews.json"},
+  {"nome": "Jogos e emuladores livres", "endereco": "jogos-livres.json", "jogos": true},
+  {"nome": "Ports de jogos", "endereco": "catalogos/ports.json", "jogos": true},
+  {"nome": "Homebrew Catalog", "endereco": "https://raw.githubusercontent.com/HunterBowTen/ps3-homebrew-catalog/main/catalog/HOMEBREW.json", "jogos": true, "guardada": "catalogos/homebrew.json"},
+  {"nome": "Crossflow", "endereco": "https://raw.githubusercontent.com/bvilleretro/database-ps3/HEAD/catalog.json", "jogos": true, "guardada": "catalogos/crossflow.json"}
+ ]
+}

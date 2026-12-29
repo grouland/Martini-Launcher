@@ -1,0 +1,4086 @@
+{
+ "title": "Crossflow",
+ "page": "https://github.com/bvilleretro/database-ps3",
+ "files": [
+  {
+   "name": "2 Ship 2 Harkinian",
+   "url": "https://github.com/theheroGAC/2ship2harkinian/releases/download/1.01/2Ship2Harkinian-PS3.pkg",
+   "sizeMB": 12.39,
+   "version": "1.01",
+   "app_ver": "01.00",
+   "title_id": "SH2HPS300",
+   "category": "games",
+   "author": "theheroGAC",
+   "sha256": "cc8953d86c7e8d31ec7e071fd3e07eed98c435d419cb0a326664907b700db85f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 695,
+   "date": "2026-12-04",
+   "tags": [
+    "port",
+    "adventure"
+   ],
+   "icon": "icones/2-ship-2-harkinian.jpg"
+  },
+  {
+   "name": "3D Land port",
+   "url": "https://github.com/jpolo1224/3dland-ps3/releases/download/1.3/3dland.pkg",
+   "sizeMB": 5.74,
+   "version": "1.3",
+   "app_ver": "01.03",
+   "title_id": "SM3LPS301",
+   "category": "games",
+   "author": "jpolo1224",
+   "sha256": "01cfbda1f78af2af6e2d3fd017a995595fababea1a42c8e1fb38f64321b46bfd",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 844,
+   "date": "2026-12-27",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/crossflow-3dland.jpg"
+  },
+  {
+   "name": "Amberlith",
+   "url": "https://github.com/scarletnx/amberlith/releases/download/v1.31.0/amberlith-1.31.0.pkg",
+   "sizeMB": 1.55,
+   "version": "1.31.0",
+   "app_ver": "01.00",
+   "title_id": "AMBR00001",
+   "category": "tools",
+   "author": "scarletnx",
+   "sha256": "2dfd6fe57eea525c5c394a58f5128cd2814b9acfd200cdaf2cce62704f11ada8",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 65,
+   "date": "2026-12-08",
+   "tags": [
+    "developer",
+    "test"
+   ],
+   "icon": "icones/crossflow-amberlith.jpg"
+  },
+  {
+   "name": "Amnesia: The Dark Descent port",
+   "url": "https://github.com/t3trati0n/amnesia-tdd-ps3/releases/download/v0.9-beta/amnesia-tdd-ps3-v0.9-beta.pkg",
+   "sizeMB": 4.68,
+   "version": "0.9-beta",
+   "app_ver": "01.00",
+   "title_id": "AMNE00001",
+   "category": "games",
+   "author": "t3trati0n",
+   "sha256": "2dda8444b550f0813570e25c471a1d986288eaa30f6ae1efad1246652caa2a4a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 40,
+   "date": "2026-12-24",
+   "tags": [
+    "port",
+    "horror"
+   ],
+   "icon": "icones/crossflow-amnesia.jpg"
+  },
+  {
+   "name": "ANSi View",
+   "url": "https://github.com/bucanero/ansiview-ps3/releases/download/v0.5.0/ansiview-ps3.pkg",
+   "sizeMB": 4.15,
+   "version": "0.5.0",
+   "app_ver": "00.50",
+   "title_id": "NP0ANSIVW",
+   "category": "tools",
+   "author": "bucanero",
+   "sha256": "56d15ef2efc9d5b4ba33d1f72791b8cc47b216108de05c4414702bc1b72ca7b5",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 179,
+   "date": "2020-05-16",
+   "tags": [
+    "viewer",
+    "art"
+   ],
+   "icon": "icones/ansi-view.jpg"
+  },
+  {
+   "name": "Apollo Save Tool",
+   "url": "https://github.com/bucanero/apollo-ps3/releases/download/v2.5.0/apollo-ps3.pkg",
+   "sizeMB": 6.28,
+   "version": "2.5.0",
+   "app_ver": "02.50",
+   "title_id": "NP0APOLLO",
+   "category": "tools",
+   "author": "bucanero",
+   "sha256": "3a60f9e13974a161039d46a29439fe54059b9c92227aadebf224331a72bd3be9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 2361101,
+   "date": "2026-12-25",
+   "tags": [
+    "essential",
+    "saves",
+    "trophies",
+    "files"
+   ],
+   "icon": "icones/apollo-save-tool.jpg"
+  },
+  {
+   "name": "Artemis",
+   "url": "https://github.com/bucanero/ArtemisPS3/releases/download/r6.4/ArtemisPS3-GUI.pkg",
+   "sizeMB": 6.88,
+   "version": "r6.4",
+   "app_ver": "00.64",
+   "title_id": "ARTPS3001",
+   "category": "tools",
+   "author": "bucanero",
+   "sha256": "23c5839017bce878aaaa952836225ab598be79c412073b3d872709dba91308be",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 347624,
+   "date": "2025-02-23",
+   "tags": [
+    "essential",
+    "cheats"
+   ],
+   "icon": "icones/artemis-gui-cheats.jpg"
+  },
+  {
+   "name": "Avatar Chat",
+   "url": "https://github.com/hmderdoc/avatar_chat_ps3/releases/download/v0.3.0-alpha.2/avatar_chat_ps3_v0.3.0-alpha.2.pkg",
+   "sizeMB": 0.89,
+   "version": "0.3.0-alpha.2",
+   "app_ver": "01.00",
+   "title_id": "AVCH00001",
+   "category": "tools",
+   "author": "hmderdoc",
+   "sha256": "810a6324b2fe6d4d1977c89b5a5c1049a38c29c3e70652d80231649836b83303",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 61,
+   "date": "2026-11-03",
+   "tags": [
+    "chat"
+   ],
+   "icon": "icones/avatar-chat.jpg"
+  },
+  {
+   "name": "Backrooms: Fluorescent",
+   "url": "https://dl.ps3.world/homebrewgames/backrooms-fluorescent-v1.00.pkg",
+   "sizeMB": 18.17,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "BKRM00001",
+   "category": "games",
+   "author": "daedra000",
+   "sha256": "0c32d2331162f95a381ad80a70d40df3e18576294d81cee1dafbf641a0236519",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "date": "2026-11-27",
+   "tags": [
+    "horror",
+    "original"
+   ],
+   "icon": "icones/crossflow-backrooms.jpg"
+  },
+  {
+   "name": "BadCBA",
+   "url": "https://github.com/SlabyLol/BadCBA/releases/download/latest/BadCBA.pkg",
+   "sizeMB": 1.65,
+   "version": "latest",
+   "app_ver": "01.00",
+   "title_id": "BCBA00001",
+   "category": "tools",
+   "author": "SlabyLol",
+   "sha256": "0a30c691937c4f6c61d83e4f4cc347d07713cdc8f61fd2f33fef29393bf2c892",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 7,
+   "date": "2026-10-03",
+   "tags": [
+    "audio"
+   ],
+   "icon": "icones/crossflow-badcba.jpg"
+  },
+  {
+   "name": "Barulandia",
+   "url": "https://github.com/jmgk77/BARULANDIA.PS3/releases/download/v3/BARULANDIA.PS3.pkg",
+   "sizeMB": 3.85,
+   "version": "3",
+   "app_ver": "00.01",
+   "title_id": "SDL20BARU",
+   "category": "games",
+   "author": "jmgk77",
+   "sha256": "04096b8cac21ca4fb133ceed1fa4d62bac56616c870a2d75654c44a727f2f929",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 367,
+   "date": "2020-11-15",
+   "tags": [
+    "casual"
+   ],
+   "icon": "icones/barulandia.jpg"
+  },
+  {
+   "name": "Cannonball",
+   "url": "https://github.com/theheroGAC/Cannonball-PS3/releases/download/1.01/Cannonball_PS3.pkg",
+   "sizeMB": 2.22,
+   "version": "1.01",
+   "app_ver": "01.05",
+   "title_id": "CNBLPS300",
+   "category": "games",
+   "author": "theheroGAC",
+   "sha256": "3c820f4bf525c573a9d150d01c4f0cc819f191eb20b95198001ef9a06e16977b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 275,
+   "date": "2026-12-04",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/cannonball-ps3.jpg"
+  },
+  {
+   "name": "Celeste Classic",
+   "url": "https://github.com/darekus/cclesteps3/releases/download/v1.2.1/celeste-classic-ps3.pkg",
+   "sizeMB": 13.45,
+   "version": "1.2.1",
+   "app_ver": "01.00",
+   "title_id": "CCLE00001",
+   "category": "games",
+   "author": "darekus",
+   "sha256": "e6c0bfb5033f0926845392a54a9e495c09eee41a364a3ee864eb3ea843af55c8",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 896,
+   "date": "2026-12-09",
+   "tags": [
+    "platform",
+    "classic"
+   ],
+   "icon": "icones/celeste-classic-ps3.jpg"
+  },
+  {
+   "name": "CELL-8",
+   "url": "https://github.com/ryanradder11/CELL-8/releases/download/v1.2.0/Cell-8.pkg",
+   "sizeMB": 0.16,
+   "version": "1.2.0",
+   "app_ver": "01.00",
+   "title_id": "CELL80001",
+   "category": "retro",
+   "author": "ryanradder11",
+   "sha256": "6ceffe2d7814cc9e6b1844b5fe7e12bd36481ebdfc7f4c7cd8eff109348b73e2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 76,
+   "date": "2026-09-13",
+   "tags": [
+    "chip8",
+    "emulator"
+   ],
+   "icon": "icones/cell-8.jpg"
+  },
+  {
+   "name": "Cell Stream",
+   "url": "https://github.com/mohasi/ps3-dev/releases/download/191-3541f8d/cell-stream.pkg",
+   "sizeMB": 0.46,
+   "version": "191-3541f8d",
+   "app_ver": "01.91",
+   "title_id": "CELSTRM01",
+   "category": "tools",
+   "author": "mohasi",
+   "sha256": "73ad69cf264e432bf87bc9cbfafbfcf53e1b77f5d3de5a3f3fcf036336d0b114",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1899,
+   "date": "2026-09-11",
+   "tags": [
+    "streaming",
+    "pc"
+   ],
+   "icon": "icones/tee-remote-play.jpg"
+  },
+  {
+   "name": "CellBandicoot",
+   "url": "https://github.com/stingziz0u/CellBandicoot/releases/download/0.2/cellbandicoot-0.2.pkg",
+   "sizeMB": 0.68,
+   "version": "0.2",
+   "app_ver": "01.00",
+   "title_id": "CRASH1PS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "1c0b946f684259b648ed1d0953b3968dd8b6a362b70f0264848e3bbc465d2814",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 364,
+   "date": "2026-12-16",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/cellbandicoot.jpg"
+  },
+  {
+   "name": "CellCraft",
+   "url": "https://github.com/0xagvz/CellCraft/releases/download/v0.1.0/CellCraft-offline.pkg",
+   "sizeMB": 0.63,
+   "version": "0.1.0",
+   "app_ver": "01.00",
+   "title_id": "CELLCRAFT",
+   "category": "games",
+   "author": "0xagvz",
+   "sha256": "55b3a0df600f603e20d2a570979cd4360ce93818112977be7fcb097d32dd1ba1",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 60,
+   "date": "2026-10-16",
+   "tags": [
+    "server"
+   ],
+   "icon": "icones/crossflow-cellcraft.jpg"
+  },
+  {
+   "name": "CellGram",
+   "url": "https://github.com/AcidGunner/CellGram/releases/download/v0.3/CellGram.pkg",
+   "sizeMB": 0.28,
+   "version": "0.3",
+   "app_ver": "00.30",
+   "title_id": "CELLGRAM0",
+   "category": "tools",
+   "author": "AcidGunner",
+   "sha256": "cc57d8c77aa07f24ab639b47a9dfcb256c440e4fa22c63062c3bcffa013793b2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 55,
+   "date": "2026-12-24",
+   "tags": [
+    "chat",
+    "social"
+   ],
+   "icon": "icones/crossflow-cellgram.jpg"
+  },
+  {
+   "name": "CellTV",
+   "url": "https://github.com/icyreimu/CellTV/releases/download/v0.5.0/CellTV.pkg",
+   "sizeMB": 2.07,
+   "version": "0.5.0",
+   "app_ver": "01.00",
+   "title_id": "CLTV00001",
+   "category": "tools",
+   "author": "icyreimu",
+   "sha256": "37155bceaf047a00e046791df33a938b9efdf1b257b5f8d4365042284c43d046",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 47,
+   "date": "2026-12-28",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crossflow-celltv.jpg"
+  },
+  {
+   "name": "chiaki-ng",
+   "url": "https://github.com/ThoraldM/chiaki-ng-ps3/releases/download/v1.0.0-beta4/chiaki-ps3.pkg",
+   "sizeMB": 1.02,
+   "version": "1.0.0-beta4",
+   "app_ver": "01.00",
+   "title_id": "CHIAKIPS3",
+   "category": "tools",
+   "author": "ThoraldM",
+   "sha256": "5d458acbcf151ab90846d55d82a8705e917a6de197aab8977b5dca8dccd4570f",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 221,
+   "date": "2026-11-17",
+   "tags": [
+    "remote play",
+    "streaming",
+    "beta"
+   ],
+   "icon": "icones/crossflow-chiaki-ng.jpg"
+  },
+  {
+   "name": "CHIP8",
+   "url": "https://github.com/jmgk77/CHIP8/releases/download/v1/chip8.PS3.pkg",
+   "sizeMB": 2.27,
+   "version": "1",
+   "app_ver": "00.01",
+   "title_id": "CHIP8JMGK",
+   "category": "retro",
+   "author": "jmgk77",
+   "sha256": "c0535d27a314caa6dab646cd2196d8b4324e502844768ebeadc99b5545902d87",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 154,
+   "date": "2022-06-30",
+   "tags": [
+    "chip8",
+    "emulator"
+   ],
+   "icon": "icones/crossflow-chip8.jpg"
+  },
+  {
+   "name": "Dino Run",
+   "url": "https://github.com/IvanPashaev/Chrome-Dino-game-ripoff-ps3/releases/download/tag-1/ChromeDinoPS3.pkg",
+   "sizeMB": 2.2,
+   "version": "tag-1",
+   "app_ver": "01.00",
+   "title_id": "CDGR00001",
+   "category": "games",
+   "author": "IvanPashaev",
+   "sha256": "f409a9fb8269a6af4a878f97d5702f09c1a154d2b05071efde9d0da18e2feb02",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 9,
+   "date": "2026-10-25",
+   "tags": [
+    "arcade"
+   ],
+   "icon": "icones/crossflow-chrome-dino.jpg"
+  },
+  {
+   "name": "Conker port",
+   "url": "https://github.com/MattyKen619/Conker-PS3-Port/releases/download/2.0/ConkersBadFurDay_PS3_2.0.pkg",
+   "sizeMB": 6.44,
+   "version": "2.0",
+   "app_ver": "02.00",
+   "title_id": "CNKR00001",
+   "category": "games",
+   "author": "MattyKen619",
+   "sha256": "33cb5a5f9a1d30ae02079456b3a38bb7872cbcc35bece398d9ce838253a6fee4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 783,
+   "date": "2026-11-27",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/conker-s-bad-fur-day-ps3-port.jpg"
+  },
+  {
+   "name": "Controller Tester",
+   "url": "https://github.com/richard1222/ControllerTester/releases/download/v1.00/ControllerTester-v1.00.pkg",
+   "sizeMB": 1.16,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "PADT00001",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "396f4e4dac5505b0a190a526a7a13a4312157fa4fbc310a20905dcd23e774f9d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 83,
+   "date": "2026-11-26",
+   "tags": [
+    "controller"
+   ],
+   "icon": "icones/controller-tester.jpg"
+  },
+  {
+   "name": "CoopDX",
+   "url": "https://github.com/jpolo1224/coopdx-ps3/releases/download/1.3/coopdx.pkg",
+   "sizeMB": 36.85,
+   "version": "1.3",
+   "app_ver": "01.03",
+   "title_id": "COOPDX001",
+   "category": "games",
+   "author": "jpolo1224",
+   "sha256": "7408220b192435231bca8d09cf313e5d9e911f2bdf86b59fbb60210b918484c2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 541,
+   "date": "2026-12-26",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/crossflow-coopdx.jpg"
+  },
+  {
+   "name": "Couch",
+   "url": "https://github.com/lucasdaddiego/couch/releases/download/v0.6.0/Couch-v0.6.0.pkg",
+   "sizeMB": 0.46,
+   "version": "0.6.0",
+   "app_ver": "00.51",
+   "title_id": "COUC00001",
+   "category": "tools",
+   "author": "lucasdaddiego",
+   "sha256": "729fde46d5ebd1b4220bcce5e3368c6c29ca232a326faf872fe25bfc6718b3ab",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 125,
+   "date": "2026-10-31",
+   "tags": [
+    "dashboard"
+   ],
+   "icon": "icones/crossflow-couch.jpg"
+  },
+  {
+   "name": "Cover Flow Pro",
+   "url": "https://github.com/Swaggheavyy/CoverFlowPro/releases/download/v1.6.8/coverflowpro.pkg",
+   "sizeMB": 3.93,
+   "version": "1.6.8",
+   "app_ver": "01.68",
+   "title_id": "SPKF00001",
+   "category": "tools",
+   "author": "Swaggheavyy",
+   "sha256": "3c5ad73ca28e5cdfd24fc2e5ebbbe35b156eae345704993de5863afd09a5def7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 12,
+   "date": "2026-12-07",
+   "tags": [
+    "launcher",
+    "covers"
+   ],
+   "icon": "icones/spookyflow.jpg"
+  },
+  {
+   "name": "Crispy Doom",
+   "url": "https://github.com/stingziz0u/crispycell/releases/download/1.6/CrispyDoom-1.6.pkg",
+   "sizeMB": 5.72,
+   "version": "1.6",
+   "app_ver": "01.00",
+   "title_id": "CRISPDOOM",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "a62b830211af50145cb93ee29d869f6f333b8a72cfdca8ef2742a0317071037f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 491,
+   "date": "2026-11-26",
+   "tags": [
+    "shooter",
+    "source port"
+   ],
+   "icon": "icones/crispy-doom.jpg"
+  },
+  {
+   "name": "Crossflow",
+   "url": "https://github.com/bvilleretro/database-ps3/releases/download/v1.995/Crossflow-1.995-AIO.pkg",
+   "sizeMB": 9.02,
+   "version": "1.995",
+   "app_ver": "01.99",
+   "title_id": "XTDE00001",
+   "category": "tools",
+   "author": "BvilleRetro",
+   "sha256": "5250bcba63c6182578c1035520bf1a580c1d24987aba6190bb2e4e6ee0370324",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 61,
+   "date": "2026-12-26",
+   "tags": [
+    "store"
+   ],
+   "icon": "icones/crossflow-crossflow.jpg"
+  },
+  {
+   "name": "CRT Toolset",
+   "url": "https://github.com/Gabarsolon/ps3-240p/releases/download/v1.6.1/CRT-Toolset-1.6.1.pkg",
+   "sizeMB": 0.36,
+   "version": "1.6.1",
+   "app_ver": "01.82",
+   "title_id": "PS240P001",
+   "category": "system",
+   "author": "Gabarsolon",
+   "sha256": "1609ff9a6b620b1142f8ccd9bba08e2ac2f9db48e452351fa355150b310841c1",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 632,
+   "date": "2026-11-21",
+   "tags": [
+    "video",
+    "crt"
+   ],
+   "icon": "icones/crt-toolset.jpg"
+  },
+  {
+   "name": "CRTube",
+   "url": "https://github.com/patnog/crtube/releases/download/v2.4.3/crtube.pkg",
+   "sizeMB": 1.53,
+   "version": "2.4.3",
+   "app_ver": "02.43",
+   "title_id": "CRTUBE001",
+   "category": "tools",
+   "author": "patnog",
+   "sha256": "2b646830f126e1e774122548def1fd321ad5aeed2ae32c82a1243bfa1a05577a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1692,
+   "date": "2026-11-21",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crtube.jpg"
+  },
+  {
+   "name": "Capcom vs. SNK 2 port",
+   "url": "https://github.com/ez2torta/cvs2-ps3/releases/download/ps3-v0.3/cvs2_arcade.pkg",
+   "sizeMB": 1.93,
+   "version": "ps3-v0.3",
+   "app_ver": "01.00",
+   "title_id": "CVS2NAT01",
+   "category": "games",
+   "author": "ez2torta",
+   "sha256": "8345872221c3306efffc86ba40c99292a3da84b4215e29d2e362849e39d405f0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 127,
+   "date": "2026-12-01",
+   "tags": [
+    "port",
+    "fighting"
+   ],
+   "icon": "icones/cvs2-ps3.jpg"
+  },
+  {
+   "name": "Database Rebuilder",
+   "url": "https://raw.githubusercontent.com/Red-J/PS3-Database-Rebuilder/7e4d1907678805aa6aff53360ae5a61179654db9/DB_Rebuilder_by_Red-J_Installer.pkg",
+   "sizeMB": 0.13,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "DBREBUILD",
+   "category": "system",
+   "author": "Red-J",
+   "sha256": "2ca3327478f3e81a7a05bcd6413b450affb965d2113a5b9e2a46bf941d5043c7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "date": "2018-01-21",
+   "icon": "icones/crossflow-db-rebuilder.jpg"
+  },
+  {
+   "name": "DevilutionX",
+   "url": "https://github.com/kadorna1/DevilutionX-ps3/releases/download/ps3-port-2026.11.06/devilutionx-ps3-gnpdrm.pkg",
+   "sizeMB": 16.9,
+   "version": "ps3-port-2026.11.06",
+   "app_ver": "01.00",
+   "title_id": "DEVILUT00",
+   "category": "games",
+   "author": "kadorna1",
+   "sha256": "01d80938e3cb35f005d365b1912e52594dee0be70586dc59664cbb1b83107a89",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 151,
+   "date": "2026-11-06",
+   "tags": [
+    "port",
+    "rpg"
+   ],
+   "icon": "icones/devilutionx-ps3.jpg"
+  },
+  {
+   "name": "Dirt Rich",
+   "url": "https://github.com/daedra000/dirt-rich-ps3/releases/download/v2.0.0/dirt-rich-v2.00.pkg",
+   "sizeMB": 84.6,
+   "version": "2.0.0",
+   "app_ver": "02.00",
+   "title_id": "DRTR00001",
+   "category": "games",
+   "author": "daedra000",
+   "sha256": "eae707f7a472ec7453363969267b793660a5ab73cc3fa08e00a2826ea93ea6fd",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 17,
+   "date": "2026-11-27",
+   "tags": [
+    "arcade",
+    "original"
+   ],
+   "icon": "icones/crossflow-dirt-rich.jpg"
+  },
+  {
+   "name": "Doom 64 port",
+   "url": "https://github.com/stingziz0u/doom64-ps3/releases/download/v1.0/doom64-ps3-1.0.pkg",
+   "sizeMB": 0.49,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "DOOM64CEL",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "70e099351278d16df36e3637d9bad82e6611f19c4c71ce5d9fe8dcd06093a060",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 364,
+   "date": "2026-09-24",
+   "tags": [
+    "port",
+    "shooter"
+   ],
+   "icon": "icones/doom-64.jpg"
+  },
+  {
+   "name": "Dragonfly Quake",
+   "url": "https://github.com/tpolasek/dragonfly-quake-ps3/releases/download/1.0.0/dragonfly-quake.pkg",
+   "sizeMB": 0.68,
+   "version": "1.0.0",
+   "app_ver": "01.00",
+   "title_id": "CHQK00001",
+   "category": "games",
+   "author": "tpolasek",
+   "sha256": "00e73a705503ca9c1df13f674a5a6120c95caa3ed865f5fb8b217e2f7f4256a9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 96,
+   "date": "2026-07-02",
+   "tags": [
+    "shooter",
+    "quake"
+   ],
+   "icon": "icones/dragonfly-quake.jpg"
+  },
+  {
+   "name": "DreamShelf",
+   "url": "https://github.com/richard1222/DreamShelf/releases/download/v0.1.9/DreamShelf-v0.1.9.pkg",
+   "sizeMB": 19.24,
+   "version": "0.1.9",
+   "app_ver": "01.09",
+   "title_id": "THMS00001",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "7a9312efb304f0df5ee6f414dac690585db5f042e0ef1a39e88a3f1a88f087f0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 281,
+   "date": "2026-11-25",
+   "tags": [
+    "themes"
+   ],
+   "icon": "icones/dreamshelf.jpg"
+  },
+  {
+   "name": "DualShock Tester",
+   "url": "https://github.com/adlak00/dualshock-tester/releases/download/v1.1/dualshock-tester.pkg",
+   "sizeMB": 0.16,
+   "version": "1.1",
+   "app_ver": "01.01",
+   "title_id": "PADT00001",
+   "category": "tools",
+   "author": "adlak00",
+   "sha256": "5187224f4cec10492c9e051cb5af2d9a45b73899254caa4e13e119c994f80646",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 16,
+   "date": "2026-12-21",
+   "tags": [
+    "controller",
+    "diagnostics"
+   ],
+   "icon": "icones/controller-tester.jpg"
+  },
+  {
+   "name": "Dusk (Twilight Princess port)",
+   "url": "https://github.com/DeLuca92/DuskOnPS3/releases/download/v0.1.0-m1/DuskOnPS3.pkg",
+   "sizeMB": 11.42,
+   "version": "0.1.0-m1",
+   "app_ver": "01.00",
+   "title_id": "DUSK00001",
+   "category": "games",
+   "author": "DeLuca92",
+   "sha256": "f78830b55c9eae70e7ce34b5a154e14513ede0dbfab6d312d5b98c33c721f5cc",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 45,
+   "date": "2026-11-28",
+   "tags": [
+    "port",
+    "adventure"
+   ],
+   "icon": "icones/duskdega.jpg"
+  },
+  {
+   "name": "E-UAE",
+   "url": "https://github.com/crystalct/E-UAE-PS3/releases/download/v0.8.29_r11/e-uae-0.8.29-ps3_r11.pkg",
+   "sizeMB": 1.26,
+   "version": "0.8.29r11",
+   "app_ver": "01.00",
+   "title_id": "EUAE00829",
+   "category": "retro",
+   "author": "crystalct",
+   "sha256": "9fa308b05a835b50c9fd70513e5dcf0a270d376b4556a92c570645fd108e9d2b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 571,
+   "date": "2020-05-23",
+   "tags": [
+    "emulator",
+    "amiga"
+   ],
+   "icon": "icones/crossflow-e-uae.jpg"
+  },
+  {
+   "name": "ECellWolf",
+   "url": "https://github.com/stingziz0u/ecellwolf/releases/download/v1.1.1/ecellwolf-1.1.1.pkg",
+   "sizeMB": 2.36,
+   "version": "1.1.1",
+   "app_ver": "01.00",
+   "title_id": "ECWOLF001",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "58162faf0f840118017c3dd1d2ef400c4af8d8fc81761493603bde571404b97c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 177,
+   "date": "2026-12-06",
+   "tags": [
+    "shooter",
+    "source port"
+   ],
+   "icon": "icones/ecwolf.jpg"
+  },
+  {
+   "name": "EDuke32",
+   "url": "https://github.com/stingziz0u/EDuke32-PS3/releases/download/1.2.1/eduke32-ps3-1.2.1.pkg",
+   "sizeMB": 4.07,
+   "version": "1.2.1",
+   "app_ver": "01.00",
+   "title_id": "DUKE3DPS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "d969354c54e5900ec745e2ed6a453f964b0f03e6fb9eafd08b3dfd78456d2fa4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 197,
+   "date": "2026-11-29",
+   "tags": [
+    "shooter",
+    "source port"
+   ],
+   "icon": "icones/eduke32.jpg"
+  },
+  {
+   "name": "EonSurf",
+   "url": "https://github.com/juanklimonplay/EonSurf/releases/download/v0.3.5-alpha/EonSurf-v0.3.5-alpha.pkg",
+   "sizeMB": 2.79,
+   "version": "0.3.5-alpha",
+   "app_ver": "01.00",
+   "title_id": "EONS00001",
+   "category": "tools",
+   "author": "juanklimonplay",
+   "sha256": "e838b2bcf3788cb56399a04ebbaf6e7411f0bc0962332dc23ad9121b7088b2a7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 310,
+   "date": "2026-10-24",
+   "tags": [
+    "browser",
+    "web"
+   ],
+   "icon": "icones/crossflow-eonsurf.jpg"
+  },
+  {
+   "name": "Extreme Tux Racer",
+   "url": "https://github.com/tpolasek/extreme_tux_racer_ps3/releases/download/1.1.0/etr.pkg",
+   "sizeMB": 42.71,
+   "version": "1.1.0",
+   "app_ver": "01.10",
+   "title_id": "EXTR00001",
+   "category": "games",
+   "author": "tpolasek",
+   "sha256": "1c6bb61e8a351d7fd290b7622f6f46517d0fc25d4c92ae14bc7810cb73c275c8",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 225,
+   "date": "2026-10-17",
+   "tags": [
+    "racing",
+    "penguin"
+   ],
+   "icon": "icones/extreme-tux-racer.jpg"
+  },
+  {
+   "name": "ezRemote Client",
+   "url": "https://github.com/cy33hc/ps3-ezremote-client/releases/download/1.18/ps3-ezremote-client.pkg",
+   "sizeMB": 26.84,
+   "version": "1.18",
+   "app_ver": "01.18",
+   "title_id": "RMTC00001",
+   "category": "tools",
+   "author": "cy33hc",
+   "sha256": "db15181dce06ef49e256832e8af4ff6a228eb3bb35566c6a6eea200969bf1ff0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 5424,
+   "date": "2026-12-27",
+   "tags": [
+    "essential",
+    "files",
+    "network",
+    "ftp",
+    "smb"
+   ],
+   "icon": "icones/ezremote-client.jpg"
+  },
+  {
+   "name": "FAKE-08",
+   "url": "https://github.com/h2ug/fake-08-ps3/releases/download/v0.2-ps3/FAKE-08-PS3.pkg",
+   "sizeMB": 1.28,
+   "version": "0.2-ps3",
+   "app_ver": "01.00",
+   "title_id": "FAKE00008",
+   "category": "retro",
+   "author": "h2ug",
+   "sha256": "126a2e6f5fed7bb0c671bea9eb90a6e7c02b964f4109a9216b4daf25862e614f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 25,
+   "date": "2026-12-19",
+   "tags": [
+    "emulator",
+    "pico8"
+   ],
+   "icon": "icones/crossflow-fake-08.jpg"
+  },
+  {
+   "name": "Fallout Community Edition",
+   "url": "https://github.com/akinozgen/fallout1-ce-ps3/releases/download/v0.1.0/fallout1-ce-ps3-hen.pkg",
+   "sizeMB": 1.16,
+   "version": "0.1.0",
+   "app_ver": "01.00",
+   "title_id": "FALL1CE00",
+   "category": "games",
+   "author": "akinozgen",
+   "sha256": "1ecd40184028e4659afa9f4af1840a081c63b45afcf06120a3c129132c3cb1c7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 180,
+   "date": "2026-08-04",
+   "tags": [
+    "rpg",
+    "classic"
+   ],
+   "icon": "icones/fallout-community-edition.jpg"
+  },
+  {
+   "name": "FBNeo RL Plus",
+   "url": "https://github.com/crystalct/FBNeoRLPlus/releases/download/v2.30/FBNeoRLPlus.New_v2.30_2021-04-27.pkg",
+   "sizeMB": 465.58,
+   "version": "2.30",
+   "app_ver": "02.30",
+   "title_id": "FBNE00123",
+   "category": "retro",
+   "author": "crystalct",
+   "sha256": "cc97680da14c85b8452e0236410510fe7275f6a5fe6b0444feecfac31425ee4f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 22609,
+   "date": "2021-04-28",
+   "tags": [
+    "emulator",
+    "arcade"
+   ],
+   "icon": "icones/crossflow-fbneo-rl.jpg"
+  },
+  {
+   "name": "Fenix Send to PS",
+   "url": "https://github.com/rhntn/FenixSendToPS/releases/download/01.13/Fenix-Send-to-PS-PS3-01.13.pkg",
+   "sizeMB": 6.58,
+   "version": "01.13",
+   "app_ver": "01.13",
+   "title_id": "PSDROP001",
+   "category": "tools",
+   "author": "rhntn",
+   "sha256": "f9475cbeac211eb75bd6cd754de7216e92d0fad95212eb6f0bd946906967984c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 46,
+   "date": "2026-12-16",
+   "tags": [
+    "transfer",
+    "files",
+    "network"
+   ],
+   "icon": "icones/crossflow-fenix-send.jpg"
+  },
+  {
+   "name": "mohasi File Manager",
+   "url": "https://github.com/mohasi/ps3-dev/releases/download/191-3541f8d/file-manager.pkg",
+   "sizeMB": 0.8,
+   "version": "191-3541f8d",
+   "app_ver": "01.91",
+   "title_id": "FILEMGR01",
+   "category": "tools",
+   "author": "mohasi",
+   "sha256": "f099fe0efe8a5d10d29c32eef72fc4190d6e7765ea705ad33d77618ab06946c3",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3017,
+   "date": "2026-09-11",
+   "tags": [
+    "files"
+   ],
+   "icon": "icones/file-manager-2.jpg"
+  },
+  {
+   "name": "PS3 FileManager",
+   "url": "https://github.com/Cruyfford/PS3-FileManager/releases/download/latest/FileManager.pkg",
+   "sizeMB": 4.1,
+   "version": "latest",
+   "app_ver": "01.00",
+   "title_id": "CRPK00001",
+   "category": "tools",
+   "author": "Cruyfford",
+   "sha256": "91081028ff1d24547475a048325ac54770a2754af794db013d0f070962b6ecd2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 489,
+   "date": "2026-11-21",
+   "tags": [
+    "files",
+    "usb"
+   ],
+   "icon": "icones/file-manager.jpg"
+  },
+  {
+   "name": "FileZilla Mod",
+   "url": "https://github.com/WindowsFan-Dev/filezilla-mod/releases/download/1.1/FileZillaMod_v1.1_PS3.pkg",
+   "sizeMB": 0.97,
+   "version": "1.1",
+   "app_ver": "01.00",
+   "title_id": "FZMOD0001",
+   "category": "tools",
+   "author": "WindowsFan-Dev",
+   "sha256": "75b68e818d20bf831f13994f4604625969f226f2572e97d8ae7be307c0b2e41b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 11,
+   "date": "2026-11-13",
+   "tags": [
+    "ftp",
+    "transfer"
+   ],
+   "icon": "icones/crossflow-filezilla-mod.jpg"
+  },
+  {
+   "name": "FTP Server",
+   "url": "https://github.com/ErikPshat/blackb0x-FTP-v1.2/releases/download/v1.2/ftpserver_12.pkg",
+   "sizeMB": 2.48,
+   "version": "1.2",
+   "app_ver": "01.20",
+   "title_id": "BB0011111",
+   "category": "tools",
+   "author": "ErikPshat",
+   "sha256": "3ad41bd9c22c4aa545ead6aeb9b096d30127295e3845b8ccdfcc05ce801b7925",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 757,
+   "date": "2021-10-14",
+   "tags": [
+    "ftp"
+   ],
+   "icon": "icones/crossflow-ftp-server.jpg"
+  },
+  {
+   "name": "Ship of Gadeguion",
+   "url": "https://github.com/Gadega/ship-of-gadeguion/releases/download/v1.3.0/Ship.of.Gadeguion.v1.3.0.pkg",
+   "sizeMB": 2.91,
+   "version": "1.3.0",
+   "app_ver": "01.30",
+   "title_id": "OOTP30048",
+   "category": "games",
+   "author": "Gadega",
+   "sha256": "64e767e0cea9330cb387e6d3900bf2ea319fd9c33cb9ab2fb251b1249967e237",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1362,
+   "date": "2026-11-19",
+   "tags": [
+    "port",
+    "adventure"
+   ],
+   "icon": "icones/crossflow-gadeguion.jpg"
+  },
+  {
+   "name": "PS3 Game Orbit",
+   "url": "https://github.com/SpeedVash/PS3-Game-Orbit/releases/download/v2.1.9/PS3_GAME_ORBIT_v2.1.9.pkg",
+   "sizeMB": 8.31,
+   "version": "2.1.9",
+   "app_ver": "02.19",
+   "title_id": "PGORBT301",
+   "category": "tools",
+   "author": "SpeedVash",
+   "sha256": "00db24cdb4f2ab04c483f689502d94103d5912e6b6ef5487104e53c6d3b0ba74",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 61,
+   "date": "2026-11-10",
+   "tags": [
+    "launcher",
+    "covers"
+   ],
+   "icon": "icones/crossflow-game-orbit.jpg"
+  },
+  {
+   "name": "GamePad Test",
+   "url": "https://github.com/ErikPshat/GamePad-Test/releases/download/v1.0/gamepadtest.pkg",
+   "sizeMB": 0.42,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "GMPADTEST",
+   "category": "tools",
+   "author": "ErikPshat",
+   "sha256": "939dc21dae64fb82ffd9fbcb2686c526c9cd45a2d4e5bcca1dca5e712b5fbfcc",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 40854,
+   "date": "2021-02-06",
+   "tags": [
+    "controller"
+   ],
+   "icon": "icones/crossflow-gamepad-test.jpg"
+  },
+  {
+   "name": "GameSync",
+   "url": "https://github.com/pepasjc/GameSync/releases/download/0.5.5/ps3sync.pkg",
+   "sizeMB": 2.92,
+   "version": "0.5.5",
+   "app_ver": "01.00",
+   "title_id": "3DSSYNC00",
+   "category": "tools",
+   "author": "pepasjc",
+   "sha256": "93fa9bf77c162004dcf46d2348d3301b7f82c4fbef2f754d7376761e71823baa",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 6,
+   "date": "2026-12-11",
+   "tags": [
+    "saves",
+    "sync"
+   ],
+   "icon": "icones/crossflow-gamesync.jpg"
+  },
+  {
+   "name": "GR33N",
+   "url": "https://github.com/actuallyniaxx/GR33N/releases/download/v1.1.0/gr33n.pkg",
+   "sizeMB": 5.03,
+   "version": "1.1.0",
+   "app_ver": "01.01",
+   "title_id": "GR33N0PS3",
+   "category": "tools",
+   "author": "actuallyniaxx",
+   "sha256": "6c99c4621b69a6c41903e53bdf59b8b653d0b34a818e141b1151f1917d039383",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 6125,
+   "date": "2026-10-13",
+   "tags": [
+    "streaming",
+    "cloud"
+   ],
+   "icon": "icones/crossflow-gr33n.jpg"
+  },
+  {
+   "name": "Grid Siege",
+   "url": "https://github.com/daedra000/gridsiege-ps3/releases/download/v2.7.2/gridsiege.v2.7.2.pkg",
+   "sizeMB": 28.95,
+   "version": "2.7.2",
+   "app_ver": "02.72",
+   "title_id": "GSIG00001",
+   "category": "games",
+   "author": "daedra000",
+   "sha256": "fecdadbd58f398d228b2e3244ce4e82c380a26558ecdffc241ec1035ed4acc4c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 21,
+   "date": "2026-11-04",
+   "tags": [
+    "survival",
+    "coop"
+   ],
+   "icon": "icones/crossflow-grid-siege.jpg"
+  },
+  {
+   "name": "Halo CE port",
+   "url": "https://github.com/Mayo1970/halo-ce-ps3/releases/download/0.4/halo_ps3.pkg",
+   "sizeMB": 5.11,
+   "version": "0.4",
+   "app_ver": "00.40",
+   "title_id": "HALOCE000",
+   "category": "games",
+   "author": "Mayo1970",
+   "sha256": "3e976d97d27454d0a6a9a8b0b80908906f8cef86d764ff003974932a29694858",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 4149,
+   "date": "2026-11-15",
+   "tags": [
+    "port",
+    "shooter"
+   ],
+   "icon": "icones/halo-ce-for-ps3.jpg"
+  },
+  {
+   "name": "HDD Atlas",
+   "url": "https://github.com/daedra000/hdd-atlas-ps3/releases/download/v1.0.1/HDDAtlas-v1.0.1.pkg",
+   "sizeMB": 12.9,
+   "version": "1.0.1",
+   "app_ver": "01.00",
+   "title_id": "HDAT00001",
+   "category": "tools",
+   "author": "daedra000",
+   "sha256": "81ed27568ed50c797074d02cf38f41c5eadcf413785b08661cf67ab134ed369b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 109,
+   "date": "2026-11-26",
+   "tags": [
+    "storage"
+   ],
+   "icon": "icones/hdd-atlas.jpg"
+  },
+  {
+   "name": "Hexahedron",
+   "url": "https://github.com/markxma1/hexahedron/releases/download/v0.1/HEXAHEDRON-ps3.pkg",
+   "sizeMB": 0.83,
+   "version": "0.1",
+   "app_ver": "01.00",
+   "title_id": "HEXA00001",
+   "category": "games",
+   "author": "markxma1",
+   "sha256": "decb316684fe9388915f51e4a956f953172e900512f0e186861f07b525cf74a4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 157,
+   "date": "2026-10-28",
+   "tags": [
+    "puzzle",
+    "dice"
+   ],
+   "icon": "icones/crossflow-hexahedron.jpg"
+  },
+  {
+   "name": "Hammer of Thyrion",
+   "url": "https://github.com/annonymous4004/Hexen-II---Hammer-of-Thyrion---PS3-Port/releases/download/release/glhexen2.pkg",
+   "sizeMB": 3.4,
+   "version": "release",
+   "app_ver": "01.00",
+   "title_id": "HEXEN2PS3",
+   "category": "games",
+   "author": "annonymous4004",
+   "sha256": "72e75cbd6509e7b8a092f20fd4bfc524e3c368edf8f9f491de225c35f94669ef",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 10,
+   "date": "2026-12-20",
+   "tags": [
+    "shooter",
+    "port"
+   ],
+   "icon": "icones/crossflow-hexen2.jpg"
+  },
+  {
+   "name": "HomeTidy",
+   "url": "https://github.com/orenatobr/hometidy-ps3/releases/download/v1.4.2/hometidy_ps3_v1.4.2.pkg",
+   "sizeMB": 1.48,
+   "version": "1.4.2",
+   "app_ver": "01.42",
+   "title_id": "HTDY00001",
+   "category": "tools",
+   "author": "orenatobr",
+   "sha256": "2ed655d677c9306093b9599f006b89d48ae91c28eaa5ce3efe5bd619bf4d2531",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 362,
+   "date": "2026-12-27",
+   "tags": [
+    "webman",
+    "covers",
+    "organise"
+   ],
+   "icon": "icones/hometidy.jpg"
+  },
+  {
+   "name": "ioQuake3",
+   "url": "https://github.com/Mayo1970/IoQuake3-PS3/releases/download/2.2/ioquake3_ps3.pkg",
+   "sizeMB": 1.38,
+   "version": "2.2",
+   "app_ver": "02.20",
+   "title_id": "IOQ3PS300",
+   "category": "games",
+   "author": "Mayo1970",
+   "sha256": "6f266cc2dc841b809582f8f32fe673ad582bbe31edb5dc8ff0dca92879316329",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 560,
+   "date": "2026-12-26",
+   "tags": [
+    "shooter",
+    "quake",
+    "online"
+   ],
+   "icon": "icones/ioquake3.jpg"
+  },
+  {
+   "name": "ioRTCW",
+   "url": "https://github.com/stingziz0u/ioRTCW-PS3/releases/download/v1.1.1/iortcw-ps3-1.1.1.pkg",
+   "sizeMB": 1.72,
+   "version": "1.1.1",
+   "app_ver": "01.00",
+   "title_id": "IORTCWPS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "7e03ea70b81d622a9b286ca0872163ce2a2b745ef571bfff9df9e1afa202d331",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 323,
+   "date": "2026-11-19",
+   "tags": [
+    "shooter",
+    "source port"
+   ],
+   "icon": "icones/iortcw.jpg"
+  },
+  {
+   "name": "IRISMAN",
+   "url": "https://github.com/aldostools/IRISMAN/releases/download/4.91/IRISMAN_4.91.pkg",
+   "sizeMB": 24.35,
+   "version": "4.91",
+   "app_ver": "04.91",
+   "title_id": "IRISMAN00",
+   "category": "tools",
+   "author": "aldostools",
+   "sha256": "8569d8461ca20cf35e8752ea94648d2cafc5182b18f8f71f5f4f3d90d9e538b8",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 648870,
+   "date": "2024-02-27",
+   "tags": [
+    "essential",
+    "manager",
+    "files",
+    "backup"
+   ],
+   "icon": "icones/irisman.jpg"
+  },
+  {
+   "name": "JellyFin Lossless",
+   "url": "https://github.com/vortigauntlet/JellyFin-PS3-LosslessAudio/releases/download/v3.2.3/JellyFin-PS3.pkg",
+   "sizeMB": 2.89,
+   "version": "3.2.3",
+   "app_ver": "03.23",
+   "title_id": "JFPS30000",
+   "category": "tools",
+   "author": "vortigauntlet",
+   "sha256": "f368370a773fccddd624a89323aed32210677f818381dd21a4b056ecca130eb5",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1047,
+   "date": "2026-10-19",
+   "tags": [
+    "video",
+    "jellyfin"
+   ],
+   "icon": "icones/jellyfin-ps3-lossless-audio.jpg"
+  },
+  {
+   "name": "Jellyfin for PS3",
+   "url": "https://github.com/jw-notes/JellyFin-PS3/releases/download/v3.6.7/JellyFin-PS3.pkg",
+   "sizeMB": 5.32,
+   "version": "3.6.7",
+   "app_ver": "03.67",
+   "title_id": "JFPS30000",
+   "category": "tools",
+   "author": "jw-notes",
+   "sha256": "57e69e574356add9d36922807287689063aaab273181075629fa9fc8eb6a563c",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 953,
+   "date": "2026-12-17",
+   "tags": [
+    "media",
+    "streaming"
+   ],
+   "icon": "icones/jellyfin-ps3-lossless-audio.jpg"
+  },
+  {
+   "name": "JellyPS3",
+   "url": "https://github.com/HulkHogan6262/JellyPS3/releases/download/v0.9.8/JellyPS3-v0.9.8.pkg",
+   "sizeMB": 6.06,
+   "version": "0.9.8",
+   "app_ver": "00.98",
+   "title_id": "JFPS30001",
+   "category": "tools",
+   "author": "HulkHogan6262",
+   "sha256": "ff51a33742583b427f1edd48a83ccb290c3263324514d0c611310cb41cfdb5e5",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 5,
+   "date": "2026-12-23",
+   "tags": [
+    "video",
+    "jellyfin"
+   ],
+   "icon": "icones/crossflow-jellyps3.jpg"
+  },
+  {
+   "name": "Jet Fighter demo",
+   "url": "https://github.com/animekai/Jet-Fighter-PS3-Demo/releases/download/v0.3.0/ps3-fighter_0.3_1116_0733.pkg",
+   "sizeMB": 1.88,
+   "version": "0.3.0",
+   "app_ver": "01.00",
+   "title_id": "FIGHTER3D",
+   "category": "games",
+   "author": "animekai",
+   "sha256": "1b91a15bdd85fad060fe93aaf175bd73a4c8f5fb039689d86e04fdc9a1412063",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 53,
+   "date": "2026-11-16",
+   "tags": [
+    "demo"
+   ],
+   "icon": "icones/crossflow-jet-fighter.jpg"
+  },
+  {
+   "name": "Kara",
+   "url": "https://github.com/lmirel/ps3_kara/releases/download/v0.2/UP0001-KARA01010_00-1010101010101010.pkg",
+   "sizeMB": 2.77,
+   "version": "0.2",
+   "app_ver": "01.00",
+   "title_id": "KARA01010",
+   "category": "games",
+   "author": "lmirel",
+   "sha256": "6abb0c1225388d60cb214742ca79532ff91a797cc85403e2a1a8854f4a7082a9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 7470,
+   "date": "2020-05-24",
+   "tags": [
+    "music"
+   ],
+   "icon": "icones/ps3-kara.jpg"
+  },
+  {
+   "name": "KOF 2002 UM port",
+   "url": "https://github.com/ez2torta/kof02um-ps3/releases/download/ps3-release-2026-12-06-r9/kof02um-ps3-1080-r9.pkg",
+   "sizeMB": 26.07,
+   "version": "ps3-release-2026-12-…",
+   "app_ver": "01.00",
+   "title_id": "KOF0J2108",
+   "category": "games",
+   "author": "ez2torta",
+   "sha256": "01e83d84db133182fc9b3debe0596cb1f330962fd02142b3f5665289b23b8e7c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 219,
+   "date": "2026-12-06",
+   "tags": [
+    "port",
+    "fighting"
+   ],
+   "icon": "icones/kof02um-ps3.jpg"
+  },
+  {
+   "name": "Larry with a Magic Scarf",
+   "url": "https://github.com/AcidGunner/Larry-with-a-Magic-Scarf/releases/download/v0.05a/LWaMC-PlayStation3.pkg",
+   "sizeMB": 14.76,
+   "version": "0.05a",
+   "app_ver": "01.00",
+   "title_id": "LWMC00000",
+   "category": "games",
+   "author": "AcidGunner",
+   "sha256": "d837c93626d789c9ca0e6af6c3d556305080f5ef46fa06f6ae2baad226c69dbb",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 119,
+   "date": "2025-11-27",
+   "tags": [
+    "platform",
+    "indie"
+   ],
+   "icon": "icones/larry-with-a-magic-scarf.jpg"
+  },
+  {
+   "name": "LittleBigPatcher",
+   "url": "https://github.com/LittleBigPatcherTeam/LittleBigPatcher-for-Custom-Servers-PS3-Homebrew/releases/download/v4.000/LittleBigPatcher-for-Custom-Servers-PS3-Homebrew.pkg",
+   "sizeMB": 1.16,
+   "version": "4.000",
+   "app_ver": "01.00",
+   "title_id": "LBPCSPPHB",
+   "category": "tools",
+   "author": "LittleBigPatcherTeam",
+   "sha256": "275d38dc8bf635df421ffb3a42b7726fc3ed08d05589d7ab883496a5cdfe62a0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 7236,
+   "date": "2026-01-04",
+   "tags": [
+    "littlebigplanet",
+    "online"
+   ],
+   "icon": "icones/littlebigpatcher.jpg"
+  },
+  {
+   "name": "Lighthouse (Banjo-Kazooie port)",
+   "url": "https://github.com/theheroGAC/Lighthouse-PS3/releases/download/1.00/BanjoKazooie-PS3.pkg",
+   "sizeMB": 9.55,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "BKPS30000",
+   "category": "games",
+   "author": "theheroGAC",
+   "sha256": "d13afcace877049c80a7abe91fec3f80cad62469c85a6a2a7a8beb9ec4bd74d8",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 195,
+   "date": "2026-12-06",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/lighthouse-ps3.jpg"
+  },
+  {
+   "name": "Magnolia",
+   "url": "https://github.com/kachisoft/Magnolia-PS3/releases/download/v1.0.1/Magnolia-PS3-v1.0.1.pkg",
+   "sizeMB": 5.3,
+   "version": "1.0.1",
+   "app_ver": "01.01",
+   "title_id": "MGNL00001",
+   "category": "tools",
+   "author": "kachisoft",
+   "sha256": "725affba3a013f640a12c56554c9938f855d5a58f0fa6785069fe379c59fd022",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 15,
+   "date": "2026-12-11",
+   "tags": [
+    "video",
+    "plex"
+   ],
+   "icon": "icones/crossflow-magnolia.jpg"
+  },
+  {
+   "name": "ManaGunZ File Manager",
+   "url": "https://github.com/Zarh/ManaGunZ/releases/download/1.41/FileManager_v1.41.pkg",
+   "sizeMB": 11.85,
+   "version": "1.41",
+   "app_ver": "01.00",
+   "title_id": "FILEMANAG",
+   "category": "tools",
+   "author": "Zarh",
+   "sha256": "9982749f91df332996fa5582c3cf2422811bb3ba693215115a08d785c9b0b29a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 293358,
+   "date": "2022-01-02",
+   "tags": [
+    "files"
+   ],
+   "icon": "icones/managunz-file-manager.jpg"
+  },
+  {
+   "name": "ManaGunZ Mod",
+   "url": "https://github.com/liquiddisc/ManaGunZ-Mod/releases/download/mod-build639/ManaGunZ_Mod_build639.pkg",
+   "sizeMB": 199.87,
+   "version": "mod-build639",
+   "app_ver": "01.00",
+   "title_id": "MANAGUNZM",
+   "category": "tools",
+   "author": "liquiddisc",
+   "sha256": "b09fbe68602dfcbd8d9ea0a4af3d449fe8af548242fdd3efc3c2e8f27d807192",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 562,
+   "date": "2026-12-26",
+   "tags": [
+    "manager"
+   ],
+   "icon": "icones/crossflow-managunz-mod.jpg"
+  },
+  {
+   "name": "ManaGunZ",
+   "url": "https://github.com/Zarh/ManaGunZ/releases/download/1.41/ManaGunZ_v1.41.pkg",
+   "sizeMB": 16.96,
+   "version": "1.41",
+   "app_ver": "01.00",
+   "title_id": "MANAGUNZ0",
+   "category": "tools",
+   "author": "Zarh",
+   "sha256": "69b879a21b76efb81e1c084e085c54d238ad35c8354c077452965ac3055735b1",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 276346,
+   "date": "2022-01-02",
+   "tags": [
+    "essential",
+    "manager",
+    "backup",
+    "files"
+   ],
+   "icon": "icones/managunz.jpg"
+  },
+  {
+   "name": "Mapper PS3",
+   "url": "https://github.com/animekai/Mapper-PS3/releases/download/v1.0/MapperPS3.pkg",
+   "sizeMB": 2.06,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "MAPPERPS3",
+   "category": "tools",
+   "author": "animekai",
+   "sha256": "890617cc2641c168d63b296af637a289c8728baa6ee2cc4bfd710820b8add3b1",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 144,
+   "date": "2026-11-22",
+   "tags": [
+    "controller"
+   ],
+   "icon": "icones/mapper-ps3.jpg"
+  },
+  {
+   "name": "Melee port",
+   "url": "https://github.com/Mayo1970/melee-ps3/releases/download/1.0.3/melee.pkg",
+   "sizeMB": 3.68,
+   "version": "1.0.3",
+   "app_ver": "01.00",
+   "title_id": "MELE00001",
+   "category": "games",
+   "author": "Mayo1970",
+   "sha256": "05874516ce9af1be3d986b0366d7361155c1f83a2a6ff520776435ac97e87e18",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3403,
+   "date": "2026-11-07",
+   "tags": [
+    "port",
+    "fighting"
+   ],
+   "icon": "icones/crossflow-melee.jpg"
+  },
+  {
+   "name": "Mario Kart 64 port",
+   "url": "https://github.com/stingziz0u/mk64-ps3/releases/download/1.2/mk64-1.2.pkg",
+   "sizeMB": 0.7,
+   "version": "1.2",
+   "app_ver": "01.00",
+   "title_id": "MK64PS300",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "75feed1ecebe3e8af8f29ff739b845a482f44da633bbf305b5dac9c1b903c061",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1902,
+   "date": "2026-11-16",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/mk64-ps3.jpg"
+  },
+  {
+   "name": "Moonlight 1080p",
+   "url": "https://github.com/vortigauntlet/PS3-Moonlight/releases/download/v2.0.0/Moonlight-PS3-2.0.0.pkg",
+   "sizeMB": 0.9,
+   "version": "2.0.0",
+   "app_ver": "02.00",
+   "title_id": "MNLT00001",
+   "category": "tools",
+   "author": "vortigauntlet",
+   "sha256": "928d9643c2942cd50d3ef37ccf4a32ad319928651a3ce1a8eaa1c11f3b881099",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 162,
+   "date": "2026-10-06",
+   "tags": [
+    "streaming"
+   ],
+   "icon": "icones/moonlight-ps3.jpg"
+  },
+  {
+   "name": "Moonlight",
+   "url": "https://github.com/v9hotend/moonlight-ps3/releases/download/v0.1.0/moonlight-ps3.pkg",
+   "sizeMB": 1.01,
+   "version": "0.1.0",
+   "app_ver": "01.00",
+   "title_id": "MOON00001",
+   "category": "tools",
+   "author": "v9hotend",
+   "sha256": "8f6b1f8b8dca8ca51de453501bf46c6e8d955558694a166f04d5ae6e8746e3bd",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 11,
+   "date": "2026-12-14",
+   "tags": [
+    "streaming",
+    "pc",
+    "games"
+   ],
+   "icon": "icones/crossflow-moonlight.jpg"
+  },
+  {
+   "name": "MoveBeat",
+   "url": "https://github.com/Sessim/movebeat-ps3/releases/download/v0.2.1/movebeat.pkg",
+   "sizeMB": 1.48,
+   "version": "0.2.1",
+   "app_ver": "01.00",
+   "title_id": "MOVEBEAT1",
+   "category": "games",
+   "author": "Sessim",
+   "sha256": "2cb3ed97addbd0c4d38b67a77e72188b4c8f796b099f15ed68333bee0b40c7da",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 140,
+   "date": "2026-10-20",
+   "tags": [
+    "rhythm",
+    "move"
+   ],
+   "icon": "icones/movebeat-ps3.jpg"
+  },
+  {
+   "name": "Movian HEVC",
+   "url": "https://github.com/fendimaharsi0-sketch/HEVC-PS3/releases/download/movian-hevc-ccc8dd0/movian-hevc-20261222_070139-ccc8dd0.pkg",
+   "sizeMB": 8.18,
+   "version": "movian-hevc-ccc8dd0",
+   "app_ver": "01.00",
+   "title_id": "HTSS00005",
+   "category": "tools",
+   "author": "fendimaharsi0-sketch",
+   "sha256": "3cd1fc7e6855ed50111b1cbee0fead714249bdd5e7fbc95e34a78aa96fe99e6a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 103,
+   "date": "2026-12-22",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crossflow-movian-hevc.jpg"
+  },
+  {
+   "name": "Movian Next",
+   "url": "https://github.com/Cruslan/PS3-Movian-Next/releases/download/v1.2.1-beta1/movian-next-20261220_220923.pkg",
+   "sizeMB": 7.63,
+   "version": "1.2.1-beta1",
+   "app_ver": "01.20",
+   "title_id": "HTSS00004",
+   "category": "tools",
+   "author": "Cruslan",
+   "sha256": "f9892dea3a81af74abd41eee1f32492c6312a2265572408259d2f6a4a9b18945",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 60,
+   "date": "2026-12-20",
+   "tags": [
+    "essential",
+    "media",
+    "video",
+    "player"
+   ],
+   "icon": "icones/movian-next.jpg"
+  },
+  {
+   "name": "MSX4PS3",
+   "url": "https://github.com/theheroGAC/MSX4PS3/releases/download/1.00/MSX4PS3.pkg",
+   "sizeMB": 5.4,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "FMSX00001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "d596535f62b729d28d175281e19c07de538530f424fda787ee77fa62f272aada",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 145,
+   "date": "2026-11-01",
+   "tags": [
+    "msx",
+    "emulator"
+   ],
+   "icon": "icones/msx4ps3.jpg"
+  },
+  {
+   "name": "multiMAN MOD",
+   "url": "https://github.com/aldostools/Resources/releases/download/multiMAN/multiMAN_MOD_based_mmCM_4.85.01.pkg",
+   "sizeMB": 31.73,
+   "version": "multiMAN",
+   "app_ver": "04.91",
+   "title_id": "BLES80608",
+   "category": "tools",
+   "author": "aldostools",
+   "sha256": "620293587dd44b63d09d8e71724f6a25e552a53114f1078830590002d91ac1f3",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 7303,
+   "date": "2024-08-09",
+   "tags": [
+    "essential",
+    "manager",
+    "backup",
+    "files"
+   ],
+   "icon": "icones/multiman-mod.jpg"
+  },
+  {
+   "name": "Blood (NBlood)",
+   "url": "https://github.com/stingziz0u/nblood-ps3/releases/download/1.1.2/nblood-ps3-1.1.2.pkg",
+   "sizeMB": 4.31,
+   "version": "1.1.2",
+   "app_ver": "01.00",
+   "title_id": "NBLOODPS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "83459daec1e30b486e4ba94f857342e1fc3089e511f048fec7b31307c64241b5",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 328,
+   "date": "2026-12-06",
+   "tags": [
+    "shooter",
+    "classic",
+    "mature"
+   ],
+   "icon": "icones/crossflow-nblood.jpg"
+  },
+  {
+   "name": "Nebulega",
+   "url": "https://github.com/Gadega/Nebulega/releases/download/v0.2.0-alpha/Nebulega.pkg",
+   "sizeMB": 9.41,
+   "version": "0.2.0-alpha",
+   "app_ver": "01.00",
+   "title_id": "SMGP00001",
+   "category": "games",
+   "author": "Gadega",
+   "sha256": "8c22196b1c7cdf01c66b4e5fc50d3e67b6acd6e18df6f2a111b8a9b5f008be20",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 888,
+   "date": "2026-11-28",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/nebulega.jpg"
+  },
+  {
+   "name": "Neon Lounge",
+   "url": "https://github.com/richard1222/PS3-Music-Visualizers/releases/download/neon-lounge-1.21/NeonLounge-v1.21.pkg",
+   "sizeMB": 32.19,
+   "version": "neon-lounge-1.21",
+   "app_ver": "01.21",
+   "title_id": "SVIZ00001",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "64c4786e2e6426b2c06c67a58dbf30e344e6b0987c3a7040e510db484138b307",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 43,
+   "date": "2026-11-29",
+   "tags": [
+    "music",
+    "visualiser"
+   ],
+   "icon": "icones/neon-lounge.jpg"
+  },
+  {
+   "name": "Need for Speed III port",
+   "url": "https://github.com/Buyukcaglar/NFS3/releases/download/v1.3.9/NFS3-v1.3.9-PS3-NFS300001-nodata.pkg",
+   "sizeMB": 3.74,
+   "version": "1.3.9",
+   "app_ver": "01.39",
+   "title_id": "NFS300001",
+   "category": "games",
+   "author": "Buyukcaglar",
+   "sha256": "340e1235519dc63e09761ace9f835ab3c542b36be8422aa19ffa93e337a0445b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 761,
+   "date": "2026-12-25",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/nfs3.jpg"
+  },
+  {
+   "name": "NFS High Stakes port",
+   "url": "https://github.com/Buyukcaglar/nfs4/releases/download/v1.0.4/NFS4-v1.0.4-PS3-NFS400001-nodata.pkg",
+   "sizeMB": 4.32,
+   "version": "1.0.4",
+   "app_ver": "01.04",
+   "title_id": "NFS400001",
+   "category": "games",
+   "author": "Buyukcaglar",
+   "sha256": "81147ed90e90e845004a4e111fd36d7a23a82cdbd7c60bbe7b224de95cd05c9b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 226,
+   "date": "2026-12-25",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/crossflow-nfs4.jpg"
+  },
+  {
+   "name": "NFS Hot Pursuit 2 port",
+   "url": "https://github.com/Buyukcaglar/nfshp/releases/download/v1.0.1/NFSHP2-v1.0.1-PS3.pkg",
+   "sizeMB": 2.92,
+   "version": "1.0.1",
+   "app_ver": "01.00",
+   "title_id": "NFHP30001",
+   "category": "games",
+   "author": "Buyukcaglar",
+   "sha256": "6a66812d3b4ea534fe57ba93a6e47b3a68bd6ac887ecc415153a5d22b4b063a2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 80,
+   "date": "2026-12-20",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/crossflow-nfshp2.jpg"
+  },
+  {
+   "name": "NFS Porsche Unleashed port",
+   "url": "https://github.com/Buyukcaglar/nfspu/releases/download/v1.0.3/NFSPU-v1.0.3-PS3-NFSPU0001-nodata.pkg",
+   "sizeMB": 4.92,
+   "version": "1.0.3",
+   "app_ver": "01.03",
+   "title_id": "NFSPU0001",
+   "category": "games",
+   "author": "Buyukcaglar",
+   "sha256": "5f3bb889f742f78de52c612eacf8dd3caf6db3c084415b26523ee12557c5c540",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 165,
+   "date": "2026-12-25",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/crossflow-nfspu.jpg"
+  },
+  {
+   "name": "Need for Speed SE port",
+   "url": "https://github.com/Buyukcaglar/NFSSE/releases/download/v1.6.6/NFSSE-v1.6.6-PS3-NFSSE0001-nodata.pkg",
+   "sizeMB": 2.99,
+   "version": "1.6.6",
+   "app_ver": "01.66",
+   "title_id": "NFSSE0001",
+   "category": "games",
+   "author": "Buyukcaglar",
+   "sha256": "0f77ffd2bddc5dbb98783575f532922197f8fd6c574c656a27a1c503d54a0d52",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 707,
+   "date": "2026-12-15",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/nfsse.jpg"
+  },
+  {
+   "name": "NotDC",
+   "url": "https://github.com/Mayo1970/NotDC-PS3/releases/download/0.8.3/notdc_ps3.pkg",
+   "sizeMB": 3.47,
+   "version": "0.8.3",
+   "app_ver": "00.83",
+   "title_id": "NOTDC0000",
+   "category": "retro",
+   "author": "Mayo1970",
+   "sha256": "10fe317e464792a5eab0b39fd689eae81a2194eba08c1cfc37e4efe817161200",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 4389,
+   "date": "2026-11-01",
+   "tags": [
+    "dreamcast",
+    "emulator"
+   ],
+   "icon": "icones/notdc.jpg"
+  },
+  {
+   "name": "NotVKCube",
+   "url": "https://github.com/Cruslan/PS3-NotVKCube/releases/download/v0.0.2/notvkcube_0.0.2.pkg",
+   "sizeMB": 0.1,
+   "version": "0.0.2",
+   "app_ver": "01.00",
+   "title_id": "NOTVKCUBE",
+   "category": "games",
+   "author": "Cruslan",
+   "sha256": "7893eaa8783f040cdd78ead680dd71b3cad6f911a475562bc66375abb850bbca",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 20,
+   "date": "2026-07-31",
+   "tags": [
+    "demo"
+   ],
+   "icon": "icones/crossflow-notvkcube.jpg"
+  },
+  {
+   "name": "Novuss",
+   "url": "https://github.com/kaspars1985/novuss-ps3/releases/download/v1.2/NOVUSS.pkg",
+   "sizeMB": 4.83,
+   "version": "1.2",
+   "app_ver": "01.00",
+   "title_id": "NOVU00001",
+   "category": "games",
+   "author": "kaspars1985",
+   "sha256": "5ecefc89ad6eaa807cf630aa74d252ae495bd530ed0a397c166e90e0bcd63e46",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 219,
+   "date": "2026-11-05",
+   "tags": [
+    "sports",
+    "table game"
+   ],
+   "icon": "icones/novuss.jpg"
+  },
+  {
+   "name": "NSMB Wii port",
+   "url": "https://github.com/jpolo1224/nsmbw-ps3/releases/download/1.6/nsmbw.pkg",
+   "sizeMB": 6.6,
+   "version": "1.6",
+   "app_ver": "01.06",
+   "title_id": "NSMBPS301",
+   "category": "games",
+   "author": "jpolo1224",
+   "sha256": "55e95746a9bb1f08ca89535c2b4b882ff175d7b8696e9595a7d7e1d6e5ded66d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 2018,
+   "date": "2026-12-27",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/crossflow-nsmbw.jpg"
+  },
+  {
+   "name": "OpenArena",
+   "url": "https://github.com/Mayo1970/IoQuake3-PS3/releases/download/2.2/ioquake3_oa_ps3.pkg",
+   "sizeMB": 1.39,
+   "version": "2.2",
+   "app_ver": "02.20",
+   "title_id": "IOOAPS300",
+   "category": "games",
+   "author": "Mayo1970",
+   "sha256": "6d90fd2940684b41cdaaa6ca9601c0ac44d68f0be87d80da498b8ab2b73468ff",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 316,
+   "date": "2026-12-26",
+   "tags": [
+    "shooter",
+    "arena",
+    "online"
+   ],
+   "icon": "icones/crossflow-openarena.jpg"
+  },
+  {
+   "name": "OpenLara",
+   "url": "https://github.com/animekai/OpenLara-PS3-Port/releases/download/v1.0/OpenLara_PS3_v0.1_1203-1707.pkg",
+   "sizeMB": 3.4,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "OPENLARA0",
+   "category": "games",
+   "author": "animekai",
+   "sha256": "ed0d66f42e9bed8421513661aba7bd4e2779ed88cd8abb412271a819fbb43ec6",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 82,
+   "date": "2026-12-03",
+   "tags": [
+    "adventure",
+    "port"
+   ],
+   "icon": "icones/openlara-ps3-port.jpg"
+  },
+  {
+   "name": "iOpenMoHAA",
+   "url": "https://github.com/kadorna1/iopenmohaa-ps3/releases/download/v0.2.0.0a/iOpenMOHAA-PS3-OMOHAA020.pkg",
+   "sizeMB": 7.79,
+   "version": "0.2.0.0a",
+   "app_ver": "01.00",
+   "title_id": "OMOHAA020",
+   "category": "games",
+   "author": "kadorna1",
+   "sha256": "9d8a54c3f1fa45a12a948418cc912d520bdfb5a1727d6bc7f662f64f47b5fa96",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 93,
+   "date": "2026-11-05",
+   "tags": [
+    "shooter"
+   ],
+   "icon": "icones/crossflow-openmohaa.jpg"
+  },
+  {
+   "name": "Orbital",
+   "url": "https://github.com/Erob19qw3e/Orbital-ps3/releases/download/orbital2/Orbital-PS3-v0.28.pkg",
+   "sizeMB": 3.71,
+   "version": "orbital2",
+   "app_ver": "01.28",
+   "title_id": "P3ORBIT01",
+   "category": "games",
+   "author": "Erob19qw3e",
+   "sha256": "fc32a8ae1fe40724ffdc0f7a1ef696f879d77091acbfab62c60b3375585f2fca",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 64,
+   "date": "2026-10-17",
+   "tags": [
+    "arcade"
+   ],
+   "icon": "icones/orbital.jpg"
+  },
+  {
+   "name": "OutRunners port",
+   "url": "https://github.com/fendimaharsi0-sketch/outrunners-ps3/releases/download/v1.3/outrunners-v1.3.pkg",
+   "sizeMB": 0.65,
+   "version": "1.3",
+   "app_ver": "01.00",
+   "title_id": "OUTR00001",
+   "category": "games",
+   "author": "fendimaharsi0-sketch",
+   "sha256": "31a20d007e928bb4d4c0f58d322e7383578b6cd73fbf716443fa572cbe761cf6",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 279,
+   "date": "2026-12-27",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/outrunners.jpg"
+  },
+  {
+   "name": "PCE4PS3",
+   "url": "https://github.com/theheroGAC/PCE4PS3/releases/download/1.03/PCE4PS3.pkg",
+   "sizeMB": 5.74,
+   "version": "1.03",
+   "app_ver": "01.03",
+   "title_id": "PCE4PS300",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "aaa8726d885274f17e7b9cc2a65ad252380991c4b36e6227e960c5bf79f84af9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 420,
+   "date": "2026-11-15",
+   "tags": [
+    "emulator",
+    "pc engine"
+   ],
+   "icon": "icones/pce4ps3.jpg"
+  },
+  {
+   "name": "PCStream",
+   "url": "https://github.com/richard1222/PCStream-PS3/releases/download/v1.10/PCStream-PS3-v1.10.pkg",
+   "sizeMB": 6.75,
+   "version": "1.10",
+   "app_ver": "01.10",
+   "title_id": "STRM00003",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "1d725acd5384eae9af25c01812f18277cb2587ac497a4408478fe35b5ee5a08b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 66,
+   "date": "2026-11-26",
+   "tags": [
+    "streaming",
+    "pc",
+    "games"
+   ],
+   "icon": "icones/pc-stream-ps3.jpg"
+  },
+  {
+   "name": "PCSX ReARMed",
+   "url": "https://github.com/Calyps0man/pcsx_rearmed_for_ps3/releases/download/PSXONPS3/psxonps3-0.4-build139.pkg",
+   "sizeMB": 1.46,
+   "version": "PSXONPS3",
+   "app_ver": "01.00",
+   "title_id": "PCSR00001",
+   "category": "retro",
+   "author": "Calyps0man",
+   "sha256": "05b56cdcd5820295733cc1826e0b835d5dd87e5cd7cc89463ce1ad9cdd761f7b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1555,
+   "date": "2026-11-11",
+   "tags": [
+    "emulator",
+    "ps1"
+   ],
+   "icon": "icones/psxonps3.jpg"
+  },
+  {
+   "name": "pEMU FBNeo",
+   "url": "https://github.com/theheroGAC/pemu-ps3/releases/download/7.2/pfbneo.pkg",
+   "sizeMB": 12.25,
+   "version": "7.2",
+   "app_ver": "01.00",
+   "title_id": "PFBN00001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "939004047c11f30024ff38e5aca2e7d11339e71f2dc06de11940782e340405e7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 116,
+   "date": "2026-10-30",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/pfbneo-ps3.jpg"
+  },
+  {
+   "name": "pEMU GBA",
+   "url": "https://github.com/theheroGAC/pemu-ps3/releases/download/7.2/pgba.pkg",
+   "sizeMB": 2.46,
+   "version": "7.2",
+   "app_ver": "01.00",
+   "title_id": "PGBA00001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "e703108232fd5eda00413915390338343a701d7fde13565fabd2bc525e214d0b",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 86,
+   "date": "2026-10-30",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/pgba-ps3.jpg"
+  },
+  {
+   "name": "pEMU Genesis",
+   "url": "https://github.com/theheroGAC/pemu-ps3/releases/download/7.2/pgen.pkg",
+   "sizeMB": 2.42,
+   "version": "7.2",
+   "app_ver": "01.00",
+   "title_id": "PGEN00001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "f725914682a0105eaef2896833289194a8a4dd3f0120fa5a296b82c029ca8635",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 113,
+   "date": "2026-10-30",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/pgen-ps3.jpg"
+  },
+  {
+   "name": "Perfect Dark port",
+   "url": "https://github.com/theheroGAC/perfect_dark/releases/download/1.00/PerfectDark-PS3.pkg",
+   "sizeMB": 1.76,
+   "version": "1.00",
+   "app_ver": "01.15",
+   "title_id": "PDRKPS300",
+   "category": "games",
+   "author": "theheroGAC",
+   "sha256": "61bd04f97dcc16c9b46ed7dad03b7369ed1cdf28959e1586c5918e0d89e11d2d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 121,
+   "date": "2026-11-28",
+   "tags": [
+    "port",
+    "shooter"
+   ],
+   "icon": "icones/perfect-dark.jpg"
+  },
+  {
+   "name": "Phosphor",
+   "url": "https://github.com/kachisoft/Phosphor-PS3/releases/download/v1.0.0/Phosphor-PS3-v1.0.0.pkg",
+   "sizeMB": 0.13,
+   "version": "1.0.0",
+   "app_ver": "01.00",
+   "title_id": "PHSP00001",
+   "category": "tools",
+   "author": "kachisoft",
+   "sha256": "d4e42e3244a4d1ce860773280a081f44dfa1f2be4b141068bb732e2eb94814ac",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 12,
+   "date": "2026-12-14",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crossflow-phosphor.jpg"
+  },
+  {
+   "name": "PicoDrive",
+   "url": "https://github.com/theheroGAC/picodrive-PS3/releases/download/1.02-PS3/PicoDrive.pkg",
+   "sizeMB": 3.91,
+   "version": "1.02-PS3",
+   "app_ver": "01.02",
+   "title_id": "PICO00001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "01069c6a5cae1f673e0a2299a5178b7d4b1826fc25f55745af0716a36611b4c9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 384,
+   "date": "2026-10-31",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/picodrive-ps3.jpg"
+  },
+  {
+   "name": "Pikmin port",
+   "url": "https://github.com/MattyKen619/Pikmin-PS3-Port/releases/download/v1.0/pikmin-ps3-1.0.pkg",
+   "sizeMB": 1.96,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "PIKM00001",
+   "category": "games",
+   "author": "MattyKen619",
+   "sha256": "0fc7dd35a636b2c26778c01c687cc73c983f8867f7d1ed5ab9dc07352134732a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 357,
+   "date": "2026-11-02",
+   "tags": [
+    "port",
+    "strategy"
+   ],
+   "icon": "icones/crossflow-pikmin.jpg"
+  },
+  {
+   "name": "PKG Manager",
+   "url": "https://github.com/HunterBowTen/ps3-pkg-manager/releases/download/v2.6.0/PKGManager.pkg",
+   "sizeMB": 6.41,
+   "version": "2.6.0",
+   "app_ver": "02.60",
+   "title_id": "PKG228000",
+   "category": "tools",
+   "author": "HunterBowTen",
+   "sha256": "76cad3fcbd3536b089683e23990889e0aa7836cdfd1445c67eaefdb607e1dd40",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3122,
+   "date": "2026-12-27",
+   "tags": [
+    "packages",
+    "updates"
+   ],
+   "icon": "icones/crossflow-pkg-manager.jpg"
+  },
+  {
+   "name": "PS3 Playtime Tracker",
+   "url": "https://github.com/gowithme-club/ps3-playtime-tracker/releases/download/v1.4.0/gowithme.club_v1.4.0.pkg",
+   "sizeMB": 0.34,
+   "version": "1.4.0",
+   "app_ver": "01.40",
+   "title_id": "GOWITHME0",
+   "category": "tools",
+   "author": "gowithme-club",
+   "sha256": "ced72eae3b850d8d3ab2e47082e4a6a83a7ddf3a0c270ac420e367af12c726fd",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 401,
+   "date": "2026-12-26",
+   "tags": [
+    "stats",
+    "trophies"
+   ],
+   "icon": "icones/ps3-playtime-tracker.jpg"
+  },
+  {
+   "name": "POSTAL",
+   "url": "https://github.com/stingziz0u/POSTAL-PS3/releases/download/1.0.1/postal-ps3-1.0.1.pkg",
+   "sizeMB": 1.37,
+   "version": "1.0.1",
+   "app_ver": "01.00",
+   "title_id": "POSTALPS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "edb4b3ecd17ba3c434dbe37800dc4efb9566e7f82e1c3545c2dd30c912f2ae01",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 834,
+   "date": "2026-12-06",
+   "tags": [
+    "shooter",
+    "classic",
+    "mature"
+   ],
+   "icon": "icones/postal.jpg"
+  },
+  {
+   "name": "PS Dashboard",
+   "url": "https://github.com/Tomi1451/ps3-dashboard/releases/download/latest/PS_Dashboard.pkg",
+   "sizeMB": 2.41,
+   "version": "latest",
+   "app_ver": "01.00",
+   "title_id": "PSDB00001",
+   "category": "tools",
+   "author": "Tomi1451",
+   "sha256": "d99b3d97554a9c72f61a6956ae2d9f74d35e25d6983d0994796fd85430741c56",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 225,
+   "date": "2026-11-18",
+   "tags": [
+    "launcher",
+    "covers"
+   ],
+   "icon": "icones/ps-dashboard.jpg"
+  },
+  {
+   "name": "PS2 Widescreen Manager",
+   "url": "https://github.com/fendimaharsi0-sketch/ps2-widescreen-manager-for-ps3/releases/download/v0.2-beta/ps2-widescreen-manager-v0.2-beta.pkg",
+   "sizeMB": 4.83,
+   "version": "0.2-beta",
+   "app_ver": "01.00",
+   "title_id": "PS2W00001",
+   "category": "tools",
+   "author": "fendimaharsi0-sketch",
+   "sha256": "d9b40e8c635eba8862c5ed5d00190bbe22621cd2668f3e0cebd9acf2114ec596",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 180,
+   "date": "2026-11-23",
+   "tags": [
+    "ps2",
+    "widescreen"
+   ],
+   "icon": "icones/ps2-widescreen-manager.jpg"
+  },
+  {
+   "name": "AirPlay Receiver",
+   "url": "https://github.com/MKWorldWide/ps3-airplay/releases/download/v1.0.0/ps3-airplay-receiver-1.0.0.pkg",
+   "sizeMB": 3.73,
+   "version": "1.0.0",
+   "app_ver": "01.00",
+   "title_id": "AIRPLAY02",
+   "category": "tools",
+   "author": "MKWorldWide",
+   "sha256": "b815536168c5c1994ff6a5bb79f4aa16ffed6720691239bd9066e0a9e2075c43",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 170,
+   "date": "2026-11-08",
+   "tags": [
+    "music",
+    "airplay"
+   ],
+   "icon": "icones/airplay-receiver.jpg"
+  },
+  {
+   "name": "PS3 Health",
+   "url": "https://github.com/lucasdaddiego/ps3-health/releases/download/v2.4.0/PS3-Health-v2.4.0.pkg",
+   "sizeMB": 0.51,
+   "version": "2.4.0",
+   "app_ver": "02.40",
+   "title_id": "HDSH00001",
+   "category": "system",
+   "author": "lucasdaddiego",
+   "sha256": "a17621258b3c4245f408c48befafb61a1a487178529d54c784025c130f58dc6c",
+   "compat": [
+    "HEN"
+   ],
+   "downloads": 3859,
+   "date": "2026-10-29",
+   "tags": [
+    "hard drive",
+    "diagnostics"
+   ],
+   "icon": "icones/ps3-health.jpg"
+  },
+  {
+   "name": "PS3Doom",
+   "url": "https://raw.githubusercontent.com/dirsors/ps3doom/b48cf71b5477d5ad09d86e47189ba5d3235a5084/ps3doom_v004.pkg",
+   "sizeMB": 0.86,
+   "version": "1.0",
+   "app_ver": "00.04",
+   "title_id": "DOOM00666",
+   "category": "games",
+   "author": "dirsors",
+   "sha256": "2339d544d133fed870548380f01ab3d6c57fd0c55895f81780a56ee600b96df3",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "date": "2020-09-01",
+   "icon": "icones/crossflow-ps3doom.jpg"
+  },
+  {
+   "name": "ps3gba",
+   "url": "https://github.com/Khoxle21/ps3gba/releases/download/v0.19.0/ps3gba-v0.19.0.pkg",
+   "sizeMB": 3.18,
+   "version": "0.19.0",
+   "app_ver": "01.00",
+   "title_id": "PGBA00001",
+   "category": "retro",
+   "author": "Khoxle21",
+   "sha256": "e4f4b8feaaca3ea6f77e65a12df719ed47a9a2179cde1b393eb76fef5a02a0d3",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 411,
+   "date": "2026-11-03",
+   "tags": [
+    "gba",
+    "emulator",
+    "multiplayer"
+   ],
+   "icon": "icones/pgba-ps3.jpg"
+  },
+  {
+   "name": "PS3LoadX",
+   "url": "https://github.com/bucanero/ps3loadx/releases/download/v1.2/ps3loadx.pkg",
+   "sizeMB": 0.51,
+   "version": "1.2",
+   "app_ver": "01.02",
+   "title_id": "PSL145310",
+   "category": "tools",
+   "author": "bucanero",
+   "sha256": "52776e067ed78e6b2084430cbddf074084aa9b8190c121dcbd8f802841972a1a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 778,
+   "date": "2020-08-03",
+   "tags": [
+    "developer",
+    "loader"
+   ],
+   "icon": "icones/ps3loadx.jpg"
+  },
+  {
+   "name": "PS3ME",
+   "url": "https://github.com/trashy12-boop/PS3ME/releases/download/V01.23/PS3ME_01.23_XMB_Heartbeat.pkg",
+   "sizeMB": 9.4,
+   "version": "01.23",
+   "app_ver": "01.23",
+   "title_id": "PS3ME0001",
+   "category": "retro",
+   "author": "trashy12-boop",
+   "sha256": "ac6e7dded949b1e7ed3e0c7ac065aa9f6962da44df6af6fbf792b790eb23ce03",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 183,
+   "date": "2026-11-01",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/ps3me.jpg"
+  },
+  {
+   "name": "ps3mio",
+   "url": "https://github.com/akram-vzx/ps3mio/releases/download/v0.9.6/ps3mio.pkg",
+   "sizeMB": 7.92,
+   "version": "0.9.6",
+   "app_ver": "01.00",
+   "title_id": "PS3M00001",
+   "category": "tools",
+   "author": "akram-vzx",
+   "sha256": "bcc5bde9daca890adbafd4114437c70dbe4f5c284ba1eceee17ed15f32cfcd10",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 784,
+   "date": "2026-12-10",
+   "tags": [
+    "media",
+    "video"
+   ],
+   "icon": "icones/crossflow-ps3mio.jpg"
+  },
+  {
+   "name": "PS3Stream",
+   "url": "https://github.com/Aaron-Sauter/ps3stream/releases/download/v1.2.0/PS3Stream.pkg",
+   "sizeMB": 0.6,
+   "version": "1.2.0",
+   "app_ver": "01.00",
+   "title_id": "PSTM00001",
+   "category": "tools",
+   "author": "Aaron-Sauter",
+   "sha256": "18626d5026ad52d5bb748a83d3da1cc54c5692089d010046a1e3add1de970819",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 10,
+   "date": "2026-12-07",
+   "tags": [
+    "streaming",
+    "pc",
+    "games"
+   ],
+   "icon": "icones/crossflow-ps3stream.jpg"
+  },
+  {
+   "name": "ps3vecx",
+   "url": "https://github.com/tbwcjw/ps3vecx/releases/download/v1.00/ps3vecX_01.00.pkg",
+   "sizeMB": 0.97,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "PS3VECX01",
+   "category": "retro",
+   "author": "tbwcjw",
+   "sha256": "aa140635db12d7aad6011892519490ea6b884eb88c06e2f68003b7f401b233fa",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 87,
+   "date": "2026-11-09",
+   "tags": [
+    "vectrex",
+    "emulator"
+   ],
+   "icon": "icones/ps3vecx.jpg"
+  },
+  {
+   "name": "PS3Xhumed",
+   "url": "https://github.com/stingziz0u/nblood-ps3/releases/download/1.1.2/ps3xhumed-1.1.2.pkg",
+   "sizeMB": 3.25,
+   "version": "1.1.2",
+   "app_ver": "01.00",
+   "title_id": "PS3XHUMED",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "d85ac57eeb4a64869409d10c37a0c01ab74e938f6b3d076540a444dd308347f9",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 159,
+   "date": "2026-12-06",
+   "tags": [
+    "shooter",
+    "classic"
+   ],
+   "icon": "icones/crossflow-ps3xhumed.jpg"
+  },
+  {
+   "name": "PSU Manager",
+   "url": "https://github.com/khant735/PS3-PSU-Manager/releases/download/stage6v-phase2-run-61/ps3psumanager.pkg",
+   "sizeMB": 3.04,
+   "version": "stage6v-phase2-run-6…",
+   "app_ver": "01.64",
+   "title_id": "PSU000001",
+   "category": "tools",
+   "author": "khant735",
+   "sha256": "6862b7416c73eb27f1928c4b0feae93d453ef0c596b162b0bba62ade0940037a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 120,
+   "date": "2026-11-15",
+   "tags": [
+    "saves"
+   ],
+   "icon": "icones/psu-manager.jpg"
+  },
+  {
+   "name": "PSX Ripper",
+   "url": "https://github.com/bjornwiberg/psx-ripper/releases/download/v1.4.4/psxripper-1.4.4.pkg",
+   "sizeMB": 0.88,
+   "version": "1.4.4",
+   "app_ver": "01.04",
+   "title_id": "PSXR00001",
+   "category": "tools",
+   "author": "bjornwiberg",
+   "sha256": "3e557e55c935c0084348f23c640165b83236b66492493a5a652c0ebcd61fa37c",
+   "compat": [
+    "CFW",
+    "HEN",
+    "PS1"
+   ],
+   "downloads": 138,
+   "date": "2026-11-10",
+   "tags": [
+    "ps1",
+    "backup",
+    "discs"
+   ],
+   "icon": "icones/psx-ripper.jpg"
+  },
+  {
+   "name": "Puffle3",
+   "url": "https://github.com/trashy12-boop/Puffle3/releases/download/V1.08/Puffle3_01.08_v4.pkg",
+   "sizeMB": 7.63,
+   "version": "1.08",
+   "app_ver": "01.08",
+   "title_id": "RFLP00001",
+   "category": "retro",
+   "author": "trashy12-boop",
+   "sha256": "164b7dbcf631addb8dbaee68c36654fb24d4a3320af4639bb08c4bf2d7a02fcf",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 116,
+   "date": "2026-11-08",
+   "tags": [
+    "flash",
+    "emulator"
+   ],
+   "icon": "icones/puffle3.jpg"
+  },
+  {
+   "name": "qDNSm",
+   "url": "https://github.com/Tha14/qDNSm/releases/download/v1.5.3/qDNSm-Installer.pkg",
+   "sizeMB": 0.46,
+   "version": "1.5.3",
+   "app_ver": "01.00",
+   "title_id": "NPUB72381",
+   "category": "system",
+   "author": "Tha14",
+   "sha256": "9b92aed339357614a87b59d24a53c78ad751f7863a005522eef72de6b9237114",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3747,
+   "date": "2026-12-18",
+   "tags": [
+    "dns",
+    "network",
+    "plugin"
+   ],
+   "icon": "icones/qdnsm.jpg"
+  },
+  {
+   "name": "r3patch",
+   "url": "https://github.com/nyirsh/r3patch/releases/download/1.1/r3patch-installer.pkg",
+   "sizeMB": 0.14,
+   "version": "1.1",
+   "app_ver": "01.01",
+   "title_id": "RPAT00001",
+   "category": "system",
+   "author": "nyirsh",
+   "sha256": "6155513468c85bddaf6e75b9a7c3d3320f2ee01af528e5ffcfe56f3455b2d7c0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 10,
+   "date": "2026-11-30",
+   "tags": [
+    "mods"
+   ],
+   "icon": "icones/crossflow-r3patch.jpg"
+  },
+  {
+   "name": "RaCMAN Reloaded",
+   "url": "https://github.com/sowelilili/RaCMAN-Reloaded/releases/download/v1.6.4/qwark-installer.pkg",
+   "sizeMB": 0.71,
+   "version": "1.6.4",
+   "app_ver": "00.62",
+   "title_id": "QWRK00001",
+   "category": "tools",
+   "author": "sowelilili",
+   "sha256": "aeed0440fb6ad47ea2d7d0ef2c80ea2e76c8c647c38e14835c3683d3e91549be",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 29,
+   "date": "2026-12-15",
+   "tags": [
+    "trainer",
+    "speedrun"
+   ],
+   "icon": "icones/crossflow-racman.jpg"
+  },
+  {
+   "name": "re3 (GTA III engine)",
+   "url": "https://github.com/stingziz0u/re3-PS3/releases/download/v1.6.3alpha/re3-ps3-1.6.3-alpha.pkg",
+   "sizeMB": 3.03,
+   "version": "1.6.3alpha",
+   "app_ver": "01.00",
+   "title_id": "RE3PS3000",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "b0970eeea8db5bfb36457feba20189765d7815e567adb129c9d49352f00461c4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1497,
+   "date": "2026-11-30",
+   "tags": [
+    "port",
+    "action"
+   ],
+   "icon": "icones/re3-ps3.jpg"
+  },
+  {
+   "name": "ReClaw",
+   "url": "https://github.com/eHerbaciarz/reclaw-engine/releases/download/v0.4.1-alpha/reclaw-ps3-hen.pkg",
+   "sizeMB": 21.77,
+   "version": "0.4.1-alpha",
+   "app_ver": "00.30",
+   "title_id": "RCLW00001",
+   "category": "games",
+   "author": "eHerbaciarz",
+   "sha256": "5e7d2c844d812efe9923f121a5f419232869b2edd2f4d344e34cbb18549cf079",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 20,
+   "date": "2026-12-26",
+   "tags": [
+    "platform",
+    "classic"
+   ],
+   "icon": "icones/crossflow-reclaw.jpg"
+  },
+  {
+   "name": "Redneck Rampage",
+   "url": "https://github.com/stingziz0u/nblood-ps3/releases/download/1.1.2/redneck-ps3-1.1.2.pkg",
+   "sizeMB": 4.45,
+   "version": "1.1.2",
+   "app_ver": "01.00",
+   "title_id": "REDNECKRM",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "9cbbe77a40963ab73cfef592fc960551315da754132f33609dca0fe1811ee827",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 191,
+   "date": "2026-12-06",
+   "tags": [
+    "shooter",
+    "classic",
+    "mature"
+   ],
+   "icon": "icones/crossflow-redneck-rampage.jpg"
+  },
+  {
+   "name": "reLCS (Liberty City Stories engine)",
+   "url": "https://github.com/stingziz0u/reLCS-PS3/releases/download/1.5.6alpha/res-ps3-1.5.6-alpha.pkg",
+   "sizeMB": 3.77,
+   "version": "1.5.6alpha",
+   "app_ver": "01.00",
+   "title_id": "RESPS3000",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "de280ee156466fa7e6b5ca3c320da19eccc8398c39aaa8952ed48d2646b42a99",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1415,
+   "date": "2026-12-17",
+   "tags": [
+    "port",
+    "action"
+   ],
+   "icon": "icones/relcs-ps3.jpg"
+  },
+  {
+   "name": "Ren'Py Player",
+   "url": "https://github.com/mohasi/ps3-dev/releases/download/191-3541f8d/renpy-player.pkg",
+   "sizeMB": 0.3,
+   "version": "191-3541f8d",
+   "app_ver": "01.91",
+   "title_id": "RENPLAY01",
+   "category": "tools",
+   "author": "mohasi",
+   "sha256": "96face229b0556fd8570475b117d25a2be7ef4d1ce09a135280c3c8ed74abac4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 704,
+   "date": "2026-09-11",
+   "tags": [
+    "visual",
+    "novel"
+   ],
+   "icon": "icones/renpy-player.jpg"
+  },
+  {
+   "name": "Resonant",
+   "url": "https://github.com/daedra000/Resonant-PS3/releases/download/v1/Resonant-1.0.0.pkg",
+   "sizeMB": 3.99,
+   "version": "1",
+   "app_ver": "01.00",
+   "title_id": "RSNT26033",
+   "category": "tools",
+   "author": "daedra000",
+   "sha256": "d6ed916c176ea2be27ce1a950b08af8ca3b409c92a058c574cdf89da5484f22a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 65,
+   "date": "2026-11-02",
+   "tags": [
+    "music",
+    "plex"
+   ],
+   "icon": "icones/resonant.jpg"
+  },
+  {
+   "name": "RetroRSX",
+   "url": "https://github.com/HunterBowTen/retroarch-ps3/releases/download/v0.3.0/retrorsx-0.3.0-portable.pkg",
+   "sizeMB": 9.02,
+   "version": "0.3.0",
+   "app_ver": "03.00",
+   "title_id": "RRSX00001",
+   "category": "retro",
+   "author": "HunterBowTen",
+   "sha256": "585ea502fc1ada9f9b6999b8656689fbed6440523bb59d15d6b0c778bfb9d3e1",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 149,
+   "date": "2026-12-27",
+   "tags": [
+    "emulator",
+    "retroarch"
+   ],
+   "icon": "icones/crossflow-retrorsx.jpg"
+  },
+  {
+   "name": "reVC (Vice City engine)",
+   "url": "https://github.com/stingziz0u/reVC-PS3/releases/download/v1.7.4ALPHA/revc-ps3-1.7.4-alpha.pkg",
+   "sizeMB": 3.3,
+   "version": "1.7.4ALPHA",
+   "app_ver": "01.00",
+   "title_id": "REVCPS300",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "68ad442efae0a012c0341b59ade3696ce1726d42078500cf372dfecb198e058f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 2152,
+   "date": "2026-11-30",
+   "tags": [
+    "port",
+    "action"
+   ],
+   "icon": "icones/revc-ps3.jpg"
+  },
+  {
+   "name": "Rise of the Triad",
+   "url": "https://github.com/stingziz0u/rott-ps3/releases/download/v1.1/rott-ps3-1.1.pkg",
+   "sizeMB": 31.75,
+   "version": "1.1",
+   "app_ver": "01.00",
+   "title_id": "RISETRIAD",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "1e0caec941632f004ec2d06a4657803db9670f52a88919719a8627f082c0f656",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 96,
+   "date": "2026-10-26",
+   "tags": [
+    "shooter",
+    "classic"
+   ],
+   "icon": "icones/rise-of-the-triad.jpg"
+  },
+  {
+   "name": "SaberShelf",
+   "url": "https://github.com/richard1222/SaberShelf/releases/download/v1.02/SaberShelf-v1.02.pkg",
+   "sizeMB": 12.63,
+   "version": "1.02",
+   "app_ver": "01.02",
+   "title_id": "SHLF00001",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "0b0d19388cc07e7d1975ac4b7ac70f98c9102a3ee8ca125d0105e854973bde8a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 17,
+   "date": "2026-11-26",
+   "tags": [
+    "launcher",
+    "library"
+   ],
+   "icon": "icones/crossflow-sabershelf.jpg"
+  },
+  {
+   "name": "SaberUpdate",
+   "url": "https://github.com/richard1222/SaberUpdate/releases/download/v1.00/SaberUpdate-v1.00.pkg",
+   "sizeMB": 1.87,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "SUPD00001",
+   "category": "tools",
+   "author": "richard1222",
+   "sha256": "39073e2e5d131f4ac1eebb6bca7fcb42f4859945881923faeb2b357bc6c85e4d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 17,
+   "date": "2026-11-26",
+   "tags": [
+    "updates"
+   ],
+   "icon": "icones/crossflow-saberupdate.jpg"
+  },
+  {
+   "name": "Salsa64",
+   "url": "https://github.com/ricowp81/Salsa64/releases/download/v0.2.16/salsa64.pkg",
+   "sizeMB": 3.95,
+   "version": "0.2.16",
+   "app_ver": "01.00",
+   "title_id": "SLSA00064",
+   "category": "retro",
+   "author": "ricowp81",
+   "sha256": "2c65b653a1b64c4d0ffe94ac4921a52c4a08d0091a9ae13872dfc16cefe38267",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 6543,
+   "date": "2026-11-02",
+   "tags": [
+    "n64",
+    "emulator"
+   ],
+   "icon": "icones/salsa64.jpg"
+  },
+  {
+   "name": "SalsaDS",
+   "url": "https://github.com/ricowp81/SalsaDS/releases/download/v0.0.5/salsads-rsx-v0.0.5-preview.pkg",
+   "sizeMB": 2.76,
+   "version": "0.0.5",
+   "app_ver": "01.00",
+   "title_id": "SLDS00030",
+   "category": "retro",
+   "author": "ricowp81",
+   "sha256": "52cdd6e572ad2e1495475981d45d4d143df0578ed810713ca5d194ffcde369f7",
+   "compat": [
+    "HEN"
+   ],
+   "downloads": 1296,
+   "date": "2026-11-11",
+   "tags": [
+    "emulator",
+    "preview"
+   ],
+   "icon": "icones/crossflow-salsads.jpg"
+  },
+  {
+   "name": "SaveSync",
+   "url": "https://github.com/Ganitzsh/ps3-savesync/releases/download/v0.1.0/savesync.gnpdrm.pkg",
+   "sizeMB": 0.77,
+   "version": "0.1.0",
+   "app_ver": "01.00",
+   "title_id": "NP0SVSYNC",
+   "category": "tools",
+   "author": "Ganitzsh",
+   "sha256": "ef70405cec6f9ebb8f224ad270e4c424a63fefbf4445992c1c8cf20821af45d0",
+   "compat": [
+    "CFW"
+   ],
+   "downloads": 169,
+   "date": "2026-04-30",
+   "tags": [
+    "saves",
+    "rpcs3"
+   ],
+   "icon": "icones/crossflow-savesync.jpg"
+  },
+  {
+   "name": "SC64PS3",
+   "url": "https://github.com/edenas/SC64PS3/releases/download/v1.0/SC64PS3-v1.0.pkg",
+   "sizeMB": 5.56,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "SCFT00064",
+   "category": "games",
+   "author": "edenas",
+   "sha256": "2c16c0f43f98b856785db57010bb6514ce1d18bb1b0a32f62a1ad9aababe853e",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 120,
+   "date": "2026-11-09",
+   "tags": [
+    "port",
+    "strategy"
+   ],
+   "icon": "icones/crossflow-sc64.jpg"
+  },
+  {
+   "name": "SegaSonic port",
+   "url": "https://github.com/DropSonic0/segasonic-port-ps3/releases/download/releases/SEGASONIC.pkg",
+   "sizeMB": 2.12,
+   "version": "releases",
+   "app_ver": "01.00",
+   "title_id": "SEGASONIC",
+   "category": "games",
+   "author": "DropSonic0",
+   "sha256": "0e5e0a28b8807eda9b0e1baf43251b8c18fe1c7cce3a6e60c1637d8a38f0f88d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 98,
+   "date": "2026-10-31",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/segasonic-port-ps3.jpg"
+  },
+  {
+   "name": "Simple File Manager",
+   "url": "https://github.com/lmirel/fm_psx/releases/download/v0.5.2/sfm_ps3.pkg",
+   "sizeMB": 1.05,
+   "version": "0.5.2",
+   "app_ver": "01.00",
+   "title_id": "PS3SFM001",
+   "category": "tools",
+   "author": "lmirel",
+   "sha256": "301f64cc94e9bc442fdac9199bfb8153ac2430a5e47331c6cf8a25b7881648a6",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 100045,
+   "date": "2020-04-21",
+   "tags": [
+    "files"
+   ],
+   "icon": "icones/simple-file-manager-mod.jpg"
+  },
+  {
+   "name": "SM64 DS port",
+   "url": "https://github.com/h2ug/sm64ds-ps3/releases/download/v1.1/SM64DS-PS3-1.1.pkg",
+   "sizeMB": 4.79,
+   "version": "1.1",
+   "app_ver": "01.00",
+   "title_id": "SMDS64000",
+   "category": "games",
+   "author": "h2ug",
+   "sha256": "9614ccb87063d0df8fe4db0a806da0561f1b32317bd1909da63f974b3d82abb6",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 191,
+   "date": "2026-12-24",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/crossflow-sm64ds.jpg"
+  },
+  {
+   "name": "Sonic Mania port",
+   "url": "https://github.com/DropSonic0/Sonic-Mania-Decompilation/releases/download/99.99/SonicMania.pkg",
+   "sizeMB": 5.5,
+   "version": "99.99",
+   "app_ver": "01.00",
+   "title_id": "SMAP02024",
+   "category": "games",
+   "author": "DropSonic0",
+   "sha256": "878d822eaab6db8b5002204429ed5a5bccb5b7021c5f65f044cb546a0c582004",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3449,
+   "date": "2025-06-23",
+   "tags": [
+    "port",
+    "platform"
+   ],
+   "icon": "icones/crossflow-sonic-mania.jpg"
+  },
+  {
+   "name": "Sonic R port",
+   "url": "https://github.com/DropSonic0/sonic-r-ps3/releases/download/1.00/SONICR_PS3.pkg",
+   "sizeMB": 3.93,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "SONYCR026",
+   "category": "games",
+   "author": "DropSonic0",
+   "sha256": "8ddfe4e38054535797ab78fa3d429887f848938162077fd3ff3f4b044af2b25d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 590,
+   "date": "2026-09-30",
+   "tags": [
+    "port",
+    "racing"
+   ],
+   "icon": "icones/crossflow-sonic-r.jpg"
+  },
+  {
+   "name": "Spotify Connect",
+   "url": "https://github.com/vortigauntlet/Spotify-PS3/releases/download/v1.0.0/Spotify-PS3-5b4442a.pkg",
+   "sizeMB": 3.94,
+   "version": "1.0.0",
+   "app_ver": "03.22",
+   "title_id": "SPPS30000",
+   "category": "tools",
+   "author": "vortigauntlet",
+   "sha256": "915466e42b7553619500b5e183ad8f25e006647b0e1518f49fe88bfd96bf978e",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 876,
+   "date": "2026-10-19",
+   "tags": [
+    "music",
+    "spotify"
+   ],
+   "icon": "icones/spotify-ps3.jpg"
+  },
+  {
+   "name": "SRB2 Kart",
+   "url": "https://github.com/Mayo1970/srb2k-ps3/releases/download/1.0.1/srb2kart_ps3.pkg",
+   "sizeMB": 2.53,
+   "version": "1.0.1",
+   "app_ver": "01.01",
+   "title_id": "KARTPS300",
+   "category": "games",
+   "author": "Mayo1970",
+   "sha256": "d11c19519f3980b66c61e687e39760a811cc946eb24dba810d8d3eea56fe824f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 134,
+   "date": "2026-12-25",
+   "tags": [
+    "racing",
+    "port"
+   ],
+   "icon": "icones/crossflow-srb2kart.jpg"
+  },
+  {
+   "name": "Smash 64 port",
+   "url": "https://github.com/stingziz0u/smashps3/releases/download/1.1/ssb64-ps3-1.1.pkg",
+   "sizeMB": 0.9,
+   "version": "1.1",
+   "app_ver": "01.00",
+   "title_id": "SSB64PS30",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "12b5c138f210ae13e15dc6efd23019d58ba9a06503b557872f137c46b3cb6f0f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 509,
+   "date": "2026-11-27",
+   "tags": [
+    "port",
+    "fighting"
+   ],
+   "icon": "icones/crossflow-ssb64.jpg"
+  },
+  {
+   "name": "TEE Benchmark",
+   "url": "https://github.com/TheErsysEnding/TEE-PS3-Benchmark/releases/download/v1.0.0/TEE-PS3-Benchmark-v1.0.0.pkg",
+   "sizeMB": 2.5,
+   "version": "1.0.0",
+   "app_ver": "01.00",
+   "title_id": "TEEBENCH1",
+   "category": "system",
+   "author": "TheErsysEnding",
+   "sha256": "da60b091d0a7713699ae3b4d65d06246230a8f3d379f1f526ec0f58810d85faf",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 112,
+   "date": "2026-11-22",
+   "tags": [
+    "benchmark",
+    "temperature"
+   ],
+   "icon": "icones/tee-benchmark.jpg"
+  },
+  {
+   "name": "TEE Media Player",
+   "url": "https://github.com/TheErsysEnding/TEE-Media-Player-PS3/releases/download/v0.3/TEE-Media-Player-PS3-V0.3.pkg",
+   "sizeMB": 5.8,
+   "version": "0.3",
+   "app_ver": "00.30",
+   "title_id": "TEEM00001",
+   "category": "tools",
+   "author": "TheErsysEnding",
+   "sha256": "140e19db8f1be690472e50595c203ea405bdf1c9e54fee4422064435dfb11174",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 156,
+   "date": "2026-12-26",
+   "tags": [
+    "media",
+    "video",
+    "music"
+   ],
+   "icon": "icones/tee-media-player.jpg"
+  },
+  {
+   "name": "TEE Remote Play",
+   "url": "https://github.com/TheErsysEnding/TEE-PS3-Remoteplay-PC-games-on-PS3-Streaming/releases/download/v1.1.1/TEE-Remote-Play-v1.1.0.pkg",
+   "sizeMB": 0.42,
+   "version": "1.1.1",
+   "app_ver": "01.00",
+   "title_id": "TEECRPMX1",
+   "category": "tools",
+   "author": "TheErsysEnding",
+   "sha256": "f5a2f4120d3c4b87923d3cf0e164794451f2a92b7c7d89ba469a8857bab12a4f",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 307,
+   "date": "2026-10-01",
+   "tags": [
+    "streaming",
+    "linux"
+   ],
+   "icon": "icones/cell-stream.jpg"
+  },
+  {
+   "name": "TEE Vanced",
+   "url": "https://github.com/TheErsysEnding/TEE-Vanced-PS3/releases/download/v4.0.3/TEE-Vanced-PS3-V4.0.3-HEN-CFW.pkg",
+   "sizeMB": 1.97,
+   "version": "4.0.3",
+   "app_ver": "01.74",
+   "title_id": "TEEV00001",
+   "category": "tools",
+   "author": "TheErsysEnding",
+   "sha256": "03dd6555403a364eb6dc85603ba34d03bf2ddf0b8f83b2f4b88633bfb302cf9c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 2252,
+   "date": "2026-12-16",
+   "tags": [
+    "video",
+    "youtube"
+   ],
+   "icon": "icones/tee-vanced-yt-player.jpg"
+  },
+  {
+   "name": "TEE Witch",
+   "url": "https://github.com/TheErsysEnding/TEE-Witch-PS3/releases/download/v1.0.0/TEE-Witch-PS3-V1.0.0-HEN-CFW.pkg",
+   "sizeMB": 1.78,
+   "version": "1.0.0",
+   "app_ver": "01.00",
+   "title_id": "TEEW00001",
+   "category": "tools",
+   "author": "TheErsysEnding",
+   "sha256": "dea1494222ccd96e779343db2917d24f6f77e78c153bfe57fa2eec85c6a29af5",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 282,
+   "date": "2026-11-22",
+   "tags": [
+    "video",
+    "twitch"
+   ],
+   "icon": "icones/tee-witch-ps3-twitch-player.jpg"
+  },
+  {
+   "name": "Touhou 6 port",
+   "url": "https://github.com/kan8223-dotcom/th06_ps3/releases/download/v1.0.1/th06_eosd_for_ps3_cd.gnpdrm.pkg",
+   "sizeMB": 25.17,
+   "version": "1.0.1",
+   "app_ver": "01.00",
+   "title_id": "TH06CD300",
+   "category": "games",
+   "author": "kan8223-dotcom",
+   "sha256": "35cb9fc4d7a37345e4c742a87d8dc6f21b68f052d3f23bb1014d94529c435163",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 27,
+   "date": "2026-10-29",
+   "tags": [
+    "port",
+    "shooter"
+   ],
+   "icon": "icones/crossflow-th06.jpg"
+  },
+  {
+   "name": "Thermal Bench",
+   "url": "https://github.com/mohasi/ps3-dev/releases/download/191-3541f8d/thermal-bench.pkg",
+   "sizeMB": 0.17,
+   "version": "191-3541f8d",
+   "app_ver": "01.91",
+   "title_id": "THERMAL01",
+   "category": "system",
+   "author": "mohasi",
+   "sha256": "56a53f9094e6a951152c65d27a0a6fb70540b65740980789cc4166c341925dc7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 507,
+   "date": "2026-09-11",
+   "tags": [
+    "temperature",
+    "benchmark"
+   ],
+   "icon": "icones/thermal-bench.jpg"
+  },
+  {
+   "name": "Ultimate TicTacToe",
+   "url": "https://github.com/romangarms/UltimateTicTacToePS3/releases/download/v1.6.0/XXYYYY-TEST11111_00-XXXXXXXXXXXXXXXX.pkg",
+   "sizeMB": 50.6,
+   "version": "1.6.0",
+   "app_ver": "01.00",
+   "title_id": "TEST11111",
+   "category": "games",
+   "author": "romangarms",
+   "sha256": "3b027e0d61865b39a807fb68731664654b31ae00b35c3496f8af27dfc0fcde94",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 27,
+   "date": "2024-07-26",
+   "tags": [
+    "puzzle"
+   ],
+   "icon": "icones/crossflow-tictactoe.jpg"
+  },
+  {
+   "name": "TyrQuake",
+   "url": "https://github.com/stingziz0u/tyrquakecell/releases/download/v1.6.1/TyrQuake.pkg",
+   "sizeMB": 19.85,
+   "version": "1.6.1",
+   "app_ver": "01.00",
+   "title_id": "TYRQ00001",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "b3881ced94f58381a8d3889d4228fe357e435e405d4ad3c4421cb90fc1e0ae9c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 127,
+   "date": "2026-10-28",
+   "tags": [
+    "shooter",
+    "quake"
+   ],
+   "icon": "icones/tyrquake.jpg"
+  },
+  {
+   "name": "Vectra Storage",
+   "url": "https://github.com/nopeman321/vectra-storage-ps3/releases/download/v1.1.0/VECT000009.pkg",
+   "sizeMB": 4.48,
+   "version": "1.1.0",
+   "app_ver": "01.00",
+   "title_id": "VECT00001",
+   "category": "tools",
+   "author": "nopeman321",
+   "sha256": "7812ed00c3466177fbb4a7615c67c47be3e7ecfbba3b4312df883c0c39b4bcda",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 112,
+   "date": "2026-12-23",
+   "tags": [
+    "storage",
+    "cleanup"
+   ],
+   "icon": "icones/crossflow-vectra-storage.jpg"
+  },
+  {
+   "name": "VICE4PS3",
+   "url": "https://github.com/theheroGAC/VICE4PS3/releases/download/1.00/VICE4PS3.pkg",
+   "sizeMB": 9.57,
+   "version": "1.00",
+   "app_ver": "01.00",
+   "title_id": "VICEP3001",
+   "category": "retro",
+   "author": "theheroGAC",
+   "sha256": "60112e2431d67c168a66f5a30d680d27244ec589a1d140fed7965220bb873ac0",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 50,
+   "date": "2026-11-07",
+   "tags": [
+    "c64",
+    "emulator"
+   ],
+   "icon": "icones/vice4ps3.jpg"
+  },
+  {
+   "name": "Vitals",
+   "url": "https://gitlab.com/api/v4/projects/87930309/packages/generic/vitals/2.6/ps3-vitals-app.pkg",
+   "sizeMB": 17.46,
+   "version": "2.6",
+   "app_ver": "02.06",
+   "title_id": "VTLS00001",
+   "category": "tools",
+   "author": "vitals",
+   "sha256": "a7efd0554eb604ff6552ee826566a8f8c9d2672799567adbc44774fb7e4a37d2",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "date": "2026-12-01",
+   "icon": "icones/vitals.jpg"
+  },
+  {
+   "name": "vLaunchSELF",
+   "url": "https://github.com/VTSTech/vLaunchSELF/releases/download/1.0.1/vLaunchSELF.pkg",
+   "sizeMB": 0.15,
+   "version": "1.0.1",
+   "app_ver": "01.01",
+   "title_id": "VTSTECH02",
+   "category": "tools",
+   "author": "VTSTech",
+   "sha256": "4d100fefe0cd9de16b4d17a2bfd9d05f1748ab63d7ddc98a87640a6adb02e686",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 162,
+   "date": "2026-08-20",
+   "tags": [
+    "files",
+    "developer"
+   ],
+   "icon": "icones/vlaunchself.jpg"
+  },
+  {
+   "name": "webMAN MOD",
+   "url": "https://github.com/aldostools/webMAN-MOD/releases/download/1.47.50/webMAN_MOD_1.47.50_Installer.pkg",
+   "sizeMB": 14.53,
+   "version": "1.47.50",
+   "app_ver": "01.00",
+   "title_id": "UPDWEBMOD",
+   "category": "system",
+   "author": "aldostools",
+   "sha256": "d2611a3a7180506e6a6412c26f0eb3d5eea957e68c34113f6b77291eddf58aff",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1060447,
+   "date": "2026-10-10",
+   "tags": [
+    "essential",
+    "plugin",
+    "ftp",
+    "fan control"
+   ],
+   "icon": "icones/webman-mod.jpg"
+  },
+  {
+   "name": "Web Video Caster Receiver",
+   "url": "https://github.com/opassoca/webvideocaster-ps3/releases/download/v2.9.0/WebVideoCasterReceiver-2.9.0-ps3.pkg",
+   "sizeMB": 1.6,
+   "version": "2.9.0",
+   "app_ver": "02.63",
+   "title_id": "WVCR00001",
+   "category": "tools",
+   "author": "opassoca",
+   "sha256": "df44416b66559b601a80799da2a71b09bdc4dcef8f08e83d56674241b90974b1",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 6,
+   "date": "2026-11-07",
+   "tags": [
+    "cast",
+    "dlna",
+    "video"
+   ],
+   "icon": "icones/crossflow-webvideocaster.jpg"
+  },
+  {
+   "name": "Wii64",
+   "url": "https://github.com/MauroArgentino/wii64-ps3/releases/download/1.0.4/Wii64-1.0.4-alpha_3.55HEN.pkg",
+   "sizeMB": 1.69,
+   "version": "1.0.4",
+   "app_ver": "01.04",
+   "title_id": "NPJA00001",
+   "category": "retro",
+   "author": "MauroArgentino",
+   "sha256": "d6eed4c722b3d5128ed6300284f8820c91ee293c24d5b713c6244aad48c66cd4",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 3400,
+   "date": "2020-05-14",
+   "tags": [
+    "emulator",
+    "n64"
+   ],
+   "icon": "icones/crossflow-wii64.jpg"
+  },
+  {
+   "name": "PCSX-ReARMed",
+   "url": "https://github.com/Jayglass1/PCSX3-ReARMed-/releases/download/needs_to_tested_on_hen/wiistation_v119f_lightrec_signed.pkg",
+   "sizeMB": 9.79,
+   "version": "needstotestedonhen",
+   "app_ver": "01.00",
+   "title_id": "WSTN00001",
+   "category": "retro",
+   "author": "Jayglass1",
+   "sha256": "257a21e41d9b8af7db26e1cf713043047774cc15c8c6edf24b93bfe508adb08a",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 59,
+   "date": "2026-10-30",
+   "tags": [
+    "ps1",
+    "emulator"
+   ],
+   "icon": "icones/crossflow-wiistation.jpg"
+  },
+  {
+   "name": "Xbox on PS3 (experimental)",
+   "url": "https://github.com/animekai/XBOX-PS3/releases/download/v0.1-phase0/XboxPS3_v0.1_1203-1612.pkg",
+   "sizeMB": 0.17,
+   "version": "0.1-phase0",
+   "app_ver": "01.00",
+   "title_id": "XBOXPS300",
+   "category": "retro",
+   "author": "animekai",
+   "sha256": "a0834492fc38b073bf521710fb847339c3f2b62abaf7ae3ce9c82339522b9642",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 8,
+   "date": "2026-12-03",
+   "tags": [
+    "emulator"
+   ],
+   "icon": "icones/crossflow-xbox-ps3.jpg"
+  },
+  {
+   "name": "Xenox of Triad demo",
+   "url": "https://github.com/animekai/xenoxoftriad_technostyleii_demo_ps3/releases/download/v1.0/XenoxOfTriadDemo_v1.0_PS3.pkg",
+   "sizeMB": 2.45,
+   "version": "1.0",
+   "app_ver": "01.00",
+   "title_id": "XENOXTST1",
+   "category": "games",
+   "author": "animekai",
+   "sha256": "edd9f8f9377aadedd0d84fefd8a56986b1ba284b10db10ae2be2be6405411c6d",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 5,
+   "date": "2026-12-11",
+   "tags": [
+    "demo"
+   ],
+   "icon": "icones/crossflow-xenox-demo.jpg"
+  },
+  {
+   "name": "Yamagi Quake II",
+   "url": "https://github.com/stingziz0u/yamagiquake2-ps3/releases/download/v1.3/quake2ps3-1.3.pkg",
+   "sizeMB": 1.38,
+   "version": "1.3",
+   "app_ver": "01.00",
+   "title_id": "QUAKE2PS3",
+   "category": "games",
+   "author": "stingziz0u",
+   "sha256": "084a07df27765770461bd6382cb3d8991a2515fd2eec4cb0b613fc10af96ae25",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 127,
+   "date": "2026-10-13",
+   "tags": [
+    "shooter",
+    "quake"
+   ],
+   "icon": "icones/yamagi-quake-ii.jpg"
+  },
+  {
+   "name": "Yo! Player (PSL1GHT)",
+   "url": "https://github.com/RSX-CAT/yo-player-psl1ght/releases/download/v0.1.0-alpha.1/yo-player-psl1ght.gnpdrm.pkg",
+   "sizeMB": 0.56,
+   "version": "0.1.0-alpha.1",
+   "app_ver": "01.00",
+   "title_id": "YOPSL0001",
+   "category": "tools",
+   "author": "RSX-CAT",
+   "sha256": "066f694bbcacb874b9584e6f04d7ec3600ba50429d030219b2c5a5c094f56b02",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 6,
+   "date": "2026-08-20",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crossflow-yo-player-psl1ght.jpg"
+  },
+  {
+   "name": "Yo! Player with sign-in",
+   "url": "https://github.com/vortigauntlet/yo-player-signin/releases/download/v1.0.0-signin/yo-player-signin.gnpdrm.pkg",
+   "sizeMB": 0.67,
+   "version": "1.0.0-signin",
+   "app_ver": "01.00",
+   "title_id": "YOPSL0001",
+   "category": "tools",
+   "author": "vortigauntlet",
+   "sha256": "040a16a18dae3d8ec8b3700443317ea897719f3de1cf237007b2d34198af5cd7",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 28,
+   "date": "2026-10-19",
+   "tags": [
+    "video"
+   ],
+   "icon": "icones/crossflow-yo-player-signin.jpg"
+  },
+  {
+   "name": "Yo! Player",
+   "url": "https://github.com/mohasi/ps3-dev/releases/download/191-3541f8d/yo-player.pkg",
+   "sizeMB": 0.4,
+   "version": "191-3541f8d",
+   "app_ver": "01.91",
+   "title_id": "YOPLAYER1",
+   "category": "tools",
+   "author": "mohasi",
+   "sha256": "7c1b1e62c9b13e0c99c72545e483fb3333f176971a2abf0e58ddb3e906fc9472",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 1798,
+   "date": "2026-09-11",
+   "tags": [
+    "video",
+    "player"
+   ],
+   "icon": "icones/player002.jpg"
+  },
+  {
+   "name": "ZLuncher",
+   "url": "https://github.com/z330/zluncher/releases/download/v1.3.0/ZLuncher-1.3.0.pkg",
+   "sizeMB": 7.75,
+   "version": "1.3.0",
+   "app_ver": "01.30",
+   "title_id": "ZLUN00001",
+   "category": "tools",
+   "author": "z330",
+   "sha256": "ecc935694666f93f93219801570a30152f6e3af7625f03d3c66f66331bd18e9c",
+   "compat": [
+    "CFW",
+    "HEN"
+   ],
+   "downloads": 5,
+   "date": "2026-12-21",
+   "tags": [
+    "launcher",
+    "webman"
+   ],
+   "icon": "icones/crossflow-zluncher.jpg"
+  },
+  {
+   "name": "Prism Launcher",
+   "url": "https://github.com/Bananafuzzbuddy/prism-ps3/releases/download/v0.97/Prism_0.97.zip",
+   "sizeMB": 12.26,
+   "version": "0.97",
+   "app_ver": "01.00",
+   "title_id": "PRSM00001",
+   "category": "tools",
+   "author": "Bananafuzzbuddy",
+   "sha256": "5e5ae3f41919c18492af20970157f7797cb61e0cfa449b67bfc1f0c42ff5bd78",
+   "compat": [
+    "CFW"
+   ],
+   "date": "2026-12-21",
+   "tags": [
+    "launcher",
+    "backup"
+   ],
+   "icon": "icones/prism.jpg"
+  }
+ ]
+}

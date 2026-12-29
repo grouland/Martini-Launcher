@@ -1,15 +1,32 @@
-// A sequência de montagem e os códigos da syscall 8 vêm do webMAN MOD (GPLv3), cobra.c.
+// A sequência de montagem e os códigos da syscall 8 vêm do webMAN MOD (GPLv3), cobra.c. Abrir títulos pelo
+// cellGameExecGame e os argumentos do emulador de PS1 vêm do Prism (GPLv3), launch.c.
 #include "console.hpp"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <ppu-lv2.h>
 #include <sys/process.h>
+#include <sysmodule/sysmodule.h>
 #include "../core/base.hpp"
 #include "../core/formatos.hpp"
 #include "../core/residente.hpp"
 #include "../core/texto.hpp"
 #include "sistema.hpp"
+#include "som.hpp"
+
+// Importação da biblioteca cellGameExec, que o PSL1GHT não traz: o mesmo formato que o sprxlinker espera das outras.
+// Quem chama precisa antes carregar o módulo 0x37; sem isso o salto vai para um endereço inválido.
+extern "C" int martini_abrir_titulo(u32 tipo, const char *pasta, u32 opcoes, u32 memoria, void *tamanho, void *dados);
+__asm__(
+    ".pushsection .rodata.sceFNID,\"a\"\n .align 2\nmartini_ge_fnid:\n .long 0xca872c41\n .popsection\n"
+    ".pushsection .rodata.sceResident,\"a\"\n .align 2\n .long 0\nmartini_ge_nome:\n .asciz \"cellGameExec\"\n .align 2\n .popsection\n"
+    ".pushsection .data.sceFStub.cellGameExec,\"aw\"\n .align 2\nmartini_ge_vaga:\n .long .martini_abrir_titulo\n .popsection\n"
+    ".pushsection .lib.stub,\"aw\"\n .align 2\n .long 0x2c000001\n .short 9, 0\n .long 0, 0, martini_ge_nome, martini_ge_fnid, martini_ge_vaga, 0, 0, 0, 0\n .popsection\n"
+    ".pushsection .sceStub.text,\"ax\"\n .align 2\n .globl .martini_abrir_titulo\n.martini_abrir_titulo:\n"
+    " mflr 0\n std 0,16(1)\n std 2,40(1)\n stdu 1,-128(1)\n lis 12,martini_ge_vaga@ha\n lwz 12,martini_ge_vaga@l(12)\n"
+    " lwz 0,0(12)\n lwz 2,4(12)\n mtctr 0\n bctrl\n addi 1,1,128\n ld 2,40(1)\n ld 0,16(1)\n mtlr 0\n blr\n .popsection\n"
+    ".pushsection .opd,\"aw\"\n .align 3\n .globl martini_abrir_titulo\nmartini_abrir_titulo:\n .quad .martini_abrir_titulo, .TOC.@tocbase, 0\n .popsection\n");
 
 namespace martini {
 namespace {
@@ -17,7 +34,7 @@ namespace {
 enum {
     kVersao2 = 0x7001, kEhHen = 0x1337, kTipoDeDisco = 0x7020, kEventoFalso = 0x7022,
     kMontarPs3 = 0x7024, kMontarPs1 = 0x7027, kDesmontar = 0x702C, kMapear = 0x7964,
-    kCarregarModulo = 0x1EE7, kDescarregarModulo = 0x364F, kPs3Mapi = 0x7777, kInfoDoModulo = 0x47
+    kCarregarModulo = 0x1EE7, kDescarregarModulo = 0x364F, kPs3Mapi = 0x7777, kInfoDoModulo = 0x47, kRevisaoDoHen = 0x1339
 };
 const u64 kLeitorBd = 0x0101000000000006ULL;
 
@@ -113,15 +130,15 @@ void VarrerInstalados(std::vector<Jogo> &r) {
         const std::string p = "/dev_hdd0/game/" + e.nome;
         std::string sfo;
         Sfo s;
-        if(!e.pasta || e.nome == MARTINI_ID || e.nome[0] == '_' || !Existe(p + "/USRDIR/EBOOT.BIN")) continue;
+        if(!e.pasta || e.nome == MARTINI_ID || e.nome[0] == '_') continue;
         if(!LerArquivo(p + "/PARAM.SFO", sfo, 1 << 20) || !LerSfo(sfo.data(), sfo.size(), s)) continue;
-        // GD é atualização ou dados de um jogo em disco: não abre sozinho.
-        if(s["CATEGORY"] == "GD" || s["CATEGORY"] == "SD") continue;
         Jogo j;
+        // Os de PS1, PS2 e PSP são abertos pelo emulador do console, e nem todos têm EBOOT.BIN.
+        if(!TipoDaCategoria(s["CATEGORY"], e.nome, j.tipo) || (j.tipo < TipoPs1Hd && !Existe(p + "/USRDIR/EBOOT.BIN"))) continue;
         j.caminho = p;
         j.id = j.nome = e.nome;
         LerPasta(j, p);
-        j.tipo = CodigoDeJogo(j.id) ? TipoPs3Hd : TipoApp;
+        if(j.tipo < TipoPs1Hd) j.tipo = CodigoDeJogo(j.id) ? TipoPs3Hd : TipoApp;
         r.push_back(j);
     }
 }
@@ -310,7 +327,151 @@ bool MudarTelaInicial(bool liga, std::string &erro) {
     return true;
 }
 
-void ConfirmarAbertura() { if(Existe(Dados("tentativas.txt"))) ApagarTudo(Dados("tentativas.txt")); }
+void MudarVolta(bool liga) { GravarArquivo(Dados("voltar.txt"), liga ? "1" : "0"); }
+
+void ConfirmarAbertura() { for(const char *n : {"tentativas.txt", "partida.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n)); }
+
+bool Medir(Medidas &m) {
+    std::string v, t;
+    if(g_modulo != ModuloAtivo || !Responde(2000, v)) return false;
+#ifdef MARTINI_TESTE
+    if(g_simulado) GravarArquivo(Dados("medidas.txt"), "61 58 1 42 500 650");
+#endif
+    if(!LerArquivo(Dados("medidas.txt"), t, 128)) return false;
+    int modo = 0;
+    return sscanf(t.c_str(), "%d %d %d %d %d %d", &m.cpu, &m.rsx, &modo, &m.ventoinha, &m.nucleo, &m.memoria) == 6;
+}
+
+void MudarVentoinha(int modo, int alvo, int porcento) {
+    char t[40];
+    snprintf(t, sizeof t, "%d %d %d", modo, alvo, porcento);
+    GravarArquivo(Dados("desempenho.txt"), t);
+    if(g_modulo == ModuloAtivo && !g_simulado) GravarArquivo(Dados("chamada.txt"), "?");  // ele relê ao responder
+}
+
+bool PedirAoMenu(const std::string &pedido) {
+    if(g_modulo != ModuloAtivo) return false;
+    Registrar("pedido ao menu: %s", pedido.c_str());
+    return GravarArquivo(Dados("pedido.txt"), pedido);
+}
+
+#ifdef MARTINI_TESTE
+namespace {
+// No emulador não há módulo: um registro de mentira, com os valores de fábrica, para ver as telas funcionando.
+std::string Simular(const std::string &linhas) {
+    static Opcoes r;
+    if(r.empty()) {
+        for(const OpcaoDoPs3 &o : OpcoesDoPs3()) r[o.chave] = o.nomes.empty() ? "" : o.nomes[0].valor;
+        const char *v[][2] = {{"net/enable", "1"}, {"net/device", "1"}, {"net/ssid", "Casa"}, {"net/authProto", "7"}, {"net/wpaKey", "*"}, {"net/howToSetupIp", "0"}, {"net/dnsFlag", "0"}, {"net/httpProxyFlag", "0"},
+            {"net/upnpFlag", "1"}, {"dlna/dlnaFlag", "1"}, {"display/0/port", "1"}, {"display/0/type", "1"}, {"display/0/setting", "0"}, {"display/0/modeid", "267943807"}, {"display/screenSaver/startTime", "20"},
+            {"sound/0/port", "1"}, {"sound/0/setting", "0"}, {"system/soundEffect", "1"}, {"music/codec", "0"}, {"music/bitRateAac", "2"}, {"music/crossFadePlay", "3"}, {"system/nickname", "PS3-898"}, {"system/notification", "1"},
+            {"system/notificationTrophy", "1"}, {"system/discBootFirst", "1"}, {"dateTime/timeZone", "22"}, {"system/autoPowerOff", "4"}, {"system/autoPowerOffEx", "1"}, {"pad/vibrationEnable", "1"}, {"parental/gameLevel", "9"},
+            {"parental/bdPc", "0"}, {"parental/bdPcAge", "0"}, {"parental/dvdRegion", "21843"}, {"parental/passwordNumber", "0000"}};
+        for(const auto &x : v) r[x[0]] = x[1];
+        for(int q = 0; q < 3; ++q) for(const std::string &l : LinhasDoIdioma(q, 0)) r[l.substr(0, l.find('\t'))] = l.substr(l.find('\t') + 1);
+    }
+    std::string s;
+    bool senha = false;
+    for(std::size_t i = 0; i < linhas.size();) {
+        const std::size_t f = std::min(linhas.find('\n', i), linhas.size()), t = linhas.find('\t', i);
+        const std::string l = linhas.substr(i, f - i), n = t < f ? linhas.substr(i, t - i) : l, v = t < f ? linhas.substr(t + 1, f - t - 1) : "";
+        i = f + 1;
+        if(l[0] == '?') s += l.substr(1) + "\t" + r[l.substr(1)] + "\n";
+        else if(n == "!senha") s += std::string("=!senha\t") + ((senha = v == r["parental/passwordNumber"]) ? "ok\n" : "erro\n");
+        else if(l == "!rede") s += r["net/enable"] == "1" ? "!rede\t3\t192.168.0.21\n" : "!rede\t0\t\n";
+        else if(l == "!procurar") { Dormir(1500); s += "!procurar\nCasa\t7\nCasa 5G\t6\nVizinho\t3\nCafé da esquina\t0\n"; }
+        else if(l[0] == '!') { Dormir(1000); s += l + "\t1\n"; }
+        else { const bool ok = !ComecaCom(n, "parental/") || senha; if(ok) r[n] = v; s += "=" + n + (ok ? "\tok\n" : "\terro\n"); }
+    }
+    Dormir(200);
+    return s;
+}
+}
+#endif
+
+bool ConversarComMenu(const std::string &linhas, int segundos, Opcoes &o, std::vector<RedeSemFio> &redes) {
+    static u32 vez = 0;
+    if(g_modulo != ModuloAtivo) return false;
+    const std::string numero = Numeral(u32(Milis())) + "." + Numeral(++vez);
+#ifdef MARTINI_TESTE
+    if(g_simulado) return LerResposta(numero + "\n" + Simular(linhas), numero, o, redes);
+#endif
+    ApagarTudo(Dados("valores.txt"));
+    if(!GravarArquivo(Dados("opcoes.txt"), numero + "\n" + linhas)) return false;
+    std::string t;
+    for(int i = 0; i < segundos * 10; ++i) {
+        Dormir(100);
+        if(!LerArquivo(Dados("valores.txt"), t, 8192) || !LerResposta(t, numero, o, redes)) continue;
+        ApagarTudo(Dados("valores.txt"));
+        return true;
+    }
+    ApagarTudo(Dados("opcoes.txt"));  // pode ter uma senha
+    Registrar("configurações do PS3: o módulo não respondeu em %d s", segundos);
+    return false;
+}
+
+bool CortarTela(bool corta) {
+    if(!corta) { if(Existe(Dados("repouso.txt"))) ApagarTudo(Dados("repouso.txt")); return true; }
+    return g_modulo == ModuloAtivo && !g_simulado && GravarArquivo(Dados("repouso.txt"), "1");
+}
+
+std::string FirmwareNoPendrive() {
+    for(int i = 0; i < 8; ++i) {
+        char c[48];
+        snprintf(c, sizeof c, "/dev_usb%03d/PS3/UPDATE/PS3UPDAT.PUP", i);
+        Arquivo a;
+        if(Existe(c) && a.AbrirLeitura(c)) { const std::string v = VersaoDoPup(a); if(!v.empty()) return v; }
+    }
+    return "";
+}
+
+void MudarRelogio(int nucleo, int memoria) {
+    char t[40];
+    snprintf(t, sizeof t, "relogio\t%d %d", nucleo, memoria);
+    PedirAoMenu(t);
+}
+
+bool MudarEnergia(Energia e) {
+    if(PedirAoMenu(e == Reiniciar ? "reiniciar" : e == Desligar ? "desligar" : "reconstruir")) return true;
+    if(e == ReconstruirBanco && !GravarArquivo("/dev_hdd0/mms/db.err", std::string("\0\0\3\351", 4))) return false;
+    if(Existe("/dev_hdd0/tmp/turnoff")) ApagarTudo("/dev_hdd0/tmp/turnoff");  // sem isto o console acha que caiu a luz
+    lv2syscall4(379, e == Desligar ? 0x1100 : 0x1200, 0, 0, 0);
+    Registrar("energia: %08x", (unsigned)p1);
+    return false;
+}
+
+const std::vector<OpcaoDoHen> &OpcoesDoHen() {
+    static const std::vector<OpcaoDoHen> v = {
+        {"Procurar atualizações do HEN", "O HEN confere na internet, ao ser ativado, se há versão nova dele.", "/dev_hdd0/hen_updater.off", false},
+        {"Atalhos ao ativar", "Segurar R2 ativa o HEN sem os módulos de início; L2, sem os arquivos trocados. É a saída se algo travar.", "/dev_hdd0/hen/toggles/hotkey_polling.off", false},
+        {"Correção de áudio", "Troca a biblioteca de som do console. Só ligue se um jogo ficar sem som.", "/dev_hdd0/hen/toggles/patch_libaudio.on", true},
+        {"Limpar histórico do navegador", "Apaga o histórico do navegador do PS3 toda vez que o HEN é ativado.", "/dev_hdd0/hen/toggles/clear_web_history.on", true},
+        {"Limpar cache do navegador", "Apaga o que o navegador guardou de sites com senha.", "/dev_hdd0/hen/toggles/clear_web_auth_cache.on", true},
+        {"Limpar cookies do navegador", "Apaga os cookies do navegador do PS3 toda vez que o HEN é ativado.", "/dev_hdd0/hen/toggles/clear_web_cookie.on", true},
+    };
+    return v;
+}
+bool LigadaNoHen(const OpcaoDoHen &o) { return Existe(o.arquivo) == o.ligaComArquivo; }
+bool MudarNoHen(const OpcaoDoHen &o, bool liga) {
+    const std::string a = o.arquivo;
+    if(liga != o.ligaComArquivo) return !Existe(a) || ApagarArquivo(a);
+    CriarPastas(a.substr(0, a.rfind('/')));
+    return GravarArquivo(a, "1");
+}
+std::string VersaoDoHen() {
+    if(g_simulado) return "3.4.0";
+    const u32 v = g_info.hen ? u32(Sc8(kRevisaoDoHen)) : 0;
+    char t[16];
+    snprintf(t, sizeof t, "%x.%x.%x", (unsigned)(v >> 8 & 15), (unsigned)(v >> 4 & 15), (unsigned)(v & 15));
+    return v && v < 0x10000 ? t : "";
+}
+int ModulosDeInicio() {
+    std::string t;
+    int outras = 0;
+    if(!LerArquivo(kListaDeInicio, t, 64 * 1024)) return 0;
+    EditarPlugins(t, "", false, outras);
+    return outras;
+}
 
 std::string RecolherSessoes() {
     std::string t;
@@ -437,14 +598,74 @@ bool Montar(const Jogo &j, std::string &erro) {
     return false;
 }
 
+namespace {
+// Avisa o módulo do que vai abrir: "!" já está abrindo; "d" disco e "t" título do HD, que passam antes pelo menu.
+void Anunciar(char tipo, const Jogo &j) {
+    if(Existe(Dados("montado.txt"))) ApagarTudo(Dados("montado.txt"));
+    if(g_modulo == ModuloAtivo) GravarArquivo(Dados("aberto.txt"), tipo + j.Chave());
+}
+
+// 0: aceito; o console abre o título quando o Martini fechar. |tipo| 1 disco, 2 título do HD.
+s32 AbrirPeloConsole(u32 tipo, const std::string &pasta) {
+    const s32 m = sysModuleLoad((sysModuleId)0x37);
+    if(m != 0 && u32(m) != 0x80012001) { Registrar("biblioteca de abrir títulos: %08x", (unsigned)m); return m; }
+    const s32 r = martini_abrir_titulo(tipo, pasta.c_str(), 0, 0xFFFFFFFF, 0, 0);
+    Registrar("abrir %u \"%s\": %08x", (unsigned)tipo, pasta.c_str(), (unsigned)r);
+    return r;
+}
+
+// O emulador recebe o nome do cartão, não o caminho. Usa o cartão mexido por último, seja de que programa for.
+std::string CartaoDeMemoria() {
+    const std::string p = "/dev_hdd0/savedata/vmc";
+    std::string melhor;
+    u64 quando = 0;
+    for(const Entrada &e : Listar(p)) {
+        const u64 d = DataDe(p + "/" + e.nome);
+        if(!e.pasta && Extensao(e.nome) == "vm1" && (melhor.empty() || d > quando)) { melhor = e.nome; quando = d; }
+    }
+    if(!melhor.empty()) return melhor;
+    CriarPastas(p);
+    return GravarArquivo(p + "/MARTINI.VM1", CartaoDePs1()) ? "MARTINI.VM1" : "";
+}
+}
+
 bool Iniciar(const Jogo &j, std::string &erro) {
-    const bool hd = j.tipo == TipoApp || j.tipo == TipoPs3Hd;
-    const std::string e = hd ? j.caminho + "/USRDIR/EBOOT.BIN" : std::string("/dev_bdvd/PS3_GAME/USRDIR/EBOOT.BIN");
+    if(j.tipo == TipoPs1) {
+        const char emulador[] = "/dev_flash/ps1emu/ps1_emu.self";
+        if(!Existe(emulador)) { erro = "Não achei o emulador de PS1 do console."; return false; }
+        const std::string cartao = CartaoDeMemoria();
+        // Cartões 1 e 2, região, descanso de tela, ampliação e suavização.
+        const char *a[] = {cartao.c_str(), "", "0082", "1200", "1", "0", 0};
+        Registrar("iniciar PS1, cartão \"%s\"", cartao.c_str());
+        Anunciar('!', j);
+        EncerrarSom();
+        sysProcessExitSpawn2(emulador, a, 0, 0, 0, 1001, SYS_PROCESS_SPAWN_STACK_SIZE_1M);
+        return true;
+    }
+    const bool proprio = j.caminho == "/dev_hdd0/game/" MARTINI_ID;
+    if(!proprio) {
+        s32 r = -1;
+        if(j.DeDisco()) {
+            std::string id = j.id, sfo;
+            Sfo s;
+            if(id.empty() && LerArquivo("/dev_bdvd/PS3_GAME/PARAM.SFO", sfo, 1 << 20) && LerSfo(sfo.data(), sfo.size(), s)) id = s["TITLE_ID"];
+            if(!id.empty()) r = AbrirPeloConsole(1, id);
+            if(r != 0) r = AbrirPeloConsole(1, "");
+        } else r = AbrirPeloConsole(2, j.caminho.substr(j.caminho.rfind('/') + 1));
+        if(r == 0) { Anunciar(j.DeDisco() ? 'd' : 't', j); return true; }
+        if(j.DeDisco() || j.tipo >= TipoPs1Hd) {
+            char t[80];
+            snprintf(t, sizeof t, "O console recusou abrir este título (erro %08X).", (unsigned)r);
+            erro = t;
+            return false;
+        }
+    }
+    // Plano B, e o caminho para reabrir o próprio Martini: trocar de programa sem passar pelo menu.
+    const std::string e = j.caminho + "/USRDIR/EBOOT.BIN";
     if(!Existe(e)) { erro = "Não achei o programa principal deste título."; return false; }
     Registrar("iniciar %s", e.c_str());
-    if(Existe(Dados("montado.txt"))) ApagarTudo(Dados("montado.txt"));
-    // Reabrir o próprio Martini não é jogar.
-    if(Modulo() == ModuloAtivo && j.caminho != "/dev_hdd0/game/" MARTINI_ID) GravarArquivo(Dados("aberto.txt"), j.Chave());
+    if(!proprio) Anunciar('!', j);
+    EncerrarSom();
     sysProcessExitSpawn2(e.c_str(), 0, 0, 0, 0, 1001, SYS_PROCESS_SPAWN_STACK_SIZE_1M);
     return true;
 }

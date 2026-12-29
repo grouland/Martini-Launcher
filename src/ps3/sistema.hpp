@@ -11,7 +11,7 @@
 namespace martini {
 
 #define MARTINI_ID "MARTINI00"
-#define MARTINI_VERSAO "1.0.0"  // única fonte da versão; a tag da release é "v" mais isto
+#define MARTINI_VERSAO "1.1.1"  // única fonte da versão; a tag da release é "v" mais isto
 extern const char kPasta[];   // /dev_hdd0/game/MARTINI00/USRDIR
 
 void IniciarSistema();        // antes de tudo: carrega a biblioteca de disco do console
@@ -27,9 +27,10 @@ private:
 };
 struct Guarda { explicit Guarda(Trava &t) : t_(t) { t_.Pegar(); } ~Guarda() { t_.Soltar(); } Trava &t_; };
 
-void CriarTarefa(const char *nome, std::function<void()> f);
+void CriarTarefa(const char *nome, std::function<void()> f, int prioridade = 1500);  // menor passa na frente; a tela é 1001
 void Dormir(unsigned ms);
 u64 Agora();       // segundos desde 1970, UTC
+u64 Micros();
 u64 Milis();
 
 struct Entrada { std::string nome; bool pasta; };
@@ -39,6 +40,7 @@ u64 TamanhoDe(const std::string &caminho);
 u64 DataDe(const std::string &caminho);            // última mudança; 0 se não existe
 bool CriarPastas(const std::string &caminho);      // com as pastas de cima
 bool ApagarTudo(const std::string &caminho);       // só dentro de /dev_hdd0/game, /dev_hdd0/PS3ISO e afins
+bool ApagarArquivo(const std::string &caminho);    // um arquivo de /dev_hdd0, mesmo da raiz; nunca uma pasta
 bool Renomear(const std::string &de, const std::string &para);
 bool LerArquivo(const std::string &caminho, std::string &saida, u64 limite = 16 * 1024 * 1024);
 bool GravarArquivo(const std::string &caminho, const std::string &dados);  // troca de uma vez, sem deixar pela metade

@@ -1,12 +1,15 @@
 #include "servicos.hpp"
 
+#include <algorithm>
 #include <cstdio>
+#include <map>
 #include <new>
 
 #include "../core/json.hpp"
 #include "../core/residente.hpp"
+#include "../core/formatos.hpp"
 #include "../core/texto.hpp"
-#include "../ps3/console.hpp"
+#include "../core/zip.hpp"
 #include "../ps3/rede.hpp"
 #include "atualizador.hpp"
 #include "componentes.hpp"
@@ -37,6 +40,11 @@ bool g_pausa = false;  // o Martini está trocando os próprios arquivos
 Trava *g_td;  // uma gravação da fila por vez
 volatile bool g_salvar = false, g_sobras = false;
 struct Remocao { std::string caminho, nome; bool feita, ok; };
+volatile bool g_medindo = false, g_procurar = false, g_procurando = false;
+Medidas g_medidas;
+bool g_mediu = false;
+std::vector<PacoteLocal> g_pacotes;
+volatile u64 g_livre = 0;
 std::vector<Remocao> g_remover;
 
 void SalvarFila() {  // sem a trava g_t na mão
@@ -49,7 +57,7 @@ void SalvarFila() {  // sem a trava g_t na mão
             if(t.estado == Concluido || t.estado == Cancelado) continue;
             Json x = Json::NovoObjeto();
             x.Por("url", t.item.url); x.Por("nome", t.item.nome); x.Por("arquivo", t.item.arquivo);
-            x.Por("icone", t.item.icone); x.Por("sha256", t.item.sha256); x.Por("titulo_id", t.item.titulo_id);
+            x.Por("icone", t.item.icone); x.Por("sha256", t.item.sha256); x.Por("titulo_id", t.item.titulo_id); x.Por("sistema", t.item.sistema);
             x.Por("tamanho", Json::DeNumero(double(t.item.tamanho)));
             if(t.estado == Falhou) x.Por("falha", t.mensagem);
             // Se o programa cair instalando, não tenta sozinho de novo: poderia cair em ciclo.
@@ -68,7 +76,7 @@ void CarregarFila() {
         Transferencia t;
         ItemLoja &it = t.item;
         it.url = x["url"].Str(); it.nome = x["nome"].Str(); it.arquivo = NomeSeguro(x["arquivo"].Str());
-        it.icone = x["icone"].Str(); it.sha256 = x["sha256"].Str(); it.titulo_id = x["titulo_id"].Str(); it.tamanho = x["tamanho"].Num();
+        it.icone = x["icone"].Str(); it.sha256 = x["sha256"].Str(); it.titulo_id = x["titulo_id"].Str(); it.sistema = x["sistema"].Str(); it.tamanho = x["tamanho"].Num();
         if(it.url.empty() || it.arquivo.empty()) continue;
         t.id = g_proximo++;
         t.total = it.tamanho;
@@ -133,11 +141,88 @@ void Mudar(int id, EstadoItem e, const std::string &msg = "") {
 
 std::string Junto(const ItemLoja &it) { return Local("loja/") + NomeSeguro(it.titulo_id) + ".pkg"; }
 
+// Imagem de uma faixa só, sem a folha CUE que o Cobra pede.
+void CriarCue(const std::string &bin) {
+    const std::string cue = bin.substr(0, bin.size() - 4) + ".cue";
+    if(!Existe(cue)) GravarArquivo(cue, "FILE \"" + bin.substr(bin.rfind('/') + 1) + "\" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n");
+}
+
+// Um arquivo de dentro do ZIP. |feito| soma os que já saíram; |estragado|: não adianta tentar com o mesmo ZIP.
+bool ExtrairUm(Arquivo &a, const ItemZip &i, const std::string &destino, const std::function<bool(u64, u64)> &andar, u64 &feito, u64 total, std::string &erro, bool &estragado) {
+    const std::string pasta = destino.substr(0, destino.rfind('/'));
+    Arquivo s;
+    if(Existe(destino)) { erro = "Já existe um arquivo com este nome em " + pasta + "."; return false; }
+    if(!s.AbrirEscrita(destino + ".parcial", false)) { erro = "Não consegui gravar em " + pasta + "."; return false; }
+    const bool ok = ExtrairDoZip(a, i, [&](const void *d, std::size_t n) { feito += n; return s.Gravar(d, n) && andar(feito, total); });
+    if(s.Fechar() && ok && Renomear(destino + ".parcial", destino)) return true;
+    erro = "Não consegui extrair o arquivo ZIP.";
+    estragado = true;
+    ApagarTudo(destino + ".parcial");
+    return false;
+}
+
+// Tira do ZIP os pacotes. Um só vai para |unico|, para ser instalado; vários vão para |pasta|, porque podem ser versões
+// do mesmo programa e a escolha é da pessoa. |quantos| 0: o ZIP não tem pacote.
+bool ExtrairPacotes(const std::string &zip, const std::string &unico, const std::string &pasta, const std::function<bool(u64, u64)> &andar, int &quantos, std::string &erro, bool &estragado) {
+    Arquivo a;
+    std::vector<ItemZip> l, usar;
+    quantos = 0;
+    estragado = true;
+    if(!a.AbrirLeitura(zip) || !LerZip(a, l)) { erro = "O arquivo ZIP está estragado."; return false; }
+    estragado = false;
+    u64 total = 0, feito = 0;
+    for(const ItemZip &i : l) if(Extensao(i.nome) == "pkg" && !ComecaCom(i.nome, "__MACOSX/")) { usar.push_back(i); total += i.tamanho; }
+    quantos = int(usar.size());
+    if(usar.empty()) return true;
+    if(EspacoLivre() < total) { erro = "Falta espaço no disco para " + TamanhoLegivel(total) + "."; return false; }
+    std::vector<std::string> prontos;
+    for(const ItemZip &i : usar) {
+        const std::string destino = usar.size() == 1 ? unico : NomeLivre(pasta, NomeSeguro(i.nome));
+        if(ExtrairUm(a, i, destino, andar, feito, total, erro, estragado)) { prontos.push_back(destino); continue; }
+        for(const std::string &p : prontos) ApagarTudo(p);
+        return false;
+    }
+    return true;
+}
+
+// Tira do ZIP os arquivos de disco. Nada é trocado por cima do que já existe.
+bool ExtrairDisco(const std::string &zip, const std::string &pasta, const std::function<bool(u64, u64)> &andar, std::string &erro, bool &estragado) {
+    Arquivo a;
+    std::vector<ItemZip> l, usar;
+    estragado = true;
+    if(!a.AbrirLeitura(zip) || !LerZip(a, l)) { erro = "O arquivo ZIP está estragado."; return false; }
+    u64 total = 0, feito = 0;
+    for(const ItemZip &i : l) {
+        const std::string x = Extensao(i.nome);
+        if(x != "iso" && x != "bin" && x != "cue" && x != "img") continue;
+        usar.push_back(i);
+        total += i.tamanho;
+    }
+    if(usar.empty()) { erro = "O ZIP não tem uma imagem de disco."; return false; }
+    estragado = false;
+    if(EspacoLivre() < total) { erro = "Falta espaço no disco para " + TamanhoLegivel(total) + "."; return false; }
+    std::vector<std::string> prontos;
+    for(const ItemZip &i : usar) {
+        const std::string destino = pasta + "/" + NomeSeguro(i.nome);
+        if(ExtrairUm(a, i, destino, andar, feito, total, erro, estragado)) { prontos.push_back(destino); continue; }
+        for(const std::string &p : prontos) ApagarTudo(p);
+        return false;
+    }
+    bool folha = false;
+    std::string bin;
+    for(const std::string &p : prontos) { const std::string x = Extensao(p); if(x == "cue") folha = true; else if(x == "bin") bin = bin.empty() ? p : "?"; }
+    if(!folha && bin.size() > 1 && ComecaCom(pasta, "/dev_hdd0/PSXISO")) CriarCue(bin);
+    return true;
+}
+
 void Processar(const Transferencia &t) {
     const std::string ext = Extensao(t.item.arquivo);
-    const bool pkg = ext == "pkg", iso = ext == "iso";
-    const std::string pasta = iso ? "/dev_hdd0/PS3ISO" : "/dev_hdd0/packages";
-    const std::string espera = CaminhoDeEspera(t.item.url), destino = pkg ? espera + ".pkg" : pasta + "/" + t.item.arquivo;
+    // Local: já está no console ou num pendrive; nada é baixado, e o original só sai do HD, e só se deu certo.
+    const bool local = !t.item.url.empty() && t.item.url[0] == '/', zip = ext == "zip", disco = DiscoEmZip(t.item);
+    bool pkg = ext == "pkg";
+    const std::string pasta = "/dev_hdd0/" + PastaDoItem(t.item);
+    const std::string espera = CaminhoDeEspera(t.item.url), dentro = espera + ".dentro.pkg";  // o pacote que saiu do ZIP
+    std::string destino = local ? t.item.url : pkg || zip ? espera + "." + ext : pasta + "/" + t.item.arquivo;
     std::string erro;
     Medidor m;
     const auto andar = [&](u64 feito, u64 total) {
@@ -149,18 +234,41 @@ void Processar(const Transferencia &t) {
         x->velocidade = m.Medir(feito);
         return true;
     };
+    if(local && !Existe(destino)) { Mudar(t.id, Falhou, "O arquivo não está mais no console."); return; }
     CriarPastas(pasta);
-    if(!pkg && Existe(destino)) { Mudar(t.id, Falhou, "Já existe um arquivo com este nome em " + pasta + "."); return; }
+    if(!pkg && !zip && Existe(destino)) { Mudar(t.id, Falhou, "Já existe um arquivo com este nome em " + pasta + "."); return; }
     // O pacote que veio dentro do Martini dispensa a internet, desde que seja mesmo o anunciado pela loja.
     const std::string junto = pkg && VemJunto(t.item) && SomaDoArquivo(Junto(t.item)) == t.item.sha256 ? Junto(t.item) : "";
-    bool ok = pkg && (Existe(destino) || !junto.empty()), estragado = false;  // pacote já baixado, de uma instalação que não terminou
+    bool ok = ((pkg || zip) && Existe(destino)) || !junto.empty(), estragado = false;  // pacote já baixado, de uma instalação que não terminou
     std::string aviso = pkg ? "Instalado" : "Salvo em " + pasta;
+    if(pasta == "/dev_hdd0/PS2ISO" || pasta == "/dev_hdd0/PSPISO") aviso += ". O HEN não abre este formato.";
+    if(zip && !disco && Existe(dentro)) ok = true;  // já extraído, de uma instalação que não terminou
     if(!ok) {
         const u64 ja = TamanhoDe(espera + ".parcial");
         if(t.item.tamanho > ja && EspacoLivre() < t.item.tamanho - ja) { Mudar(t.id, Falhou, "Falta espaço no disco para " + TamanhoLegivel(t.item.tamanho) + "."); return; }
         Mudar(t.id, Baixando);
         ok = Baixar(t.item.url, destino, t.item.sha256, andar, erro);
     }
+    if(ok && zip && !disco) {
+        int quantos = 1;
+        if(!Existe(dentro)) {
+            Mudar(t.id, Instalando);
+            m = Medidor();
+            ok = ExtrairPacotes(destino, dentro, pasta, andar, quantos, erro, estragado);
+        }
+        if(ok && !quantos) {  // sem pacote dentro: fica guardado inteiro
+            if(!Renomear(destino, NomeLivre(pasta, t.item.arquivo))) { ok = false; erro = "Não consegui gravar em " + pasta + "."; }
+        } else if(ok) {
+            ApagarTudo(destino);
+            if(quantos == 1) { pkg = true; destino = dentro; aviso = "Instalado"; }
+            else { char n[80]; snprintf(n, sizeof n, "O ZIP tem %d pacotes: escolha em Ajustes, Pacotes.", quantos); aviso = n; g_procurar = true; }
+        }
+    } else if(ok && zip) {
+        Mudar(t.id, Instalando);
+        m = Medidor();
+        ok = ExtrairDisco(destino, pasta, andar, erro, estragado);
+        if(ok) ApagarTudo(destino);
+    } else if(ok && ext == "bin" && pasta == "/dev_hdd0/PSXISO") CriarCue(destino);
     if(ok && pkg) {
         std::string titulo;
         for(bool espera = true; espera;) {
@@ -172,16 +280,17 @@ void Processar(const Transferencia &t) {
         const ResultadoPkg r = InstalarPkg(junto.empty() ? destino : junto, andar, titulo, erro);
         ok = r == PkgInstalado || r == PkgPeloMenu;
         estragado = r == PkgInvalido;
-        if(r == PkgPeloMenu) aviso = "Este só o PS3 instala. O pacote está em " + pasta + ".";
+        if(r == PkgPeloMenu) aviso = local ? "Este só o PS3 instala: escolha o instalador do PS3 em Ajustes, Pacotes." : "Este só o PS3 instala: abra em Ajustes, Pacotes.";
         if(r == PkgInstalado) { Guarda g(*g_t); Transferencia *x = PorId(t.id); if(x) x->titulo = titulo; }
-        if(!junto.empty()) ;  // é do Martini: fica onde está
-        else if(ok && (r == PkgPeloMenu || !g_config.apagarPkg)) { if(!Renomear(destino, NomeLivre(pasta, t.item.arquivo))) aviso += ", mas não consegui guardar o pacote"; }
+        if(local) { if(r == PkgInstalado && g_config.apagarPkg && ComecaCom(destino, "/dev_hdd0/")) ApagarTudo(destino); g_procurar = true; }
+        else if(!junto.empty()) ;  // é do Martini: fica onde está
+        else if(ok && (r == PkgPeloMenu || !g_config.apagarPkg)) { if(!Renomear(destino, NomeLivre(pasta, zip ? t.item.arquivo.substr(0, t.item.arquivo.size() - 4) + ".pkg" : t.item.arquivo))) aviso += ", mas não consegui guardar o pacote"; }
         else if(ok) ApagarTudo(destino);
     }
     bool cancelado = false;
     { Guarda g(*g_t); Transferencia *x = PorId(t.id); cancelado = !x || x->cancelar; }
     // Falha do console (espaço, disco) guarda o pacote: tentar de novo não baixa outra vez.
-    if(!ok && pkg && (cancelado || estragado)) ApagarTudo(destino);
+    if(!ok && (pkg || zip) && !local && (cancelado || estragado)) ApagarTudo(destino);
     Registrar("%s: %s", t.item.arquivo.c_str(), ok ? aviso.c_str() : erro.c_str());
     if(ok) { Mudar(t.id, Concluido, aviso); PedirVarredura(); }
     else Mudar(t.id, cancelado ? Cancelado : Falhou, cancelado ? "Cancelado." : erro);
@@ -198,30 +307,205 @@ void TarefaFila() {
     }
 }
 
-void LerPagina(Pagina &p) {
+std::vector<LojaDeArquivo> g_fabrica;  // o lojas.json do pacote; só muda em CarregarConfig, antes das tarefas
+
+std::string EnderecoNoConsole(const std::string &e) { return EhHttp(e) || e[0] == '/' ? e : Local(e.c_str()); }
+const LojaDeArquivo *DoPacote(const std::string &endereco) {
+    for(const LojaDeArquivo &f : g_fabrica) if(EnderecoNoConsole(f.endereco) == endereco) return &f;
+    return 0;
+}
+
+struct Inclusao { Inclusao() : pronta(false) {} bool pronta; std::vector<Loja> lojas; std::string erro; };
+Inclusao g_inclusao;
+
+// A lista que está ao lado do lojas.json num pendrive é copiada: a loja continua abrindo sem ele.
+void ProcurarLojas() {
+    Inclusao r;
+    std::vector<std::string> pastas;
+    for(int i = 0; i < 8; ++i) { char u[16]; snprintf(u, sizeof u, "/dev_usb%03d", i); pastas.push_back(u); }
+    pastas.push_back("/dev_hdd0");
+    std::string corpo, pasta;
+    for(const std::string &p : pastas) if(LerArquivo(p + "/lojas.json", corpo, 1024 * 1024)) { pasta = p; break; }
+    std::vector<LojaDeArquivo> l;
+    if(pasta.empty()) r.erro = "Não achei o arquivo lojas.json na raiz de um pendrive.";
+    else if(LerLojas(corpo, l, r.erro)) for(const LojaDeArquivo &a : l) {
+        Loja x;
+        x.nome = a.nome; x.endereco = a.endereco; x.ativa = a.ativa; x.jogos = a.jogos;
+        if(!EhHttp(a.endereco) && a.endereco[0] != '/') {
+            std::string lista;
+            x.endereco = Local(("listas/" + NomeSeguro(a.endereco)).c_str());
+            CriarPastas(Local("listas"));
+            if(!LerArquivo(pasta + "/" + a.endereco, lista) || !GravarArquivo(x.endereco, lista)) { r.erro += (r.erro.empty() ? "" : " ") + ("Não consegui ler " + a.endereco + "."); continue; }
+        }
+        r.lojas.push_back(x);
+    }
+    Registrar("lojas.json em %s: %d lojas %s", pasta.c_str(), int(r.lojas.size()), r.erro.c_str());
+    r.pronta = true;
+    Guarda g(*g_t);
+    g_inclusao = r;
+}
+
+std::string ChaveDoItem(const ItemLoja &it) { return it.titulo_id + "|" + ParaBusca(it.nome); }
+
+// Mostra a lista guardada, busca a nova e troca uma pela outra. Os ícones do pacote valem para as duas.
+// Sem |rede|, para na guardada.
+void LerCatalogoGuardado(Pagina &p, const std::string &guardada, bool rede, const std::function<void()> &publicar) {
+    const std::string doPacote = Local(guardada.c_str()), ultima = doPacote + ".ultima";
+    std::string corpo, antes, base, erro;
+    std::vector<ItemLoja> l;
+    std::map<std::string, std::string> icones;
+    if(LerArquivo(doPacote, corpo) && LerCatalogo(corpo, doPacote, l, erro)) for(const ItemLoja &it : l) if(!it.icone.empty()) icones[ChaveDoItem(it)] = it.icone;
+    const auto porIcones = [&icones](std::vector<ItemLoja> &v) {
+        for(ItemLoja &it : v) { const auto i = icones.find(ChaveDoItem(it)); if(i != icones.end()) it.icone = i->second + (it.icone.empty() ? "" : "\n" + it.icone); }
+    };
+    std::vector<ItemLoja> u;
+    if(LerGravado(ultima, antes) && LerCatalogo(antes, p.endereco, u, erro)) { porIcones(u); l.swap(u); }
+    if(!l.empty()) { p.itens = l; p.estado = ListaPronta; p.atualizando = rede; publicar(); }
+    p.atualizando = false;
+    if(!rede) return;
+    corpo.clear();
+    if(!Buscar(p.endereco, corpo, base, erro, 12 * 1024 * 1024) || !LerCatalogo(corpo, base, u, erro)) {
+        if(p.itens.empty()) { p.estado = ListaErro; p.erro = erro; } else p.guardada = true;
+        return;
+    }
+    porIcones(u);
+    p.itens.swap(u);
+    p.estado = ListaPronta;
+    static Trava gravando;  // a Loja e o acervo podem baixar a mesma lista ao mesmo tempo
+    Guarda g(gravando);
+    if(corpo != antes) GravarArquivo(ultima, corpo);
+}
+
+// Lida na primeira tarefa que precisar; depois disso não muda mais.
+const TabelaDeNotas &TabelaDasNotas() {
+    static Trava lendo;
+    static bool lida = false;
+    static TabelaDeNotas t;
+    Guarda g(lendo);
+    if(!lida) {
+        std::string s;
+        const u64 t0 = Milis();
+        if(LerArquivo(Local("catalogos/notas.tsv"), s)) LerNotas(s, t);
+        Registrar("notas: %d em %d ms", int(t.size()), int(Milis() - t0));
+        lida = true;
+    }
+    return t;
+}
+void DarNotas(std::vector<ItemLoja> &v) {
+    Jogo j;
+    for(ItemLoja &it : v) if(!it.pasta) it.nota = NotaDe(TabelaDasNotas(), it.titulo_id, !it.sistema.empty() ? it.sistema : TipoDaCategoria("", it.titulo_id, j.tipo) && j.tipo == TipoPs3Hd ? "PS3" : "", it.nome);
+}
+
+void LerPagina(Pagina &p, const std::function<void()> &publicar) {
     std::string corpo, base = p.endereco;
+    const LojaDeArquivo *f = DoPacote(p.endereco);
+    if(f && !f->guardada.empty()) { LerCatalogoGuardado(p, f->guardada.c_str(), true, publicar); return; }
     p.estado = ListaErro;
     if(EhHttp(p.endereco)) { if(!Buscar(CodificarUrl(UrlDireta(p.endereco)), corpo, base, p.erro, 12 * 1024 * 1024)) return; }
     else if(!LerArquivo(p.endereco, corpo)) { p.erro = "Não achei o arquivo " + p.endereco + "."; return; }
     if(LerCatalogo(corpo, base, p.itens, p.erro)) p.estado = ListaPronta;
 }
 
+std::vector<ItemLoja> g_acervo;
+EstadoDoAcervo g_acervoEstado;
+int g_acervoId = 0, g_acervoVisto = 0;
+std::string g_acervoDe;  // os endereços ligados na última leitura
+
+// Primeiro o que está no disco, para a tela abrir na hora; depois, de novo, com o que vier da internet.
+void LerAcervo(const std::string &de, const std::vector<std::string> &enderecos) {
+    std::string tabela;
+    LerArquivo(Local("catalogos/generos.tsv"), tabela);
+    for(int volta = 0; volta < 2; ++volta) {
+        std::vector<std::vector<ItemLoja> > listas;
+        bool guardado = false;
+        for(const std::string &e : enderecos) {
+            const LojaDeArquivo *f = DoPacote(e);
+            const bool copia = f && !f->guardada.empty();
+            if(volta == 0 && !copia && EhHttp(e)) continue;
+            Pagina p;
+            p.endereco = e;
+            const auto nada = []() {};
+            try { if(copia) LerCatalogoGuardado(p, f->guardada.c_str(), volta == 1, nada); else LerPagina(p, nada); } catch(const std::bad_alloc &) { p.itens.clear(); }
+            DarNotas(p.itens);
+            guardado = guardado || p.guardada || (EhHttp(e) && p.estado == ListaErro);
+            listas.push_back(p.itens);
+        }
+        std::vector<ItemLoja> a = MontarAcervo(listas, tabela);
+        Registrar("acervo: %d jogos%s", int(a.size()), volta ? guardado ? ", sem internet" : ", atualizado" : "");
+        Guarda g(*g_t);
+        if(g_acervoDe != de) return;  // ligaram ou desligaram um catálogo no meio: outra leitura já começou
+        g_acervo.swap(a);
+        g_acervoEstado.atualizando = volta == 0;
+        g_acervoEstado.guardado = guardado;
+        ++g_acervoId;
+    }
+}
+
+// Os lugares em que as pessoas guardam pacotes; os mesmos do menu do PS3 e do webMAN.
+std::vector<PacoteLocal> ProcurarPacotes() {
+    std::vector<std::string> pastas(1, "/dev_hdd0/packages");
+    for(int i = 0; i < 8; ++i) {
+        char u[16];
+        snprintf(u, sizeof u, "/dev_usb%03d", i);
+        if(Existe(u)) for(const char *s : {"", "/packages", "/PKG"}) pastas.push_back(std::string(u) + s);
+    }
+    std::vector<PacoteLocal> r;
+    for(const std::string &p : pastas) for(const Entrada &e : Listar(p)) {
+        const std::string x = Extensao(e.nome);
+        if(e.pasta || (x != "pkg" && x != "p3t") || r.size() >= 200) continue;
+        PacoteLocal q = {p + "/" + e.nome, TituloDoArquivo(e.nome), "", TamanhoDe(p + "/" + e.nome), x == "p3t"};
+        Arquivo a;
+        Pkg k;
+        std::string erro, sfo;
+        if(!q.tema && a.AbrirLeitura(q.caminho) && k.Abrir(a, erro)) {
+            q.codigo = k.Titulo();
+            q.tema = k.TipoDeConteudo() == 9;
+            for(std::size_t i = 0; i < k.Itens().size(); ++i) if(k.Itens()[i].nome == "PARAM.SFO" && k.LerItem(a, i, sfo)) {
+                Sfo s;
+                if(LerSfo(sfo.data(), sfo.size(), s) && !s["TITLE"].empty()) { q.nome = Aparar(s["TITLE"]); for(char &c : q.nome) if(c == '\n') c = ' '; }
+                break;
+            }
+        }
+        bool repetido = false;  // no FAT32, /PKG e /pkg são a mesma pasta
+        for(const PacoteLocal &o : r) repetido = repetido || Minusculas(o.caminho) == Minusculas(q.caminho);
+        if(!repetido) r.push_back(q);
+    }
+    return r;
+}
+
 void TarefaDisco() {
+    u64 livreEm = 0;
     for(;;) {
+        if(!livreEm || Milis() - livreEm > 10000) { livreEm = Milis(); g_livre = EspacoLivre(); }
+        if(g_procurar) {
+            g_procurando = true;
+            g_procurar = false;
+            std::vector<PacoteLocal> l = ProcurarPacotes();
+            Guarda g(*g_t);
+            g_pacotes.swap(l);
+            g_procurando = false;
+        }
         if(g_salvar) SalvarFila();
         if(g_sobras) LimparSobras();
         std::string apagar;
         { Guarda g(*g_t); for(const Remocao &r : g_remover) if(!r.feita) { apagar = r.caminho; break; } }
         if(!apagar.empty()) {
-            const bool ok = ComecaCom(apagar, "/dev_hdd0/game/") && ApagarTudo(apagar);
+            const bool ok = ApagarTudo(apagar);
             { Guarda g(*g_t); for(Remocao &r : g_remover) if(r.caminho == apagar) { r.feita = true; r.ok = ok; } }
-            g_varrer = true;
+            g_varrer = g_procurar = true;
         }
         if(g_varrer) {
             g_varrendo = true;
             g_varrer = false;
             const u64 t0 = Milis();
             std::vector<Jogo> l = VarrerBiblioteca();
+            if(!g_baseLida) { if(!LerArquivo(Local("jogos.tsv"), g_base, 4 << 20)) g_base.clear(); g_baseLida = true; }
+            for(Jogo &j : l) {
+                const std::string s = SistemaDoTipo(j.tipo);
+                j.nota = NotaDe(TabelaDasNotas(), j.id, s == "APP" ? "" : s, j.nome);
+                Ficha f;  // o nome do arquivo pode não ser o do jogo; o da base é
+                if(!j.nota && s != "APP" && FichaDoCodigo(j.id, f)) j.nota = NotaDe(TabelaDasNotas(), j.id, s, f.nome);
+            }
             Registrar("biblioteca: %d itens em %d ms", int(l.size()), int(Milis() - t0));
             {
                 Guarda g(*g_t);
@@ -236,7 +520,6 @@ void TarefaDisco() {
             g_trofeus.swap(c);
             g_trofeusNovos = true;
         }
-        if(!g_baseLida) { if(!LerArquivo(Local("jogos.tsv"), g_base, 4 << 20)) g_base.clear(); g_baseLida = true; }
         Dormir(30);
     }
 }
@@ -247,12 +530,13 @@ void TarefaLoja() {
         bool pedida = false;
         { Guarda g(*g_t); pedida = g_paginaPedida; if(pedida) { p = g_pagina; g_paginaPedida = false; } }
         if(pedida) {
-            const int id = p.id;
+            int id = p.id;
+            // Se já pediram outra, esta é descartada.
+            const auto publicar = [&]() { Guarda g(*g_t); if(g_pagina.id == id) { p.id = ++id; DarNotas(p.itens); g_pagina = p; } };
             const u64 t0 = Milis();
-            try { LerPagina(p); } catch(const std::bad_alloc &) { p.itens.clear(); p.estado = ListaErro; p.erro = "A lista é grande demais para o PS3."; }
-            Registrar("loja \"%s\": %d itens em %d ms%s%s", p.titulo.c_str(), int(p.itens.size()), int(Milis() - t0), p.erro.empty() ? "" : ", ", p.erro.c_str());
-            Guarda g(*g_t);
-            if(g_pagina.id == id) { p.id = g_pagina.id + 1; g_pagina = p; }  // se já pediram outra, esta é descartada
+            try { LerPagina(p, publicar); } catch(const std::bad_alloc &) { p.itens.clear(); p.estado = ListaErro; p.erro = "A lista é grande demais para o PS3."; }
+            Registrar("loja \"%s\": %d itens em %d ms%s%s", p.titulo.c_str(), int(p.itens.size()), int(Milis() - t0), p.guardada ? ", lista guardada" : p.erro.empty() ? "" : ", ", p.erro.c_str());
+            publicar();
         }
         Dormir(30);
     }
@@ -264,6 +548,8 @@ void CarregarConfig() {
     Json j;
     Config c;
     if(LerGravado(Local("usos.json"), s)) LerUsos(s, g_usos);
+    if(!LerArquivo(Local("lojas.json"), s)) s.clear();
+    if(!LerLojas(s, g_fabrica, e)) { g_inclusao.pronta = true; g_inclusao.erro = e; Registrar("lojas.json: %s", e.c_str()); }  // alguém o mudou por FTP e errou
     // As sessões que o módulo residente anotou desde a última vez.
     const std::string sessoes = RecolherSessoes();
     if(!sessoes.empty() && (!SomarSessoes(sessoes, g_usos) || SalvarUsos())) EsquecerSessoes();
@@ -275,15 +561,38 @@ void CarregarConfig() {
         c.contarHoras = j["contar_horas"].Log(true);
         c.telaInicial = j["tela_inicial"].Log();
         c.perguntouInicio = j["perguntou_inicio"].Log();
+        c.voltar = j["voltar"].Log(true);
+        c.instalarPeloPs3 = j["instalar_pelo_ps3"].Log();
+        c.mostrarFps = j["mostrar_fps"].Log();
+        c.telaLenta = j["tela_lenta"].Log();
+        c.resolucao = int(j["resolucao"].Num() % 3);
+        c.ventoinha = int(j["ventoinha"].Num() % 3);
+        if(j["alvo"].Num()) c.alvo = int(j["alvo"].Num() % 100);
+        if(j["fixa"].Num()) c.fixa = int(j["fixa"].Num() % 100);
+        c.musica = j["musica"].Str("*");
+        c.sons = j["sons"].Str("*");
         for(const Json &x : j["lojas"].Itens()) {
             Loja l;
             l.nome = x["nome"].Str(); l.endereco = x["endereco"].Str(); l.ativa = x["ativa"].Log(true);
-            if(!l.endereco.empty()) c.lojas.push_back(l);
+            if(l.endereco.empty()) continue;
+            const LojaDeArquivo *f = DoPacote(l.endereco);
+            l.jogos = x["jogos"].Log(f && f->jogos);
+            c.lojas.push_back(l);
         }
-    } else {
+        for(const Json &x : j["lojas_vistas"].Itens()) c.lojasVistas.push_back(x.Str());
+        // Antes, só a quantidade era gravada; na 1.0.0, nem ela: havia uma loja.
+        if(!j["lojas_vistas"].EhLista()) for(std::size_t i = 0; i < g_fabrica.size() && (i == 0 || i < std::size_t(j["lojas_de_fabrica"].Num())); ++i) c.lojasVistas.push_back(g_fabrica[i].endereco);
+    }
+    // Cada loja que vem no pacote entra uma vez só: quem a tirar da lista não a recebe de novo.
+    for(const LojaDeArquivo &f : g_fabrica) {
+        if(std::find(c.lojasVistas.begin(), c.lojasVistas.end(), f.endereco) != c.lojasVistas.end()) continue;
+        c.lojasVistas.push_back(f.endereco);
         Loja l;
-        l.nome = "Homebrews essenciais";
-        l.endereco = Local("homebrews.json");
+        l.nome = f.nome;
+        l.endereco = EnderecoNoConsole(f.endereco);
+        l.ativa = f.ativa;
+        l.jogos = f.jogos;
+        if(std::any_of(c.lojas.begin(), c.lojas.end(), [&l](const Loja &x) { return x.endereco == l.endereco; })) continue;  // a pessoa já tinha cadastrado
         c.lojas.push_back(l);
     }
     g_config = c;
@@ -298,9 +607,22 @@ void SalvarConfig() {
     j.Por("contar_horas", Json::DeLogico(g_config.contarHoras));
     j.Por("tela_inicial", Json::DeLogico(g_config.telaInicial));
     j.Por("perguntou_inicio", Json::DeLogico(g_config.perguntouInicio));
+    j.Por("voltar", Json::DeLogico(g_config.voltar));
+    j.Por("instalar_pelo_ps3", Json::DeLogico(g_config.instalarPeloPs3));
+    j.Por("mostrar_fps", Json::DeLogico(g_config.mostrarFps));
+    Json vistas = Json::NovaLista();
+    for(const std::string &x : g_config.lojasVistas) vistas.Juntar(x);
+    j.Por("lojas_vistas", vistas);
+    j.Por("tela_lenta", Json::DeLogico(g_config.telaLenta));
+    j.Por("resolucao", Json::DeNumero(g_config.resolucao));
+    j.Por("ventoinha", Json::DeNumero(g_config.ventoinha));
+    j.Por("alvo", Json::DeNumero(g_config.alvo));
+    j.Por("fixa", Json::DeNumero(g_config.fixa));
+    j.Por("musica", g_config.musica);
+    j.Por("sons", g_config.sons);
     for(const Loja &x : g_config.lojas) {
         Json o = Json::NovoObjeto();
-        o.Por("nome", x.nome); o.Por("endereco", x.endereco); o.Por("ativa", Json::DeLogico(x.ativa));
+        o.Por("nome", x.nome); o.Por("endereco", x.endereco); o.Por("ativa", Json::DeLogico(x.ativa)); o.Por("jogos", Json::DeLogico(x.jogos));
         l.Juntar(o);
     }
     j.Por("lojas", l);
@@ -345,6 +667,147 @@ bool MudarInicio(bool liga) {
     return ok;
 }
 
+void PedirMedidas() {
+    if(g_medindo || Modulo() != ModuloAtivo) return;
+    g_medindo = true;
+    CriarTarefa("medidas", []() {
+        Medidas m;
+        const bool ok = Medir(m);
+        { Guarda g(*g_t); if(ok) { g_medidas = m; g_mediu = true; } }
+        g_medindo = false;
+    });
+}
+bool MedidasAtuais(Medidas &m) { Guarda g(*g_t); m = g_medidas; return g_mediu; }
+
+// --- Configurações do PS3 ---
+namespace {
+struct Recadinho { std::string texto; bool erro; };
+EstadoDoPs3 g_ps3;
+int g_ps3Vista = 0;
+std::vector<std::function<void()> > g_ordens;
+std::vector<Recadinho> g_recados;
+volatile bool g_ps3Ocupado = false, g_ps3Vivo = false;
+
+void AvisarDoPs3(const std::string &t, bool erro = false) { Guarda g(*g_t); const Recadinho r = {t, erro}; g_recados.push_back(r); }
+void TarefaPs3() {
+    for(;;) {
+        std::function<void()> f;
+        { Guarda g(*g_t); g_ps3Ocupado = !g_ordens.empty(); if(g_ps3Ocupado) { f = g_ordens.front(); g_ordens.erase(g_ordens.begin()); } }
+        if(f) f(); else Dormir(50);
+    }
+}
+void Ordenar(std::function<void()> f) {
+    Guarda g(*g_t);
+    if(!g_ps3Vivo) { g_ps3Vivo = true; CriarTarefa("ps3", TarefaPs3); }
+    g_ps3Ocupado = true;
+    g_ordens.push_back(f);
+}
+bool Conversar(const std::string &linhas, int segundos, Opcoes &o) {
+    std::vector<RedeSemFio> redes;
+    const bool ok = ConversarComMenu(linhas, segundos, o, redes);
+    Guarda g(*g_t);
+    ++g_ps3.versao;
+    g_ps3.falhou = !ok;
+    if(!ok) return false;
+    for(const auto &x : o) if(x.first[0] != '=') g_ps3.valores[x.first] = x.second;
+    if(o.count("!procurar") || linhas == "!procurar\n") { g_ps3.redes = redes; g_ps3.procurou = true; }
+    return true;
+}
+// O estado 3 é "com endereço". O roteador pode demorar para dar um.
+bool EsperarConexao() {
+    for(int i = 0; i < 20; ++i) {
+        Opcoes o;
+        if(Conversar("!rede\n", 3, o) && ValorDe(o, "!rede")[0] == '3') return true;
+        Dormir(1000);
+    }
+    return false;
+}
+bool InternetResponde() {
+    std::string corpo, fim, erro;
+    return Buscar("http://fus01.ps3.update.playstation.net/update/ps3/list/us/ps3-updatelist.txt", corpo, fim, erro, 64 * 1024) && !VersaoNaLista(corpo).empty();
+}
+}
+
+bool PegarDoPs3(EstadoDoPs3 &e) {
+    Guarda g(*g_t);
+    if(g_ps3Vista == g_ps3.versao) return false;
+    g_ps3Vista = g_ps3.versao;
+    e = g_ps3;
+    return true;
+}
+bool OcupadoComPs3() { return g_ps3Ocupado; }
+bool AvisoDoPs3(std::string &t, bool &erro) {
+    Guarda g(*g_t);
+    if(g_recados.empty()) return false;
+    t = g_recados[0].texto; erro = g_recados[0].erro;
+    g_recados.erase(g_recados.begin());
+    return true;
+}
+void LerDoPs3(int pagina) {
+    if(Modulo() != ModuloAtivo) return;
+    Ordenar([pagina]() { Opcoes o; Conversar(PedidoDaPagina(pagina) + (pagina == PagRede ? "!rede\n" : ""), 4, o); });
+}
+void GravarNoPs3(const std::vector<std::string> &linhas, const std::string &feito, bool religar, const std::string &senha) {
+    if(linhas.empty()) return;
+    Ordenar([linhas, feito, religar, senha]() {
+        std::string p = senha.empty() ? "" : "!senha\t" + senha + "\n";
+        for(const std::string &l : linhas) p += l + "\n";
+        for(const std::string &l : linhas) p += "?" + l.substr(0, l.find('\t')) + "\n";
+        Opcoes o;
+        if(!Conversar(p, 5, o)) { AvisarDoPs3("O menu do PS3 não respondeu. Nada foi mudado", true); return; }
+        if(ValorDe(o, "=!senha") == "erro") { AvisarDoPs3("Senha errada", true); return; }
+        if(Recusou(o)) { AvisarDoPs3("O PS3 não aceitou essa mudança", true); return; }
+        if(!religar) { if(!feito.empty()) AvisarDoPs3(feito); return; }
+        if(ValorDe(o, "net/enable") == "0") { Opcoes r; Conversar("!desligar\n!rede\n", 10, r); AvisarDoPs3(feito); return; }
+        AvisarDoPs3("Conectando");
+        Opcoes r;
+        if(!Conversar("!ligar\n", 25, r) || ValorDe(r, "!ligar") != "1") { AvisarDoPs3("Gravado. Vale quando o console reiniciar"); return; }
+        if(EsperarConexao()) AvisarDoPs3(feito); else AvisarDoPs3("Não conectou. Confira a senha e o roteador", true);
+    });
+}
+void PedirRedes() {
+    { Guarda g(*g_t); g_ps3.procurou = false; ++g_ps3.versao; }
+    Ordenar([]() { Opcoes o; if(!Conversar("!procurar\n", 25, o)) AvisarDoPs3("Não consegui procurar redes", true); });
+}
+void TestarInternet() {
+    AvisarDoPs3("Testando a conexão");
+    Ordenar([]() {
+        Opcoes o;
+        const bool rede = Conversar("!rede\n", 3, o) && ValorDe(o, "!rede")[0] == '3';
+        if(InternetResponde()) AvisarDoPs3("A internet está funcionando");
+        else AvisarDoPs3(rede ? "O console está na rede, mas a internet não responde" : "O console não está conectado à rede", true);
+    });
+}
+void PedirFirmware() {
+    { Guarda g(*g_t); g_ps3.oficial = g_ps3.pendrive = ""; ++g_ps3.versao; }
+    Ordenar([]() {
+        const std::string u = FirmwareNoPendrive();
+        { Guarda g(*g_t); g_ps3.pendrive = u.empty() ? "?" : u; ++g_ps3.versao; }
+        std::string corpo, fim, erro;
+        if(!Buscar("http://fus01.ps3.update.playstation.net/update/ps3/list/us/ps3-updatelist.txt", corpo, fim, erro, 64 * 1024)) corpo.clear();
+        const std::string v = VersaoNaLista(corpo);
+        Guarda g(*g_t);
+        g_ps3.oficial = v.empty() ? "?" : v;
+        ++g_ps3.versao;
+    });
+}
+
+void PedirPacotes() { g_procurar = true; }
+bool ProcurandoPacotes() { return g_procurar || g_procurando; }
+std::vector<PacoteLocal> Pacotes() { Guarda g(*g_t); return g_pacotes; }
+bool InstalarPacote(const PacoteLocal &p, std::string &erro) {
+    ItemLoja it;
+    it.nome = p.nome;
+    it.url = p.caminho;
+    it.arquivo = p.caminho.substr(p.caminho.rfind('/') + 1);
+    it.titulo_id = p.codigo;
+    it.tamanho = p.tamanho;
+    return Enfileirar(it, erro);
+}
+void ApagarPacote(const PacoteLocal &p) { Guarda g(*g_t); const Remocao r = {p.caminho, p.nome, false, false}; g_remover.push_back(r); }
+
+u64 LivreNoDisco() { return g_livre; }
+
 void AbrirPagina(const std::string &titulo, const std::string &endereco) {
     Guarda g(*g_t);
     const int id = g_pagina.id + 1;
@@ -360,6 +823,48 @@ bool PaginaMudou(Pagina &p) {
     if(g_pagina.id == g_paginaVista) return false;
     g_paginaVista = g_pagina.id;
     p = g_pagina;
+    return true;
+}
+
+void PedirAcervo() {
+    std::string de = "\n";
+    std::vector<std::string> enderecos;
+    for(const Loja &l : g_config.lojas) if(l.ativa && l.jogos) { de += l.endereco + "\n"; enderecos.push_back(l.endereco); }
+    {
+        Guarda g(*g_t);
+        if(de == g_acervoDe) return;
+        g_acervoDe = de;
+        g_acervoEstado = EstadoDoAcervo();
+        g_acervoEstado.atualizando = true;
+        ++g_acervoId;
+    }
+    CriarTarefa("acervo", [de, enderecos]() { LerAcervo(de, enderecos); });
+}
+void IncluirLojasDeArquivo() { CriarTarefa("lojas", ProcurarLojas); }
+bool LojasIncluidas(std::string &titulo, std::string &texto) {
+    Inclusao r;
+    { Guarda g(*g_t); if(!g_inclusao.pronta) return false; r = g_inclusao; g_inclusao = Inclusao(); }
+    int novas = 0;
+    for(const Loja &l : r.lojas) {
+        if(std::any_of(g_config.lojas.begin(), g_config.lojas.end(), [&l](const Loja &x) { return x.endereco == l.endereco; })) continue;
+        g_config.lojas.push_back(l);
+        ++novas;
+    }
+    if(novas) SalvarConfig();
+    char t[96];
+    const int ja = int(r.lojas.size()) - novas;
+    snprintf(t, sizeof t, novas == 1 ? "%d loja incluída" : "%d lojas incluídas", novas);
+    titulo = r.lojas.empty() ? "Não incluí nenhuma loja" : novas ? t : "Nenhuma loja nova";
+    snprintf(t, sizeof t, ja == 1 ? "%d já estava na lista. " : "%d já estavam na lista. ", ja);
+    texto = (ja ? t : "") + r.erro;
+    return true;
+}
+bool AcervoMudou(std::vector<ItemLoja> &s, EstadoDoAcervo &e) {
+    Guarda g(*g_t);
+    if(g_acervoVisto == g_acervoId) return false;
+    g_acervoVisto = g_acervoId;
+    s = g_acervo;
+    e = g_acervoEstado;
     return true;
 }
 
@@ -431,10 +936,13 @@ void IniciarServicos() {
     CarregarFila();
     g_sobras = true;
     PedirVarredura();
+    PedirPacotes();
     CriarTarefa("modulo", []() {
         if(!g_config.contarHoras && !g_config.telaInicial) return;
         Dormir(3000);  // com a tela já no ar: se a carga travar o console, dá para ver que foi ela
         LigarModulo();
+        MudarVolta(g_config.voltar);
+        if(g_config.ventoinha) MudarVentoinha(g_config.ventoinha, g_config.alvo, g_config.fixa);
         std::string e;
         // Reinstalar o HEN apaga a lista de início; a escolha da pessoa continua valendo.
         if(g_config.telaInicial && Modulo() == ModuloAtivo && !ListaDeInicioEmDia() && !MudarTelaInicial(true, e)) Registrar("tela inicial: %s", e.c_str());

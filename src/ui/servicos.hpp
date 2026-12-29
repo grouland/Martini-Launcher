@@ -5,20 +5,30 @@
 #include "../core/base.hpp"
 #include "../core/biblioteca.hpp"
 #include "../core/catalogo.hpp"
+#include "../core/opcoes.hpp"
 #include "../core/trofeus.hpp"
+#include "../ps3/console.hpp"
 #include "../ps3/sistema.hpp"
 
 namespace martini {
 
-struct Loja { Loja() : ativa(true) {} std::string nome, endereco; bool ativa; };
+struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Portados
 struct Config {
-    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), telaInicial(false), perguntouInicio(false) {}
+    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), telaInicial(false), perguntouInicio(false), voltar(true), instalarPeloPs3(false), mostrarFps(false), telaLenta(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
     bool discoDireto;  // false: monta o disco e deixa abrir pelo menu do PS3
     bool apagarPkg;
     bool atualizarSozinho, versoesBeta;  // do próprio Martini
     bool contarHoras;      // módulo residente na memória
-    bool telaInicial, perguntouInicio;  // abrir com o HEN e voltar ao fim de cada jogo
+    bool telaInicial, perguntouInicio;  // abrir com o HEN
+    bool voltar;           // voltar ao Martini quando um jogo aberto por ele termina
+    bool instalarPeloPs3;  // PKG do console pelo instalador do PS3, e não pelo do Martini
+    bool mostrarFps;
+    bool telaLenta;        // em 1080p a tela não chegou a 60 quadros por segundo: a automática abre em 720p
+    int resolucao;         // ResolucaoAutomatica, Resolucao720 ou ResolucaoDoConsole (video.hpp)
+    int ventoinha, alvo, fixa;  // ModoVentoinha, °C e %
+    std::string musica, sons;  // códigos de sons/lista.tsv; "" desligado, "*" o padrão
     std::vector<Loja> lojas;
+    std::vector<std::string> lojasVistas;  // endereços do lojas.json do pacote que já entraram: quem tirou uma não a recebe de novo
 };
 extern Config g_config;
 extern Usos g_usos;
@@ -37,12 +47,60 @@ bool FichaDoCodigo(const std::string &id, Ficha &f);  // false também enquanto 
 // --- Módulo residente ---
 void MudarContagem(bool liga);  // carrega ou tira o módulo, em segundo plano
 bool MudarInicio(bool liga);    // grava a escolha e avisa na tela o que aconteceu
+void PedirMedidas();            // temperatura, ventoinha e relógio, em segundo plano
+bool MedidasAtuais(Medidas &m); // a última leitura; false: ainda não houve
+
+// --- Configurações do PS3: cada pedido entra numa fila e roda em segundo plano ---
+struct EstadoDoPs3 {
+    EstadoDoPs3() : procurou(false), falhou(false), versao(0) {}
+    Opcoes valores;                  // tudo o que já foi lido
+    std::vector<RedeSemFio> redes;   // da última procura
+    bool procurou;                   // terminou uma procura de redes desde o último PedirRedes
+    bool falhou;                     // o módulo não respondeu ao último pedido
+    std::string oficial, pendrive;   // versões de firmware; "" enquanto não procurou, "?" se não achou
+    int versao;
+};
+bool PegarDoPs3(EstadoDoPs3 &e);     // copia só quando há novidade
+bool OcupadoComPs3();
+void LerDoPs3(int pagina);
+// Grava, relê e avisa com |feito|. |religar| refaz a conexão de rede. |senha|: a do controle dos pais.
+void GravarNoPs3(const std::vector<std::string> &linhas, const std::string &feito, bool religar = false, const std::string &senha = "");
+void PedirRedes();
+void TestarInternet();
+void PedirFirmware();
+bool AvisoDoPs3(std::string &texto, bool &erro);  // um por vez, para a tela mostrar
+
+// --- Pacotes que já estão no console ou num pendrive ---
+struct PacoteLocal { std::string caminho, nome, codigo; u64 tamanho; bool tema; };
+void PedirPacotes();
+bool ProcurandoPacotes();
+std::vector<PacoteLocal> Pacotes();
+bool InstalarPacote(const PacoteLocal &p, std::string &erro);  // pela fila, com o instalador do Martini
+void ApagarPacote(const PacoteLocal &p);
+
+u64 LivreNoDisco();  // o valor da última consulta, feita em segundo plano
 
 // --- Lojas ---
 enum EstadoLista { ListaVazia, ListaCarregando, ListaPronta, ListaErro };
-struct Pagina { Pagina() : estado(ListaVazia), id(0) {} EstadoLista estado; int id; std::string titulo, endereco, erro; std::vector<ItemLoja> itens; };
+struct Pagina {
+    Pagina() : estado(ListaVazia), id(0), atualizando(false), guardada(false) {}
+    EstadoLista estado;
+    int id;
+    bool atualizando;  // mostra a lista guardada enquanto busca a nova
+    bool guardada;     // não deu para buscar: é a última que veio, ou a do pacote
+    std::string titulo, endereco, erro; std::vector<ItemLoja> itens;
+};
 void AbrirPagina(const std::string &titulo, const std::string &endereco);  // também aceita um arquivo do console
 bool PaginaMudou(Pagina &p);  // copia só quando há novidade
+
+// Procura um lojas.json na raiz de um pendrive ou do disco, em segundo plano. LojasIncluidas conta o resultado, uma vez.
+void IncluirLojasDeArquivo();
+bool LojasIncluidas(std::string &titulo, std::string &texto);
+
+// Os jogos das lojas ligadas que têm a marca |jogos|, para as telas Jogos e Portados.
+struct EstadoDoAcervo { EstadoDoAcervo() : atualizando(false), guardado(false) {} bool atualizando, guardado; };
+void PedirAcervo();  // pode ser chamada a cada quadro: só lê de novo quando muda quais lojas estão ligadas
+bool AcervoMudou(std::vector<ItemLoja> &saida, EstadoDoAcervo &e);  // copia só quando há novidade
 
 // --- Fila ---
 enum EstadoItem { NaFila, Baixando, Instalando, Concluido, Falhou, Cancelado };

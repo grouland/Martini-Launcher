@@ -1,0 +1,3 @@
+# Um endereço por linha.
+https://github.com/ryanradder11/CELL-8/releases/download/v1.2.0/Cell-8.pkg
+https://github.com/Sessim/movebeat-ps3/releases/download/v0.2.1/movebeat.pkg

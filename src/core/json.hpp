@@ -30,6 +30,7 @@ public:
     const Json &operator[](const char *chave) const;
     std::string Str(const std::string &padrao = "") const { return tipo_ == Texto ? txt_ : padrao; }
     std::uint64_t Num(std::uint64_t padrao = 0) const;  // aceita número em texto
+    double Real() const { return tipo_ == Numero ? num_ : 0; }
     bool Log(bool padrao = false) const { return tipo_ == Logico ? num_ != 0 : padrao; }
     const std::vector<Json> &Itens() const { return lista_; }
     const std::vector<std::pair<std::string, Json> > &Campos() const { return campos_; }

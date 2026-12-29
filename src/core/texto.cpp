@@ -46,6 +46,7 @@ std::string TamanhoLegivel(std::uint64_t b) {
     return t;
 }
 
+std::string Numeral(unsigned long n) { char t[24]; snprintf(t, sizeof t, "%lu", n); return t; }
 std::string DuracaoLegivel(std::uint32_t s) {
     char t[40];
     if(s < 60) snprintf(t, sizeof t, "%u s", (unsigned)s);

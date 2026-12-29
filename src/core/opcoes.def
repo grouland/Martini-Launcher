@@ -1,0 +1,150 @@
+/* As opções do PS3 que o Martini mostra e o módulo aceita gravar. Uma tabela só, lida pelo C++ (core/opcoes.cpp) e pelo C
+ * (residente.c), para as duas pontas nunca discordarem.
+ *
+ * CUIDADO: um valor que o PS3 não conhece faz o menu declarar "configurações corrompidas" e restaurar tudo de fábrica (visto
+ * no 4.92). Só entra aqui valor cujo rótulo foi visto no menu do PS3.
+ *
+ * OPCAO(página, chave, tipo, limite, rótulo, explicação, "valor=nome|...")
+ *   OpLista: um bit por valor aceito (0 a 31)    OpAte: de 0 ao limite       OpTexto: até |limite| bytes
+ *   OpIdioma: código de |limite| letras          OpPais: duas letras         OpSenha: quatro algarismos
+ *   OpModo: resoluções da TV                     OpFreq: frequências de som
+ * Rótulo vazio: a tela trata a opção por conta própria. */
+#ifdef OPCAO
+#define SIM_NAO "0=Desligado|1=Ligado"
+
+/* Rede */
+OPCAO(PagRede, "net/enable", OpLista, 3, "", "", "")
+OPCAO(PagRede, "net/device", OpLista, 3, "", "", "")
+OPCAO(PagRede, "net/ssid", OpTexto, 32, "", "", "")
+OPCAO(PagRede, "net/authProto", OpLista, 0xEF, "", "", "")
+OPCAO(PagRede, "net/wepKey", OpTexto, 26, "", "", "")
+OPCAO(PagRede, "net/wpaKey", OpTexto, 64, "", "", "")
+OPCAO(PagRede, "net/howToSetupIp", OpLista, 3, "", "", "")
+OPCAO(PagRede, "net/ipAddress", OpTexto, 15, "", "", "")
+OPCAO(PagRede, "net/netmask", OpTexto, 15, "", "", "")
+OPCAO(PagRede, "net/defaultRoute", OpTexto, 15, "", "", "")
+OPCAO(PagRede, "net/dnsFlag", OpLista, 3, "", "", "")
+OPCAO(PagRede, "net/primaryDns", OpTexto, 15, "", "", "")
+OPCAO(PagRede, "net/secondaryDns", OpTexto, 15, "", "", "")
+OPCAO(PagRede, "net/httpProxyFlag", OpLista, 3, "", "", "")
+OPCAO(PagRede, "net/httpProxyServer", OpTexto, 128, "", "", "")
+OPCAO(PagRede, "net/httpProxyPort", OpAte, 65535, "", "", "")
+OPCAO(PagRede, "net/upnpFlag", OpLista, 3, "UPnP", "Deixa o roteador abrir as portas que os jogos pedem.", SIM_NAO)
+OPCAO(PagRede, "dlna/dlnaFlag", OpLista, 3, "Servidores de mídia", "Mostra no PS3 os vídeos e músicas de um computador da casa.", SIM_NAO)
+OPCAO(PagRede, "premo/remoteBoot", OpLista, 3, "Início remoto", "Um PSP ou PS Vita registrado pode ligar o console.", SIM_NAO)
+
+/* Vídeo: a resolução e as duas opções de cor têm tela própria */
+OPCAO(PagVideo, "display/0/port", OpLista, 2, "", "", "")
+OPCAO(PagVideo, "display/0/type", OpLista, 2, "", "", "")
+OPCAO(PagVideo, "display/0/setting", OpLista, 3, "", "", "")
+OPCAO(PagVideo, "display/0/modeid", OpModo, 0, "", "", "")
+OPCAO(PagVideo, "display/rgbOutputRange", OpLista, 3, "RGB em gama completa", "Para monitor. Numa TV, pode apagar os detalhes escuros.", "0=Limitada|1=Completa")
+OPCAO(PagVideo, "display/yuvSuperWhite", OpLista, 3, "Super-branco", "Mais claro e mais cor, se a TV aceitar.", SIM_NAO)
+OPCAO(PagVideo, "display/deepColor", OpLista, 3, "Deep Color", "Desligue se as cores saírem erradas.", "0=Automático|1=Desligado")
+OPCAO(PagVideo, "display/screenSaver/startTime", OpLista, 0x40100421, "Descanso de tela", "No menu do PS3 e nos jogos.", "0=Desligado|5=Após 5 minutos|10=Após 10 minutos|20=Após 20 minutos|30=Após 30 minutos")
+
+/* Som: a saída é uma escolha só na tela */
+OPCAO(PagSom, "sound/0/port", OpLista, 0x112, "", "", "")
+OPCAO(PagSom, "sound/0/setting", OpLista, 3, "", "", "")
+OPCAO(PagSom, "sound/0/aac", OpLista, 3, "", "", "")
+OPCAO(PagSom, "sound/0/dolbyDigital", OpLista, 3, "", "", "")
+OPCAO(PagSom, "sound/0/dts", OpLista, 3, "", "", "")
+OPCAO(PagSom, "sound/0/fs/2ch", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/6ch", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/8ch", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/dolbyTrueHd", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/dolbyDigitalPlus", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/dtsHdHr", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/fs/dtsHdMa", OpFreq, 0, "", "", "")
+OPCAO(PagSom, "sound/0/multiout", OpLista, 3, "Várias saídas ao mesmo tempo", "Os outros conectores tocam em 2 canais.", SIM_NAO)
+OPCAO(PagSom, "system/soundEffect", OpLista, 3, "Som das teclas no menu do PS3", "", SIM_NAO)
+
+/* Filmes: cada idioma vale para BD, DVD e arquivos do disco */
+OPCAO(PagFilmes, "bddvd/bdMenuLanguage", OpIdioma, 3, "", "", "")
+OPCAO(PagFilmes, "bddvd/dvdMenuLanguage", OpIdioma, 2, "", "", "")
+OPCAO(PagFilmes, "bddvd/bdSoundLanguage", OpIdioma, 3, "", "", "")
+OPCAO(PagFilmes, "bddvd/dvdSoundLanguage", OpIdioma, 2, "", "", "")
+OPCAO(PagFilmes, "video/hddSoundLanguage", OpIdioma, 3, "", "", "")
+OPCAO(PagFilmes, "bddvd/bdCaptionLanguage", OpIdioma, 3, "", "", "")
+OPCAO(PagFilmes, "bddvd/dvdCaptionLanguage", OpIdioma, 2, "", "", "")
+OPCAO(PagFilmes, "video/hddCaptionLanguage", OpIdioma, 3, "", "", "")
+OPCAO(PagFilmes, "bddvd/dvdUpConvert", OpLista, 15, "Ampliar BD e DVD para a TV", "", "0=Desligado|1=Tamanho duplo|2=Normal|3=Tela cheia")
+OPCAO(PagFilmes, "bddvd/dvdWideScreen", OpLista, 5, "DVD largo em TV 4:3", "", "0=Cortar os lados|2=Faixas pretas")
+OPCAO(PagFilmes, "bddvd/videoFormat/hdmi/1080_24p", OpLista, 7, "Cinema a 24 quadros", "Movimento como no cinema, em TVs que aceitam 1080p a 24 Hz.", "0=Desligado|1=Automático|2=Ligado")
+OPCAO(PagFilmes, "bddvd/videoFormat/hdmi/colorSpace", OpLista, 5, "Cor de BD e DVD no HDMI", "", "0=Automático|2=Y Pb/Cb Pr/Cr")
+OPCAO(PagFilmes, "bddvd/cinemaConversion", OpLista, 3, "Conversão de cinema", "Para filmes gravados em imagem entrelaçada.", "0=Automático|1=Vídeo")
+OPCAO(PagFilmes, "video/hd50HzOutput", OpLista, 3, "Vídeos em 50 Hz", "Para arquivos gravados no padrão europeu.", "0=Automático|1=50 Hz")
+OPCAO(PagFilmes, "bddvd/drc", OpLista, 7, "Realçar diálogos", "Facilita ouvir as falas em volume baixo.", "0=Desligado|1=Automático|2=Ligado")
+OPCAO(PagFilmes, "bddvd/soundFormat/hdmi", OpLista, 3, "Som de BD e DVD no HDMI", "Bitstream entrega Dolby e DTS para o receptor decodificar.", "0=PCM linear|1=Bitstream")
+OPCAO(PagFilmes, "bddvd/soundFormat/spdif", OpLista, 7, "Som de BD no cabo óptico", "No modo direto, partes do som podem não tocar.", "0=PCM linear|1=Bitstream direto|2=Bitstream misto")
+OPCAO(PagFilmes, "bddvd/networkConnect", OpLista, 3, "Discos na internet", "Alguns BDs baixam extras.", "0=Perguntar|1=Permitir")
+OPCAO(PagFilmes, "video/sequentialPlay", OpLista, 3, "Tocar vídeos em sequência", "", SIM_NAO)
+
+/* Música: a importação junta formato e qualidade numa escolha */
+OPCAO(PagMusica, "music/codec", OpLista, 3, "", "", "")
+OPCAO(PagMusica, "music/bitRateAac", OpAte, 6, "", "", "")
+OPCAO(PagMusica, "music/bitRateMp3", OpAte, 6, "", "", "")
+OPCAO(PagMusica, "music/crossFadePlay", OpAte, 10, "Emendar as faixas", "Uma música some enquanto a outra entra.", "0=Desligado|1=1 segundo|2=2 segundos|3=3 segundos|4=4 segundos|5=5 segundos|6=6 segundos|7=7 segundos|8=8 segundos|9=9 segundos|10=10 segundos")
+OPCAO(PagMusica, "music/dynamicNormalizer", OpLista, 3, "Igualar o volume das faixas", "", SIM_NAO)
+OPCAO(PagMusica, "music/cdOutputFs", OpLista, 0x14, "Frequência de saída", "", "2=44,1/88,2/176,4 kHz|4=48 kHz")
+OPCAO(PagMusica, "music/bitmappingSetting", OpLista, 7, "Processamento de som", "Ajuste fino, ao seu gosto.", "0=Desligado|1=Tipo 1|2=Tipo 2")
+
+/* Jogos de PS1 e PS2 */
+OPCAO(PagJogos, "game/emuUpConvert", OpLista, 7, "Ampliar jogos de PS1 e PS2", "Desligue se a tela ficar em branco ao abrir um deles.", "0=Desligado|1=Normal|2=Tela cheia")
+OPCAO(PagJogos, "game/emuSmoothing", OpLista, 3, "Suavizar jogos de PS1 e PS2", "Disfarça os serrilhados da imagem.", SIM_NAO)
+
+/* Sistema */
+OPCAO(PagSistema, "system/language", OpAte, 19, "Idioma do PS3", "Do menu e dos jogos. Vale depois de reiniciar.", "17=Português (Brasil)|6=Português (Portugal)|1=Inglês (EUA)|18=Inglês (Reino Unido)|2=Espanhol|3=Francês|4=Italiano|0=Alemão|5=Holandês|13=Sueco|14=Dinamarquês|15=Norueguês|12=Finlandês|16=Polonês|7=Russo|19=Turco|8=Japonês|9=Coreano|10=Chinês tradicional|11=Chinês simplificado")
+OPCAO(PagSistema, "system/nickname", OpTexto, 60, "", "", "")
+OPCAO(PagSistema, "system/hdmiControl", OpLista, 3, "Controle pela TV", "TV e console ligam, desligam e se comandam pelo HDMI.", SIM_NAO)
+OPCAO(PagSistema, "system/notification", OpLista, 3, "Avisos de amigos e mensagens", "", "0=Não mostrar|1=Mostrar")
+OPCAO(PagSistema, "system/notificationTrophy", OpLista, 3, "Avisos de troféus", "", "0=Não mostrar|1=Mostrar")
+OPCAO(PagSistema, "system/discBootFirst", OpLista, 3, "Abrir o disco ao colocar", "", SIM_NAO)
+OPCAO(PagSistema, "avc/initialCameraMode", OpLista, 3, "Conversa por vídeo", "O que a outra pessoa vê ao começar.", "0=Enviar vídeo|1=Enviar avatar")
+
+/* Data e hora */
+OPCAO(PagData, "dateTime/timeZone", OpAte, 109, "", "", "")
+OPCAO(PagData, "dateTime/summerTime", OpLista, 3, "Horário de verão", "", SIM_NAO)
+OPCAO(PagData, "dateTime/autoCorrection", OpLista, 3, "Acertar pela internet", "Só funciona com uma conta da PSN conectada.", SIM_NAO)
+OPCAO(PagData, "dateTime/dateFormat", OpLista, 7, "Formato da data", "", "1=DD/MM/AAAA|2=MM/DD/AAAA|0=AAAA/MM/DD")
+OPCAO(PagData, "dateTime/timeFormat", OpLista, 3, "Formato da hora", "", "1=24 horas|0=12 horas")
+
+/* Energia */
+OPCAO(PagEnergia, "system/autoPowerOffEx", OpAte, 5, "Desligar sozinho em jogos e menus", "Se ninguém mexer no controle.", "0=Nunca|1=Após 1 hora|2=Após 2 horas|3=Após 3 horas|4=Após 4 horas|5=Após 5 horas")
+OPCAO(PagEnergia, "system/autoPowerOff", OpAte, 5, "Desligar sozinho em vídeo e música", "Se ninguém mexer no controle.", "0=Nunca|1=Após 1 hora|2=Após 2 horas|3=Após 3 horas|4=Após 4 horas|5=Após 5 horas")
+
+/* Controles */
+OPCAO(PagControles, "pad/vibrationEnable", OpLista, 3, "Vibração", "Em todos os controles.", SIM_NAO)
+OPCAO(PagControles, "pad/autoPowerOff", OpAte, 3, "Desligar o controle sozinho", "Para poupar a bateria. O botão PS o liga de novo.", "0=Nunca|1=Após 10 minutos|2=Após 20 minutos|3=Após 30 minutos")
+
+/* Controle dos pais: o módulo só grava estas depois de conferir a senha no mesmo pedido */
+OPCAO(PagPais, "parental/gameLevel", OpAte, 11, "Jogos", "Quanto menor o nível, mais jogos pedem a senha.", "0=Liberado|1=Nível 1|2=Nível 2|3=Nível 3|4=Nível 4|5=Nível 5|6=Nível 6|7=Nível 7|8=Nível 8|9=Nível 9|10=Nível 10|11=Nível 11")
+OPCAO(PagPais, "parental/dvdLevel", OpLista, 0x81FE, "DVD", "Quanto menor o nível, mais filmes pedem a senha.", "15=Liberado|1=Nível 1|2=Nível 2|3=Nível 3|4=Nível 4|5=Nível 5|6=Nível 6|7=Nível 7|8=Nível 8")
+OPCAO(PagPais, "parental/bdPc", OpLista, 3, "", "", "")
+OPCAO(PagPais, "parental/bdPcAge", OpAte, 20, "", "", "")
+OPCAO(PagPais, "parental/dvdRegion", OpPais, 0, "", "", "")
+OPCAO(PagPais, "parental/browserStartControl", OpLista, 3, "Navegador da internet", "", "0=Liberado|1=Pedir a senha")
+OPCAO(PagPais, "parental/passwordNumber", OpSenha, 0, "", "", "")
+#undef SIM_NAO
+#endif
+
+/* IDIOMA(nome, código de 3 letras, código de 2 letras): os que o PS3 oferece para filmes */
+#ifdef IDIOMA
+IDIOMA("Português", "por", "pt")
+IDIOMA("Inglês", "eng", "en")
+IDIOMA("Espanhol", "spa", "es")
+IDIOMA("Francês", "fra", "fr")
+IDIOMA("Italiano", "ita", "it")
+IDIOMA("Alemão", "deu", "de")
+IDIOMA("Holandês", "nld", "nl")
+IDIOMA("Japonês", "jpn", "ja")
+IDIOMA("Coreano", "kor", "ko")
+IDIOMA("Chinês", "zho", "zh")
+IDIOMA("Russo", "rus", "ru")
+IDIOMA("Polonês", "pol", "pl")
+IDIOMA("Turco", "tur", "tr")
+IDIOMA("Finlandês", "fin", "fi")
+IDIOMA("Dinamarquês", "dan", "da")
+IDIOMA("Norueguês", "nor", "no")
+IDIOMA("Sueco", "swe", "sv")
+#endif

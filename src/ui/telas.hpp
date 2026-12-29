@@ -1,4 +1,4 @@
-// Estado comum, as seis telas e a página do título.
+// Estado comum, as oito telas e a página do título.
 #pragma once
 #include <vector>
 #include "componentes.hpp"
@@ -6,12 +6,12 @@
 
 namespace martini {
 
-enum Aba { AbaJogos, AbaBiblioteca, AbaTrofeus, AbaLoja, AbaDownloads, AbaAjustes, AbaTotal };
+enum Aba { AbaInicio, AbaBiblioteca, AbaTrofeus, AbaJogos, AbaPortados, AbaLoja, AbaDownloads, AbaAjustes, AbaTotal };
 
 struct Estado {
-    Estado() : aba(AbaJogos), topo(-1), carregou(false), sair(false), tempo(0) {}
+    Estado() : aba(AbaInicio), topo(-1), carregou(false), sair(false), tempo(0) {}
     int aba;
-    int topo;       // ícone da barra do alto com o controle; -1 enquanto ele está na tela
+    int topo;       // ícone da barra do alto com o controle; -1 enquanto ele está na tela, AbaTotal no de desligar
     std::vector<Jogo> jogos;
     std::vector<Conjunto> trofeus;  // o conquistado mais recente primeiro
     bool carregou;  // já houve uma varredura completa
@@ -28,7 +28,13 @@ void DesenharQuadro();                // a tela inteira; o teclado chama enquant
 // Teclado do Martini. Só volta quando a pessoa conclui ou desiste. |endereco| mostra os atalhos de endereço.
 bool Teclado(const std::string &titulo, std::string &texto, bool endereco = false);
 void DesenharTeclado(float dt);
-void DesenharAmbiente(float dt);
+bool TecladoAberto();
+bool HouveTeclado();                  // uma vez depois de cada uso: ele mesmo tocou os sons
+void CenaDoJogo(float dt);            // o que fica atrás da aba Início: o banner do título em foco
+void CenaDoTitulo(float dt);          // o mesmo, na página de um título
+void CenaAmbiente(float dt);          // luz em movimento das outras abas
+void LuzesDeFundo(float t);
+bool TemCenaDeJogo();
 void BibliotecaMudou();               // depois de cada varredura
 
 void Abrir(const Jogo &j);            // monta se precisar, e inicia
@@ -44,7 +50,8 @@ Arte FundoDe(const Jogo &j);
 Arte CapaDe(const ItemLoja &it);      // a do título instalado; a da loja; a do código; a de dentro do pacote
 Arte FundoDe(const ItemLoja &it);
 Capa *Pedir(const Arte &a);
-void BannerDoTitulo(const std::string &chave, const Arte &capa, const Arte &fundo, float dt);  // tela cheia
+// Desenha a cena com a imagem do título. |sombra| escurece por cima dela, para o texto.
+void CenaComBanner(const std::string &chave, const Arte &capa, const Arte &fundo, void (*sombra)(), float dt);
 void Iluminar(const Arte &capa);      // luz ambiente das abas sem fundo próprio
 
 const Jogo *JogoPeloCodigo(const std::string &id);
@@ -61,12 +68,25 @@ bool TituloAberto();
 void TratarTitulo(u32 b);     void DesenharTitulo(float dt);
 void PedirDownload(const ItemLoja &it);
 
+// Onde está o controle em cada tela, num número só: o som de navegação toca quando ele muda.
+u32 PosicaoDoTitulo();
+u32 PosicaoDosTrofeus();
+u32 PosicaoDeJogos();
+u32 PosicaoDaBiblioteca();
+u32 PosicaoDeDescobrir();             // Jogos ou Portados, a que estiver aberta
+u32 PosicaoDaLoja();
+u32 PosicaoDosDownloads();
+u32 PosicaoDeAjustes();
+
 void TratarTrofeus(u32 b);    void DesenharTrofeus(float dt);
 void TratarJogos(u32 b);      void DesenharJogos(float dt);
 void TratarBiblioteca(u32 b); void DesenharBiblioteca(float dt);
+void TratarDescobrir(u32 b);  void DesenharDescobrir(float dt);
 void TratarLoja(u32 b);       void DesenharLoja(float dt);
 void TratarDownloads(u32 b);  void DesenharDownloads(float dt);
 void TratarAjustes(u32 b);    void DesenharAjustes(float dt);
 void AdicionarLoja();
+void MenuDeEnergia();                 // desligar, reiniciar ou suspender
+void Suspender();                     // tela preta até alguém apertar um botão; downloads e HEN continuam
 
 }
