@@ -16,14 +16,13 @@ namespace martini {
 
 struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Portados
 struct Config {
-    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), telaInicial(false), perguntouInicio(false), voltar(true), instalarPeloPs3(false), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
+    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), voltar(true), instalarPeloPs3(true), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
     bool discoDireto;  // false: monta o disco e deixa abrir pelo menu do PS3
     bool apagarPkg;
     bool atualizarSozinho, versoesBeta;  // do próprio Martini
     bool contarHoras;      // módulo residente na memória
-    bool telaInicial, perguntouInicio;  // abrir com o HEN
     bool voltar;           // voltar ao Martini quando um jogo aberto por ele termina
-    bool instalarPeloPs3;  // PKG do console pelo instalador do PS3, e não pelo do Martini
+    bool instalarPeloPs3;  // false: extraído pelo Martini, sem fechar, mas fora do menu do PS3 até refazer o banco dele
     bool mostrarFps;
     bool telaLenta;        // em 1080p a tela não chegou a 60 quadros por segundo: a automática abre em 720p
     bool lojasReunidas;    // as lojas gravadas antes da 1.3 já foram postas em Jogos e Portados, uma vez
@@ -31,6 +30,7 @@ struct Config {
     int ventoinha, alvo, fixa;  // ModoVentoinha, °C e %
     std::string musica, sons;  // códigos de sons/lista.tsv; "" desligado, "*" o padrão
     std::vector<Loja> lojas;
+    std::string foraAvisados;  // os títulos fora do menu do PS3 de que a pessoa já foi avisada
     std::vector<std::string> lojasVistas;  // endereços do lojas.json do pacote que já entraram: quem tirou uma não a recebe de novo
 };
 extern Config g_config;
@@ -51,7 +51,8 @@ bool FichaDoCodigo(const std::string &id, Ficha &f);  // false também enquanto 
 
 // --- Módulo residente ---
 void MudarContagem(bool liga);  // carrega ou tira o módulo, em segundo plano
-bool MudarInicio(bool liga);    // grava a escolha e avisa na tela o que aconteceu
+bool LicencaNoConsole(const std::string &conteudo);  // pela última varredura; true enquanto não houve nenhuma
+bool SaiuDoInicio(std::string &erro);  // uma vez: a linha que as versões antigas puseram na lista do HEN foi tirada, ou deu |erro|
 void PedirMedidas();            // temperatura, ventoinha e relógio, em segundo plano
 bool MedidasAtuais(Medidas &m); // a última leitura; false: ainda não houve
 
@@ -116,9 +117,10 @@ EstadoPedido PedirFicha(const std::string &conteudos, FichaDaLoja &f);  // Conte
 EstadoPedido PedirAtualizacoes(const std::string &codigo, std::vector<ItemLoja> &v);
 
 // --- Fila ---
-enum EstadoItem { NaFila, Baixando, Instalando, Concluido, Falhou, Cancelado };
+// ParaInstalar: baixado e conferido; quem instala é o PS3, com o Martini fechado (InstalarProntos).
+enum EstadoItem { NaFila, Baixando, Instalando, ParaInstalar, Concluido, Falhou, Cancelado };
 struct Transferencia {
-    Transferencia() : id(0), estado(NaFila), feito(0), total(0), velocidade(0), cancelar(false) {}
+    Transferencia() : id(0), estado(NaFila), feito(0), total(0), velocidade(0), cancelar(false), entregue(false), oferecer(false) {}
     int id;
     ItemLoja item;
     EstadoItem estado;
@@ -127,6 +129,9 @@ struct Transferencia {
     std::string mensagem; // erro, ou onde o arquivo ficou
     std::string titulo;   // código do título instalado
     bool cancelar;
+    std::string pronto;   // o pacote que o instalador do PS3 vai abrir
+    bool entregue;        // já foi mandado para ele: ao voltar, o Martini confere
+    bool oferecer;        // ficou pronto agora: a tela pergunta uma vez
 };
 bool VemJunto(const ItemLoja &it);  // o pacote do item já está dentro do Martini
 bool Enfileirar(const ItemLoja &it, std::string &erro);
@@ -135,6 +140,10 @@ void RepetirItem(int id);
 void LimparTerminados();
 std::vector<Transferencia> Fila();
 int EmAndamento();
+int Prontos();         // quantos esperam o instalador do PS3
+bool HaProntoNovo();   // uma vez, quando não há mais nada baixando
+bool EntregaConferida(int &entraram, int &faltaram, int &semCerteza);  // uma vez, na volta do instalador do PS3
+bool InstalarProntos(std::string &erro);  // true: feche o Martini agora
 bool AlgoInstalando();  // também durante a troca do próprio Martini
 bool PausarInstalacoes(bool pausa);  // false se há uma em curso; os downloads continuam
 

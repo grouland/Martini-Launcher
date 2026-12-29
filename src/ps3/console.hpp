@@ -1,5 +1,6 @@
 // O que só existe no console: Cobra/HEN, montar disco e iniciar outro programa.
 #pragma once
+#include <set>
 #include <string>
 #include <vector>
 #include "../core/biblioteca.hpp"
@@ -21,19 +22,19 @@ bool Montar(const Jogo &j, std::string &erro);
 // O PS1 e o próprio Martini trocam de programa na hora, e aí esta função não volta.
 bool Iniciar(const Jogo &j, std::string &erro);
 
-// --- Módulo residente (src/residente): fica no menu do PS3, abre o Martini sozinho e mede as horas de jogo ---
+// --- Módulo residente (src/residente): fica no menu do PS3, instala pacotes, volta ao fim dos jogos e mede as horas ---
 enum EstadoModulo { ModuloDesligado, ModuloCarregando, ModuloAtivo, ModuloSemHen, ModuloTravou, ModuloFalhou };
 EstadoModulo Modulo();
 // Demora alguns segundos: chame de uma tarefa. |insistir| tenta de novo depois de ter travado o console.
 void LigarModulo(bool insistir = false);
 void DesligarModulo();
-// Abrir com o HEN e voltar ao fim de cada jogo. Só muda a lista de início do HEN com o módulo ativo.
-bool MudarTelaInicial(bool liga, std::string &erro);
-bool ListaDeInicioEmDia();        // a linha do Martini está lá: reinstalar o HEN apaga a lista
+std::set<std::string> LicencasDoConsole();  // os Content ID das licenças das contas daqui, pelo nome dos arquivos
+void AnunciarCarga();             // o módulo ainda vai ser carregado: quem depende dele espera
+// Versões antigas abriam o Martini junto com o HEN, e isso travava o console (decisão do usuário, 29/12/2026: não voltar).
+// Tira a linha do Martini da lista de início, sem mexer nas outras. true: havia uma e saiu.
+bool SairDoInicio(std::string &erro);
 void MudarVolta(bool liga);       // voltar ao Martini quando um jogo aberto por ele termina
 void ConfirmarAbertura();         // o Martini abriu bem: zera a conta de tentativas do módulo
-bool FaltouNoInicio();            // a tela inicial está ligada, mas o módulo não veio com o HEN ou travou ao vir
-void EsquecerFalta();
 bool VoltaTravou();               // a última volta parou o console: ela fica desligada até EsquecerVolta
 void EsquecerVolta();
 std::string RecolherSessoes();    // o texto das sessões de jogo terminadas
@@ -47,6 +48,9 @@ void MudarVentoinha(int modo, int alvo, int porcento);  // vale também durante 
 void MudarRelogio(int nucleo, int memoria);  // 0, 0: como o console ligou
 // Para fazer no menu do PS3 quando o Martini fechar: "ajustes", "firmware" ou "instalar<TAB>arquivo". false: sem o módulo.
 bool PedirAoMenu(const std::string &pedido);
+// Instala pelo PS3, um depois do outro, quando o Martini fechar; no fim ele volta. É o que põe o título no menu do PS3.
+const std::size_t kMaxListaDeInstalacao = 8000;
+bool PedirInstalacao(const std::vector<std::string> &pacotes);
 enum Energia { Reiniciar, Desligar, ReconstruirBanco };
 // true: feche o Martini, e o módulo faz o resto. Sem o módulo, tenta daqui e só volta se o console recusar.
 bool MudarEnergia(Energia e);

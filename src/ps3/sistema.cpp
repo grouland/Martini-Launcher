@@ -291,6 +291,22 @@ bool Trocar(const std::string &de, const std::string &para, bool raiz) {
 
 bool TrocandoArquivos() { return g_trocando; }
 
+Conferencia ConferirPacote(const std::string &pkg, std::string &titulo, std::string &erro, bool soLer) {
+    Arquivo a;
+    Pkg p;
+    if(!a.AbrirLeitura(pkg)) { erro = "Não consegui abrir o pacote."; return PacoteSemComoSaber; }
+    if(!p.Abrir(a, erro)) return PacoteInvalido;
+    titulo = p.Titulo();
+    if(soLer) return PacoteEntrou;
+    std::size_t ha = 0, todos = 0;
+    // As fichas não contam: o PS3 converte cada PARAM*.HIP em .HIS, e um complemento não troca a do jogo.
+    for(const ItemPkg &i : p.Itens()) if(!i.pasta && i.nome.compare(0, 5, "PARAM")) { ++todos; const std::string c = "/dev_hdd0/game/" + titulo + "/" + i.nome; ha += Existe(c) && TamanhoDe(c) == i.tamanho; }
+    Registrar("pacote de %s: %d de %d arquivos no lugar, tipo %u", titulo.c_str(), int(ha), int(todos), (unsigned)p.TipoDeConteudo());
+    if(todos && ha == todos) return PacoteEntrou;
+    // Jogo, dados de jogo e clássico de PS1 vão sempre para a pasta do título; tema, avatar e licença, não. Parte no lugar pode ser da versão anterior.
+    return !ha && p.TipoDeConteudo() >= 4 && p.TipoDeConteudo() <= 6 ? PacoteNaoEntrou : PacoteSemComoSaber;
+}
+
 ResultadoPkg InstalarPkg(const std::string &pkg, std::function<bool(u64, u64)> progresso, std::string &titulo, std::string &erro, bool proprio) {
     Arquivo a;
     Pkg p;

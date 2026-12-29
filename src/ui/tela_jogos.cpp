@@ -183,7 +183,19 @@ void CenaAmbiente(float dt) {
 
 bool Abrindo() { return g_abrir != 0; }
 
+namespace { void AbrirMesmo(const Jogo &j); }
 void Abrir(const Jogo &j) {
+    if(!j.semLicenca) { AbrirMesmo(j); return; }
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Voltar", std::function<void()>(), false});
+    op.push_back(Opcao{"Tentar abrir assim mesmo", [j]() { AbrirMesmo(j); }, false});
+    AbrirMenu("Falta a licença deste jogo", j.nome + " é da PlayStation Store, e o PS3 só o abre com a licença da conta que o comprou. Ela não está neste console. "
+              "Se o jogo é seu, ative a conta neste PS3 e baixe-o de novo pela PlayStation Store.", op);
+}
+namespace {
+void AbrirMesmo(const Jogo &j) {
+    // Só o programa de licença livre abre sem passar pelo console; os outros ele precisa conhecer.
+    if(j.foraDoMenu && !j.livre) { RefazerBanco("O PS3 ainda não conhece este jogo", j.nome + " está no disco, mas falta na lista do PS3, e por isso não abre. "); return; }
     if(AlgoInstalando()) { Avisar("Espere a instalação terminar", "Abrir um jogo fecha o Martini e interromperia a instalação. Acompanhe em Downloads."); return; }
     const int n = EmAndamento();
     const auto ir = [j]() { g_abrirJogo = j; g_abrir = 1; g_abrirV = 0; };
@@ -192,6 +204,7 @@ void Abrir(const Jogo &j) {
     op.push_back(Opcao{"Abrir mesmo assim", ir, false});
     op.push_back(Opcao{"Esperar os downloads", std::function<void()>(), false});
     AbrirMenu("Há downloads em andamento", "Abrir " + j.nome + " fecha o Martini. O que falta continua de onde parou na próxima vez que você entrar.", op);
+}
 }
 
 void DesenharAbertura(float dt) {

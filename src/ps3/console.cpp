@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <set>
 #include <lv2/systime.h>
 #include <ppu-lv2.h>
 #include <sys/process.h>
@@ -126,7 +127,37 @@ void LerPs1(Jogo &j) {
     if(!cnf.empty() && l->Ler(x.pos, &cnf[0], cnf.size())) j.id = SerieDePs1(cnf);
 }
 
+}
+// Os nomes das licenças que as contas deste console têm. Só os nomes: o conteúdo delas não é lido.
+std::set<std::string> LicencasDoConsole() {
+    std::set<std::string> r;
+    for(const Entrada &u : Listar("/dev_hdd0/home")) if(u.pasta) for(const Entrada &e : Listar("/dev_hdd0/home/" + u.nome + "/exdata")) if(e.nome.size() > 4) r.insert(e.nome.substr(0, e.nome.size() - 4));
+    return r;
+}
+namespace {
+
+// O menu do PS3 lista os títulos do banco dele, e não da pasta: extrair um pacote em /dev_hdd0/game não basta.
+// O título que acabou de entrar fica primeiro no diário dele (metadata_db_hdd.log e .log1), e só depois no arquivo principal.
+bool LerBancoDoMenu(const std::set<std::string> &codigos, std::set<std::string> &achados) {
+    for(const Entrada &e : Listar("/dev_hdd0/mms/db")) {
+        Arquivo a;
+        if(e.nome.compare(0, 15, "metadata_db_hdd") || e.nome.find(".idx") != std::string::npos) continue;
+        if(!a.AbrirLeitura("/dev_hdd0/mms/db/" + e.nome) || a.Tamanho() > 128 * 1024 * 1024) return false;  // sem um deles, a lista sairia incompleta
+        std::string d;
+        for(u64 p = 0; p < a.Tamanho() && achados.size() < codigos.size();) {
+            d.resize(std::size_t(std::min(u64(256 * 1024), a.Tamanho() - p)));
+            if(!a.Ler(p, &d[0], d.size())) return false;
+            TitulosNoBanco(d, codigos, achados);
+            if(p + d.size() >= a.Tamanho()) break;
+            p += d.size() - 9;
+        }
+    }
+    return !achados.empty();  // nenhum: o formato não é o que se conhece, e é melhor não dizer nada
+}
+
 void VarrerInstalados(std::vector<Jogo> &r) {
+    const std::set<std::string> licencas = LicencasDoConsole();
+    std::set<std::string> codigos, noMenu;
     for(const Entrada &e : Listar("/dev_hdd0/game")) {
         const std::string p = "/dev_hdd0/game/" + e.nome;
         std::string sfo;
@@ -140,7 +171,22 @@ void VarrerInstalados(std::vector<Jogo> &r) {
         j.id = j.nome = e.nome;
         LerPasta(j, p);
         if(j.tipo < TipoPs1Hd) j.tipo = CodigoDeJogo(j.id) ? TipoPs3Hd : TipoApp;
+        Arquivo programa;
+        std::string comeco, conteudo;
+        // A licença costuma estar perto do byte 1.100; com folga, em 4 KB.
+        if(programa.AbrirLeitura(p + "/USRDIR/EBOOT.BIN")) comeco.resize(std::size_t(std::min(u64(4096), programa.Tamanho())));
+        if(comeco.size() >= 1024 && programa.Ler(0, &comeco[0], comeco.size())) {
+            j.livre = !ExigeLicenca(LicencaDoPrograma(comeco, conteudo));
+            j.semLicenca = !j.livre && !licencas.count(conteudo);
+        }
+        codigos.insert(e.nome);
         r.push_back(j);
+    }
+    codigos.insert(MARTINI_ID);  // este está sempre no menu: se não for achado, o banco não foi entendido
+    if(!LerBancoDoMenu(codigos, noMenu) || !noMenu.count(MARTINI_ID)) return;
+    for(Jogo &j : r) {
+        const std::string c = j.caminho.substr(j.caminho.rfind('/') + 1);
+        j.foraDoMenu = c.size() == 9 && !noMenu.count(c);  // TitulosNoBanco só procura códigos de 9 letras
     }
 }
 
@@ -277,26 +323,23 @@ void RecuperarLista() {
 
 EstadoModulo Modulo() { return g_modulo; }
 
-namespace { volatile bool g_faltou = false; }
-bool FaltouNoInicio() { return g_faltou; }
-void EsquecerFalta() { g_faltou = false; ApagarTudo(Dados("travou.txt")); }
+namespace { bool g_veioDoInicio = false; }  // o HEN carregou este módulo ao ligar, e a versão nova dele, assim, fica calada
+void AnunciarCarga() { g_modulo = ModuloCarregando; }
 
 void LigarModulo(bool insistir) {
     g_modulo = ModuloCarregando;
     CriarPastas(std::string(kPasta) + "/residente");
     if(!g_info.cobra) { g_modulo = ModuloSemHen; return; }
-    RecuperarLista();
     const std::string marca = Dados("carga.txt");
     std::string versao;
     bool ok = Responde(2000, versao);
-    if(!ok && NaVaga()) ok = Responde(25000, versao);  // o HEN acabou de ligar, e o módulo ainda está na espera dele
-    // Está na lista de início e não veio com o HEN: ou ele travou e foi religado com R2, ou a partida anterior travou.
-    // Na memória e ainda calado não é falta: pode estar esperando o navegador do HEN fechar.
-    if((!ok && !NaVaga() && ListaDeInicioEmDia()) || Existe(Dados("travou.txt"))) { g_faltou = true; Registrar("módulo: não veio com o HEN, ou travou na partida"); }
+    if(!ok && NaVaga()) ok = Responde(10000, versao);  // pode estar terminando outra coisa
     if(ok && Existe(marca)) ApagarTudo(marca);  // o Martini foi fechado durante a carga, mas ela deu certo
     // Se o console travou na última carga, a marca ficou: não repete sozinho.
     if(!ok && Existe(marca) && !insistir) { Registrar("módulo: a última carga não terminou"); g_modulo = ModuloTravou; return; }
     if(ok && versao != MARTINI_VERSAO) { Descarregar(); versao.clear(); ok = false; }  // o Martini foi atualizado
+    // O que veio do HEN não tem tarefa nenhuma: sai sem risco. Um que travou só sai se a pessoa insistir.
+    if(!ok && NaVaga() && (g_veioDoInicio || insistir)) { Registrar("módulo: calado na memória, trocando"); Descarregar(); }
     if(!ok && NaVaga()) { Registrar("módulo: está na memória, mas não responde"); g_modulo = ModuloFalhou; return; }  // dois brigariam pelo menu
     if(!ok) {
         GravarArquivo(marca, MARTINI_VERSAO);
@@ -311,38 +354,21 @@ void LigarModulo(bool insistir) {
 }
 
 void DesligarModulo() {
-    std::string e;
-    MudarTelaInicial(false, e);
     if(g_info.cobra && !g_simulado) Descarregar();
     g_modulo = ModuloDesligado;
 }
 
-bool ListaDeInicioEmDia() {
-    std::string t;
-    return LerGravado(kListaDeInicio, t) && TemPlugin(t, ArquivoDoModulo());
-}
-
-bool MudarTelaInicial(bool liga, std::string &erro) {
-    if(liga && g_modulo != ModuloAtivo) { erro = "O módulo do Martini não está rodando neste console."; return false; }
-    for(const char *u : {"/dev_usb000/boot_plugins.txt", "/dev_usb001/boot_plugins.txt"}) if(liga && Existe(u)) {
-        erro = "Há um boot_plugins.txt no pendrive, e o HEN usa só ele. Tire o pendrive ou apague esse arquivo e tente de novo.";
-        return false;
-    }
-    // Ao desligar, isto vem primeiro: mesmo que a lista não mude, o módulo deixa de abrir o Martini.
-    if(!liga && !GravarArquivo(Dados("padrao.txt"), "0")) { erro = "Não consegui gravar a configuração."; return false; }
+bool SairDoInicio(std::string &erro) {
     RecuperarLista();
     std::string t;
-    const bool havia = LerArquivo(kListaDeInicio, t, 64 * 1024);
-    if(!havia && Existe(kListaDeInicio)) { erro = "Não consegui ler o boot_plugins.txt. Nada foi mudado nele."; return false; }
-    if(havia || liga) {
-        int outras = 0;
-        const std::string novo = EditarPlugins(t, ArquivoDoModulo(), liga, outras);
-        if(liga && outras >= 6) { erro = "O HEN carrega até 6 módulos, e a lista já tem " + std::string(1, char('0' + (outras > 9 ? 9 : outras))) + ". Tire um deles do boot_plugins.txt."; return false; }
-        if(liga != TemPlugin(t, ArquivoDoModulo()) && !GravarArquivo(kListaDeInicio, novo)) { erro = "Não consegui gravar a lista de início do HEN."; return false; }
-    }
-    ApagarTudo(Dados("tentativas.txt"));
-    if(liga && !GravarArquivo(Dados("padrao.txt"), "1")) { erro = "Não consegui gravar a configuração."; return false; }
-    Registrar("tela inicial: %s", liga ? "ligada" : "desligada");
+    for(const char *u : {"/dev_usb000/boot_plugins.txt", "/dev_usb001/boot_plugins.txt"}) if(LerArquivo(u, t, 64 * 1024) && TemPlugin(t, ArquivoDoModulo())) g_veioDoInicio = true;
+    t.clear();
+    if(!LerArquivo(kListaDeInicio, t, 64 * 1024)) { if(Existe(kListaDeInicio)) erro = "Não consegui ler o boot_plugins.txt."; return false; }
+    if(!TemPlugin(t, ArquivoDoModulo())) return false;
+    g_veioDoInicio = true;
+    int outras = 0;
+    if(!GravarArquivo(kListaDeInicio, EditarPlugins(t, ArquivoDoModulo(), false, outras))) { erro = "Não consegui gravar o boot_plugins.txt."; return false; }
+    Registrar("lista de início do HEN: linha do Martini retirada, %d de outros programas mantidas", outras);
     return true;
 }
 
@@ -363,7 +389,7 @@ void ConfirmarAbertura() {
         ApagarTudo(Dados("voltando.txt"));
     }
     g_voltaTravou = Existe(Dados("volta-travou.txt"));
-    for(const char *n : {"tentativas.txt", "partida.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n));
+    for(const char *n : {"tentativas.txt", "partida.txt", "travou.txt", "padrao.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n));
 }
 
 bool Medir(Medidas &m) {
@@ -382,6 +408,13 @@ void MudarVentoinha(int modo, int alvo, int porcento) {
     snprintf(t, sizeof t, "%d %d %d", modo, alvo, porcento);
     GravarArquivo(Dados("desempenho.txt"), t);
     if(g_modulo == ModuloAtivo && !g_simulado) GravarArquivo(Dados("chamada.txt"), "?");  // ele relê ao responder
+}
+
+bool PedirInstalacao(const std::vector<std::string> &pacotes) {
+    std::string t;
+    for(const std::string &p : pacotes) t += p + "\n";
+    if(t.empty() || t.size() > kMaxListaDeInstalacao || g_modulo != ModuloAtivo || !GravarArquivo(Dados("instalar.txt"), t)) return false;
+    return PedirAoMenu("instalar\t*");
 }
 
 bool PedirAoMenu(const std::string &pedido) {
@@ -478,7 +511,7 @@ bool MudarEnergia(Energia e) {
 const std::vector<OpcaoDoHen> &OpcoesDoHen() {
     static const std::vector<OpcaoDoHen> v = {
         {"Procurar atualizações do HEN", "O HEN confere na internet, ao ser ativado, se há versão nova dele.", "/dev_hdd0/hen_updater.off", false},
-        {"Atalhos ao ativar", "Segurar R2 ativa o HEN sem os módulos de início; L2, sem os arquivos trocados. É a saída se algo travar.", "/dev_hdd0/hen/toggles/hotkey_polling.off", false},
+        {"Atalhos ao ativar", "Segurar R2 desde antes de Enable HEN ativa sem os módulos de início; L2, sem os arquivos trocados.", "/dev_hdd0/hen/toggles/hotkey_polling.off", false},
         {"Correção de áudio", "Troca a biblioteca de som do console. Só ligue se um jogo ficar sem som.", "/dev_hdd0/hen/toggles/patch_libaudio.on", true},
         {"Limpar histórico do navegador", "Apaga o histórico do navegador do PS3 toda vez que o HEN é ativado.", "/dev_hdd0/hen/toggles/clear_web_history.on", true},
         {"Limpar cache do navegador", "Apaga o que o navegador guardou de sites com senha.", "/dev_hdd0/hen/toggles/clear_web_auth_cache.on", true},
@@ -686,7 +719,7 @@ bool Iniciar(const Jogo &j, std::string &erro) {
             if(id.empty() && LerArquivo("/dev_bdvd/PS3_GAME/PARAM.SFO", sfo, 1 << 20) && LerSfo(sfo.data(), sfo.size(), s)) id = s["TITLE_ID"];
             if(!id.empty()) r = AbrirPeloConsole(1, id);
             if(r != 0) r = AbrirPeloConsole(1, "");
-        } else r = AbrirPeloConsole(2, j.caminho.substr(j.caminho.rfind('/') + 1));
+        } else if(!j.foraDoMenu || !j.livre) r = AbrirPeloConsole(2, j.caminho.substr(j.caminho.rfind('/') + 1));  // fora do menu, o console aceita o pedido e não abre nada
         if(r == 0) { Anunciar(j.DeDisco() ? 'd' : 't', j); return true; }
         if(j.DeDisco() || j.tipo >= TipoPs1Hd) {
             char t[80];

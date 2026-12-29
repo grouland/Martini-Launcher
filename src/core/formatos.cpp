@@ -154,6 +154,25 @@ bool FicaAFicha(const Sfo &velha, const Sfo &nova) {
     return a != "GD" || v(nova, "APP_VER") < v(velha, "APP_VER");  // "01.02": sempre com os zeros
 }
 
+int LicencaDoPrograma(const std::string &d, std::string &conteudo) {
+    const auto n = [&d](std::size_t p, int bytes) { std::uint64_t v = 0; for(int i = 0; i < bytes; ++i) v = v << 8 | std::uint8_t(d[p + i]); return v; };
+    conteudo.clear();
+    if(d.size() < 0x68 || d.compare(0, 4, std::string("SCE\0", 4))) return 0;
+    const std::uint64_t inicio = n(0x58, 8), tam = n(0x60, 8);
+    if(inicio > d.size() || tam > 0x10000) return 0;
+    for(std::uint64_t p = inicio; p + 0x50 <= d.size() && p < inicio + tam;) {
+        const std::uint64_t t = n(p, 4), k = n(p + 4, 4);
+        if(t == 3 && !d.compare(p + 0x10, 4, std::string("NPD\0", 4))) {
+            conteudo = d.substr(p + 0x20, 0x30).c_str();
+            const std::uint64_t l = n(p + 0x18, 4);
+            return l <= 3 ? int(l) : 0;
+        }
+        if(k < 0x10) break;
+        p += k;
+    }
+    return 0;
+}
+
 bool CodigoDeJogo(const std::string &id) {
     if(id.size() != 9) return false;
     const std::string p = id.substr(0, 2);

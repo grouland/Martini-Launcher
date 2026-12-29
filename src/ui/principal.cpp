@@ -36,7 +36,7 @@ float IconeDoTopo(int i, float x, float dt) {
     if(g_abas[i] > 0.02f) w = BotaoDeIcone(s[i], n[i], x, 20, 44, g_abas[i], foco, kTexto);
     else Icone(s[i], x + 11, 31, 22, on ? kTexto : 0xFFFFFF90);
     if(on && g_abas[i] < 0.5f) RetRedondo(x + 19, 62, 6, 6, 3, kTexto);
-    const int k = i == AbaDownloads ? EmAndamento() : i == AbaAjustes && HaVersaoNova() ? 1 : 0;
+    const int k = i == AbaDownloads ? EmAndamento() + Prontos() : i == AbaAjustes && HaVersaoNova() ? 1 : 0;
     if(k) {
         char t[8];
         snprintf(t, sizeof t, "%d", k);
@@ -163,6 +163,7 @@ void QuadroSuspenso(u32 botoes) {
     Dormir(50);
 }
 
+void VerForaDoMenu();
 void Quadro() {
     const u64 agora = Micros();
     float dt = g_ultimo ? (agora - g_ultimo) / 1000000.0f : 0.016f;
@@ -174,7 +175,7 @@ void Quadro() {
     std::string nome;
     bool ok = false;
     if(DesinstalacaoPronta(nome, ok)) Recado(ok ? nome + " foi desinstalado" : "Não consegui apagar todos os arquivos de " + nome, !ok);
-    if(VarreduraPronta(g.jogos)) { g.carregou = true; BibliotecaMudou(); }
+    if(VarreduraPronta(g.jogos)) { g.carregou = true; BibliotecaMudou(); VerForaDoMenu(); }
 
     if(TrofeusProntos(g.trofeus))
         std::stable_sort(g.trofeus.begin(), g.trofeus.end(), [](const Conjunto &a, const Conjunto &b) { return a.Ultimo() > b.Ultimo(); });
@@ -224,27 +225,59 @@ void SomDoBotao(u32 b, bool mudou) {
     else if(b & (BCima | BBaixo | BEsq | BDir)) { if(mudou) Tocar(SomMover); else if(!Repetindo()) Tocar(SomAviso); }
     else if(mudou) Tocar(b & (BL1 | BR1 | BL2 | BR2) ? SomMover : SomEntrar);
 }
-void OferecerInicio() {
-    g_config.perguntouInicio = true;
-    SalvarConfig();
-    std::vector<Opcao> op;
-    op.push_back(Opcao{"Sim, abrir com o console", []() { MudarInicio(true); }, false});
-    op.push_back(Opcao{"Agora não", std::function<void()>(), false});
-    AbrirMenu("Deixar o Martini como tela inicial?", "Toda vez que o HEN for ativado, o Martini abre sozinho. Para ficar no menu do PS3, aperte R2 durante o aviso. "
-              "Se um dia o HEN não terminar de ativar, segure R2 ao ativá-lo: ele liga sem o Martini. Você pode mudar isso em Ajustes.", op);
-}
 }
 void DesenharQuadro() { Quadro(); }
 
 namespace {
-// O HEN só chega aqui sem o módulo se a pessoa segurou R2, quase sempre porque o console travou ao ligar.
-void OferecerSemInicio() {
-    EsquecerFalta();
-    std::vector<Opcao> op;
-    op.push_back(Opcao{"Travou: tirar o Martini do início", []() { MudarInicio(false); }, false});
-    op.push_back(Opcao{"Não travou: manter como está", std::function<void()>(), false});
-    AbrirMenu("O Martini não abriu junto com o HEN", "Se o console travou na tela de desbloqueio, tire o Martini do início: o HEN volta a ligar sozinho, e você abre o Martini pela coluna Jogo. "
-              "Se você só segurou R2 para ficar no menu do PS3, não precisa mudar nada.", op);
+bool g_foraNovo = false;  // a última varredura achou um título fora do menu do PS3 de que a pessoa ainda não sabe
+void VerForaDoMenu() {
+    std::string todos;
+    bool novo = false;
+    for(const Jogo &j : g.jogos) if(j.foraDoMenu) {
+        const std::string c = j.caminho.substr(j.caminho.rfind('/') + 1) + ",";
+        novo = novo || g_config.foraAvisados.find(c) == std::string::npos;
+        todos += c;
+    }
+    g_foraNovo = novo;
+    if(!novo && todos != g_config.foraAvisados) { g_config.foraAvisados = todos; SalvarConfig(); }
+}
+void AvisarForaDoMenu() {
+    g_foraNovo = false;
+    g_config.foraAvisados.clear();
+    std::string nomes;
+    int n = 0;
+    for(const Jogo &j : g.jogos) if(j.foraDoMenu) {
+        g_config.foraAvisados += j.caminho.substr(j.caminho.rfind('/') + 1) + ",";
+        if(++n <= 3) nomes += (n > 1 ? ", " : "") + j.nome;
+    }
+    SalvarConfig();
+    if(!n) return;
+    if(n > 3) { char t[24]; snprintf(t, sizeof t, " e mais %d", n - 3); nomes += t; }
+    RefazerBanco(n == 1 ? "Um jogo não aparece no menu do PS3" : "Há jogos que não aparecem no menu do PS3", nomes + (n == 1 ? " está" : " estão") + " no disco, mas o PS3 ainda não sabe. ");
+}
+// O que espera uma pergunta, uma de cada vez, com a tela livre.
+void Perguntar() {
+    std::string titulo, texto;
+    bool erro = false;
+    if(AvisoDaAtualizacao(titulo, texto, erro)) { if(titulo.empty()) Recado(texto, erro); else Avisar(titulo, texto); return; }
+    if(LojasIncluidas(titulo, texto)) { Avisar(titulo, texto); return; }
+    if(SaiuDoInicio(texto)) {
+        if(texto.empty()) Avisar("O Martini não abre mais com o HEN", "Isso travava alguns consoles no desbloqueio, e foi retirado. Depois de ativar o HEN, abra o Martini pela coluna Jogo do menu do PS3.");
+        else Avisar("Falta tirar o Martini do início do HEN", texto + " Se o console travar ao ativar o HEN, ative-o com um pendrive que tenha na raiz um boot_plugins.txt vazio, e abra o Martini de novo.");
+        return;
+    }
+    int entraram = 0, faltaram = 0, semCerteza = 0;
+    if(EntregaConferida(entraram, faltaram, semCerteza)) {
+        char t[80];
+        if(faltaram) snprintf(t, sizeof t, faltaram == 1 ? "%d pacote não foi instalado. Veja em Downloads" : "%d pacotes não foram instalados. Veja em Downloads", faltaram);
+        else if(semCerteza) snprintf(t, sizeof t, "Não deu para confirmar %d de %d. Veja em Downloads", semCerteza, entraram + semCerteza);
+        else snprintf(t, sizeof t, entraram == 1 ? "%d pacote instalado" : "%d pacotes instalados", entraram);
+        Recado(t, faltaram > 0);
+        return;
+    }
+    if(Abrindo() || TecladoAberto() || !g.carregou) return;
+    if(HaProntoNovo()) OferecerInstalacao();
+    else if(g_foraNovo && !Prontos() && !AlgoInstalando()) AvisarForaDoMenu();
 }
 }
 
@@ -281,13 +314,7 @@ void Rodar() {
     while(!PediuSair() && !g.sair && !PrecisaReabrir()) {
         PausarMusica(g_suspenso || Abrindo());
         if(g_suspenso) { QuadroSuspenso(LerControle()); continue; }
-        std::string titulo, texto;
-        bool erro = false;
-        if(!ModalAberto() && AvisoDaAtualizacao(titulo, texto, erro)) { if(titulo.empty()) Recado(texto, erro); else Avisar(titulo, texto); }
-        std::string tituloLojas, textoLojas;
-        if(!ModalAberto() && LojasIncluidas(tituloLojas, textoLojas)) Avisar(tituloLojas, textoLojas);
-        if(!ModalAberto() && g.carregou && g_config.telaInicial && FaltouNoInicio()) OferecerSemInicio();
-        if(!ModalAberto() && g.carregou && !g_config.perguntouInicio && Modulo() == ModuloAtivo) OferecerInicio();
+        if(!ModalAberto()) Perguntar();
         const u32 lido = LerControle(), b = Abrindo() ? 0 : lido, antes = Posicao();
         if(b) {
             if(ModalAberto()) TratarModal(b);

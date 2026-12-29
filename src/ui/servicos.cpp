@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <map>
 #include <new>
+#include <set>
 
 #include "../core/json.hpp"
 #include "../core/residente.hpp"
@@ -62,9 +63,10 @@ void SalvarFila() {  // sem a trava g_t na mão
             x.Por("icone", t.item.icone); x.Por("sha256", t.item.sha256); x.Por("sha1", t.item.sha1); x.Por("titulo_id", t.item.titulo_id); x.Por("sistema", t.item.sistema);
             x.Por("tipo", Json::DeNumero(double(t.item.tipo)));
             x.Por("tamanho", Json::DeNumero(double(t.item.tamanho)));
+            if(!t.pronto.empty()) { x.Por("pronto", t.pronto); x.Por("titulo", t.titulo); x.Por("entregue", Json::DeLogico(t.entregue)); }
             if(t.estado == Falhou) x.Por("falha", t.mensagem);
             // Se o programa cair instalando, não tenta sozinho de novo: poderia cair em ciclo.
-            if(t.estado == Instalando) x.Por("falha", "A instalação foi interrompida.");
+            if(t.estado == Instalando && !t.entregue) x.Por("falha", "A instalação foi interrompida.");
             j.Juntar(x);
         }
     }
@@ -85,7 +87,10 @@ void CarregarFila() {
         t.id = g_proximo++;
         t.total = it.tamanho;
         t.mensagem = x["falha"].Str();
+        t.pronto = x["pronto"].Str();
         if(!t.mensagem.empty()) t.estado = Falhou;
+        else if(!t.pronto.empty() && Existe(t.pronto)) { t.titulo = x["titulo"].Str(); t.entregue = x["entregue"].Log(); t.estado = t.entregue ? Instalando : ParaInstalar; }
+        if(t.estado != ParaInstalar && !t.entregue) t.pronto.clear();
         g_fila.push_back(t);
     }
 }
@@ -274,7 +279,26 @@ void Processar(const Transferencia &t) {
         ok = ExtrairDisco(destino, pasta, andar, erro, estragado);
         if(ok) ApagarTudo(destino);
     } else if(ok && ext == "bin" && pasta == "/dev_hdd0/PSXISO") CriarCue(destino);
-    if(ok && pkg) {
+    const std::string pacote = junto.empty() ? destino : junto;
+    // O módulo é carregado alguns segundos depois de a tela abrir.
+    for(int i = 0; ok && pkg && !local && i < 400 && Modulo() == ModuloCarregando; ++i) Dormir(100);
+    if(ok && pkg && !local && g_config.instalarPeloPs3 && Modulo() == ModuloAtivo) {
+        std::string titulo;
+        const Conferencia c = ConferirPacote(pacote, titulo, erro, true);
+        ok = c == PacoteEntrou;
+        estragado = c == PacoteInvalido;
+        if(ok) {
+            Guarda g(*g_t);
+            Transferencia *x = PorId(t.id);
+            if(x && !x->cancelar) {
+                x->pronto = pacote; x->titulo = titulo; x->estado = ParaInstalar; x->oferecer = true; x->velocidade = 0;
+                g_salvar = true;
+                Registrar("%s: pronto para o instalador do PS3", t.item.arquivo.c_str());
+                return;
+            }
+            ok = false;
+        }
+    } else if(ok && pkg) {
         std::string titulo;
         for(bool espera = true; espera;) {
             { Guarda g(*g_t); espera = g_pausa; Transferencia *x = PorId(t.id); if(!espera && x) x->estado = Instalando; }
@@ -282,7 +306,7 @@ void Processar(const Transferencia &t) {
         }
         Mudar(t.id, Instalando);
         m = Medidor();
-        const ResultadoPkg r = InstalarPkg(junto.empty() ? destino : junto, andar, titulo, erro);
+        const ResultadoPkg r = InstalarPkg(pacote, andar, titulo, erro);
         ok = r == PkgInstalado || r == PkgPeloMenu;
         estragado = r == PkgInvalido;
         if(r == PkgPeloMenu) aviso = local ? "Este só o PS3 instala: escolha o instalador do PS3 em Ajustes, Pacotes." : "Este só o PS3 instala: abra em Ajustes, Pacotes.";
@@ -304,14 +328,48 @@ void Processar(const Transferencia &t) {
 // Uma atualização que não entrou leva junto as mais novas do mesmo jogo: elas podem depender dela. Com a trava g_t na mão.
 void PararSeguintes(const Transferencia &t) {
     if(t.item.tipo != ItemAtualizacao || t.estado <= Concluido || t.item.titulo_id.empty()) return;
-    for(Transferencia &x : g_fila) if(x.id > t.id && x.estado == NaFila && x.item.tipo == ItemAtualizacao && x.item.titulo_id == t.item.titulo_id) {
+    for(Transferencia &x : g_fila) if(x.id > t.id && (x.estado == NaFila || x.estado == ParaInstalar) && x.item.tipo == ItemAtualizacao && x.item.titulo_id == t.item.titulo_id) {
         x.estado = t.estado;
+        x.pronto.clear();  // o arquivo fica: repetir não baixa de novo
         x.mensagem = "A atualização anterior não foi instalada. Repita aquela primeiro.";
         g_salvar = true;
     }
 }
 
+std::set<std::string> g_licencas;
+bool g_licencasLidas = false;
+void GuardarLicencas(std::set<std::string> l) { Guarda g(*g_t); g_licencas.swap(l); g_licencasLidas = true; }
+int g_entraram = 0, g_faltaram = 0, g_semCerteza = 0;  // para a tela contar, uma vez
+// De volta do instalador do PS3. Da última para a primeira: uma atualização troca os arquivos da anterior.
+void ConferirEntregues() {
+    std::vector<Transferencia> v;
+    { Guarda g(*g_t); for(const Transferencia &t : g_fila) if(t.entregue) v.push_back(t); }
+    std::set<std::string> entraram;
+    for(std::size_t i = v.size(); i-- > 0;) {
+        const Transferencia &t = v[i];
+        std::string titulo, erro;
+        Conferencia c = ConferirPacote(t.pronto, titulo, erro);
+        if(c == PacoteNaoEntrou && entraram.count(titulo)) c = PacoteEntrou;
+        if(c == PacoteEntrou) entraram.insert(titulo);
+        const bool baixado = ComecaCom(t.pronto, std::string(kPastaParciais) + "/");
+        std::string aviso = "Instalado";
+        if(c == PacoteSemComoSaber) aviso = "Entregue ao instalador do PS3, sem confirmação de que entrou";
+        if(c == PacoteEntrou && baixado && g_config.apagarPkg) ApagarTudo(t.pronto);
+        else if(c <= PacoteSemComoSaber && c != PacoteNaoEntrou && baixado && CriarPastas("/dev_hdd0/packages")) {
+            const std::string n = NomeLivre("/dev_hdd0/packages", TituloDoArquivo(t.item.arquivo) + ".pkg");
+            if(Renomear(t.pronto, n)) { g_procurar = true; aviso += ". O pacote ficou em /dev_hdd0/packages"; }
+        }
+        if(c == PacoteEntrou || c == PacoteSemComoSaber) Mudar(t.id, Concluido, aviso);
+        else Mudar(t.id, Falhou, "O instalador do PS3 não terminou. Aperte X para tentar de novo.");
+        Guarda g(*g_t);
+        ++(c == PacoteEntrou ? g_entraram : c == PacoteSemComoSaber ? g_semCerteza : g_faltaram);
+        if(Transferencia *x = PorId(t.id)) { x->entregue = false; x->pronto.clear(); PararSeguintes(Transferencia(*x)); }
+    }
+    if(!v.empty()) { g_salvar = true; PedirVarredura(); }
+}
+
 void TarefaFila() {
+    ConferirEntregues();
     for(;;) {
         Transferencia t;
         { Guarda g(*g_t); for(const Transferencia &x : g_fila) if(x.estado == NaFila) { t = x; break; } }
@@ -543,6 +601,7 @@ void TarefaDisco() {
             g_varrer = false;
             const u64 t0 = Milis();
             std::vector<Jogo> l = VarrerBiblioteca();
+            GuardarLicencas(LicencasDoConsole());
             if(!g_baseLida) { if(!LerArquivo(Local("jogos.tsv"), g_base, 4 << 20)) g_base.clear(); g_baseLida = true; }
             if(g_classes.empty()) { std::string t; if(LerArquivo(Local("catalogos/classes.tsv"), t, 1 << 20)) LerClasses(t, g_classes); }
             for(Jogo &j : l) {
@@ -552,7 +611,9 @@ void TarefaDisco() {
                 Ficha f;  // o nome do arquivo pode não ser o do jogo; o da base é
                 if(!j.nota && !s.empty() && FichaDoCodigo(j.id, f)) j.nota = NotaDe(TabelaDasNotas(), j.id, s, f.nome);
             }
-            Registrar("biblioteca: %d itens em %d ms", int(l.size()), int(Milis() - t0));
+            int fora = 0, faltam = 0;
+            for(const Jogo &j : l) { fora += j.foraDoMenu; faltam += j.semLicenca; }
+            Registrar("biblioteca: %d itens em %d ms; %d fora do menu do PS3, %d sem licença", int(l.size()), int(Milis() - t0), fora, faltam);
             {
                 Guarda g(*g_t);
                 g_lista.swap(l);
@@ -620,10 +681,9 @@ void CarregarConfig() {
         c.atualizarSozinho = j["atualizar_sozinho"].Log();
         c.versoesBeta = j["versoes_beta"].Log();
         c.contarHoras = j["contar_horas"].Log(true);
-        c.telaInicial = j["tela_inicial"].Log();
-        c.perguntouInicio = j["perguntou_inicio"].Log();
         c.voltar = j["voltar"].Log(true);
-        c.instalarPeloPs3 = j["instalar_pelo_ps3"].Log();
+        c.instalarPeloPs3 = j["instalador_do_ps3"].Log(true);  // a chave antiga, instalar_pelo_ps3, nascia desligada
+        c.foraAvisados = j["fora_avisados"].Str();
         c.mostrarFps = j["mostrar_fps"].Log();
         c.telaLenta = j["tela_lenta"].Log();
         c.lojasReunidas = j["lojas_reunidas"].Log();
@@ -670,10 +730,9 @@ void SalvarConfig() {
     j.Por("atualizar_sozinho", Json::DeLogico(g_config.atualizarSozinho));
     j.Por("versoes_beta", Json::DeLogico(g_config.versoesBeta));
     j.Por("contar_horas", Json::DeLogico(g_config.contarHoras));
-    j.Por("tela_inicial", Json::DeLogico(g_config.telaInicial));
-    j.Por("perguntou_inicio", Json::DeLogico(g_config.perguntouInicio));
     j.Por("voltar", Json::DeLogico(g_config.voltar));
-    j.Por("instalar_pelo_ps3", Json::DeLogico(g_config.instalarPeloPs3));
+    j.Por("instalador_do_ps3", Json::DeLogico(g_config.instalarPeloPs3));
+    j.Por("fora_avisados", g_config.foraAvisados);
     j.Por("mostrar_fps", Json::DeLogico(g_config.mostrarFps));
     Json vistas = Json::NovaLista();
     for(const std::string &x : g_config.lojasVistas) vistas.Juntar(x);
@@ -719,19 +778,17 @@ bool FichaDoCodigo(const std::string &id, Ficha &f) { return g_baseLida && Achar
 void MudarContagem(bool liga) {
     const bool insistir = Modulo() == ModuloTravou || Modulo() == ModuloFalhou;
     g_config.contarHoras = liga;
-    if(!liga) g_config.telaInicial = false;  // sem o módulo não há quem abra
     SalvarConfig();
     CriarTarefa("modulo", [liga, insistir]() { if(liga) LigarModulo(insistir); else DesligarModulo(); });
 }
-bool MudarInicio(bool liga) {
-    std::string e;
-    g_config.perguntouInicio = true;
-    const bool ok = MudarTelaInicial(liga, e);
-    if(ok) g_config.telaInicial = liga;
-    SalvarConfig();
-    if(!ok) Avisar("Não consegui mudar o início", e);
-    else Recado(liga ? "O Martini abre junto com o HEN" : "O console volta a abrir no menu do PS3");
-    return ok;
+bool LicencaNoConsole(const std::string &conteudo) { Guarda g(*g_t); return !g_licencasLidas || g_licencas.count(conteudo); }
+namespace { int g_saiuDoInicio = 0; std::string g_erroDoInicio; }
+bool SaiuDoInicio(std::string &erro) {
+    Guarda g(*g_t);
+    if(!g_saiuDoInicio) return false;
+    g_saiuDoInicio = 0;
+    erro = g_erroDoInicio;
+    return true;
 }
 
 void PedirMedidas() {
@@ -1027,7 +1084,7 @@ bool VemJunto(const ItemLoja &it) { return !it.titulo_id.empty() && !it.sha256.e
 bool Enfileirar(const ItemLoja &it, std::string &erro) {
     if(it.url.empty() || it.arquivo.empty() || it.arquivo.find('/') != std::string::npos) { erro = "Este item não tem um arquivo para baixar."; return false; }
     Guarda g(*g_t);
-    for(const Transferencia &t : g_fila) if(t.item.url == it.url && t.estado <= Instalando) { erro = "Este item já está na fila."; return false; }
+    for(const Transferencia &t : g_fila) if(t.item.url == it.url && t.estado < Concluido) { erro = "Este item já está na fila."; return false; }
     for(std::size_t i = 0; i < g_fila.size(); ++i) if(g_fila[i].item.url == it.url) { g_fila.erase(g_fila.begin() + i); break; }
     Transferencia t;
     t.id = g_proximo++;
@@ -1042,7 +1099,7 @@ void CancelarItem(int id) {
     Transferencia *t = PorId(id);
     if(!t) return;
     t->cancelar = true;
-    if(t->estado == NaFila) { t->estado = Cancelado; t->mensagem = "Cancelado."; g_salvar = g_sobras = true; PararSeguintes(Transferencia(*t)); }
+    if(t->estado == NaFila || t->estado == ParaInstalar) { t->pronto.clear(); t->estado = Cancelado; t->mensagem = "Cancelado."; g_salvar = g_sobras = true; PararSeguintes(Transferencia(*t)); }
 }
 void RepetirItem(int id) {
     Guarda g(*g_t);
@@ -1052,12 +1109,44 @@ void RepetirItem(int id) {
 void LimparTerminados() {
     Guarda g(*g_t);
     std::vector<Transferencia> r;
-    for(const Transferencia &t : g_fila) if(t.estado <= Instalando) r.push_back(t);
+    for(const Transferencia &t : g_fila) if(t.estado < Concluido) r.push_back(t);
     g_fila.swap(r);
     g_salvar = g_sobras = true;
 }
 std::vector<Transferencia> Fila() { Guarda g(*g_t); return g_fila; }
 int EmAndamento() { Guarda g(*g_t); int n = 0; for(const Transferencia &t : g_fila) n += t.estado <= Instalando; return n; }
+int Prontos() { Guarda g(*g_t); int n = 0; for(const Transferencia &t : g_fila) n += t.estado == ParaInstalar; return n; }
+bool HaProntoNovo() {
+    Guarda g(*g_t);
+    bool ha = false;
+    for(const Transferencia &t : g_fila) { if(t.estado <= Instalando) return false; ha = ha || (t.estado == ParaInstalar && t.oferecer); }
+    if(ha) for(Transferencia &t : g_fila) t.oferecer = false;
+    return ha;
+}
+bool EntregaConferida(int &entraram, int &faltaram, int &semCerteza) {
+    Guarda g(*g_t);
+    for(const Transferencia &t : g_fila) if(t.entregue) return false;  // ainda conferindo
+    entraram = g_entraram; faltaram = g_faltaram; semCerteza = g_semCerteza;
+    g_entraram = g_faltaram = g_semCerteza = 0;
+    return entraram + faltaram + semCerteza > 0;
+}
+bool InstalarProntos(std::string &erro) {
+    std::vector<std::string> l;
+    std::vector<int> quais;
+    std::size_t letras = 0;
+    {
+        Guarda g(*g_t);
+        for(Transferencia &t : g_fila) if(t.estado == ParaInstalar && (letras += t.pronto.size() + 1) < kMaxListaDeInstalacao) { l.push_back(t.pronto); quais.push_back(t.id); t.entregue = true; t.estado = Instalando; }
+    }
+    if(l.empty()) { erro = "Nenhum pacote esperando."; return false; }
+    // Gravado antes do pedido: ao voltar, é a fila que diz o que conferir.
+    SalvarFila();
+    if(PedirInstalacao(l)) return true;
+    { Guarda g(*g_t); for(int id : quais) if(Transferencia *t = PorId(id)) { t->entregue = false; t->estado = ParaInstalar; } }
+    SalvarFila();
+    erro = "O módulo do Martini não está rodando. Veja em Ajustes, Jogos.";
+    return false;
+}
 
 namespace { bool Instalando_() { for(const Transferencia &t : g_fila) if(t.estado == Instalando) return true; return false; } }
 bool AlgoInstalando() { Guarda g(*g_t); return g_pausa || Instalando_(); }
@@ -1091,15 +1180,16 @@ void IniciarServicos() {
     g_sobras = true;
     PedirVarredura();
     PedirPacotes();
+    if(g_config.contarHoras) AnunciarCarga();
     CriarTarefa("modulo", []() {
-        if(!g_config.contarHoras && !g_config.telaInicial) return;
+        std::string erro;
+        const bool saiu = SairDoInicio(erro);
+        if(saiu || !erro.empty()) { Guarda g(*g_t); g_saiuDoInicio = saiu ? 1 : 2; g_erroDoInicio = erro; }
+        if(!g_config.contarHoras) return;
         Dormir(3000);  // com a tela já no ar: se a carga travar o console, dá para ver que foi ela
         LigarModulo();
         MudarVolta(g_config.voltar);
         if(g_config.ventoinha) MudarVentoinha(g_config.ventoinha, g_config.alvo, g_config.fixa);
-        std::string e;
-        // Reinstalar o HEN apaga a lista de início; a escolha da pessoa continua valendo.
-        if(g_config.telaInicial && Modulo() == ModuloAtivo && !ListaDeInicioEmDia() && !MudarTelaInicial(true, e)) Registrar("tela inicial: %s", e.c_str());
     });
     CriarTarefa("disco", TarefaDisco);
     CriarTarefa("loja", TarefaLoja);

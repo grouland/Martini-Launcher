@@ -222,6 +222,14 @@ std::vector<int> Selecionar(const std::vector<Jogo> &jogos, const Usos &u, const
     return r;
 }
 
+void TitulosNoBanco(const std::string &d, const std::set<std::string> &codigos, std::set<std::string> &achados) {
+    for(std::size_t p = d.find('\0', 9); p != std::string::npos; p = d.find('\0', p + 1)) {
+        if(d[p - 1] < '0' || d[p - 9] < '0') continue;  // quase todos os zeros param aqui, sem criar texto
+        const auto i = codigos.find(d.substr(p - 9, 9));
+        if(i != codigos.end()) achados.insert(*i);
+    }
+}
+
 std::string EscreverUsos(const Usos &u) {
     Json r = Json::NovoObjeto();
     for(const auto &x : u) {

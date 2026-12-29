@@ -99,7 +99,7 @@ void Cartao(float x, float y, float w, const std::string &rotulo, const std::str
 }
 
 const Transferencia *NaFilaDe(const std::vector<Transferencia> &f, const std::string &url) {
-    for(const Transferencia &t : f) if(t.item.url == url && t.estado <= Instalando) return &t;
+    for(const Transferencia &t : f) if(t.item.url == url && t.estado < Concluido) return &t;
     return 0;
 }
 
@@ -521,7 +521,7 @@ void DesenharLista(const std::vector<Transferencia> &fila, float topo, float dt)
             if(i.tipo == ItemDemo) sub = "Demonstração   " + sub;
             const Transferencia *t = NaFilaDe(fila, i.url);
             const std::string aqui = i.tipo == ItemJogo || i.tipo == ItemDemo ? VersaoAqui(i.titulo_id) : "", tem = i.tipo == ItemAtualizacao ? VersaoAqui(p.codigo) : "";
-            if(t) { fim = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando"; if(t->estado != NaFila && t->total) fim += " " + Numeral((unsigned long)(t->feito * 100 / t->total)) + "%"; cor = kOliva; }
+            if(t) { fim = NomeDoEstado(t->estado); if((t->estado == Baixando || t->estado == Instalando) && t->total) fim += " " + Numeral((unsigned long)(t->feito * 100 / t->total)) + "%"; cor = kOliva; }
             else if(!aqui.empty() || (!tem.empty() && tem != "?" && !i.versao.empty() && tem >= i.versao)) { fim = i.tipo == ItemAtualizacao ? "Instalada" : "Instalado"; cor = kOliva; }
         }
         const float wf = fim.empty() ? 0 : LarguraTexto(FPequena, fim) + 20;
@@ -599,8 +599,8 @@ void DesenharTitulo(float dt) {
         std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : !Avulso() && p.listas[SeVersoes].size() > 1 ? "Escolher versão" : Extensao(p.item.arquivo) == "pkg" || (Extensao(p.item.arquivo) == "zip" && !DiscoEmZip(p.item) && !p.item.titulo_id.empty()) ? "Baixar e instalar" : "Baixar";
         if(t && !abre) {
             char v[40];
-            acao = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando";
-            if(t->estado != NaFila && t->total) { snprintf(v, sizeof v, " %d%%", int(t->feito * 100 / t->total)); acao += v; }
+            acao = t->estado == ParaInstalar ? "Instalar" : NomeDoEstado(t->estado);
+            if((t->estado == Baixando || t->estado == Instalando) && t->total) { snprintf(v, sizeof v, " %d%%", int(t->feito * 100 / t->total)); acao += v; }
         }
         const float w = LarguraTexto(FBotao, acao) + 90;
         if(loja && p.foco < 0) Foco(x - 4, 146, w + 8, 56, 28, g_relogio);

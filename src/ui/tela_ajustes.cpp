@@ -17,7 +17,7 @@ enum { SecTela, SecSons, SecJogos, SecPacotes, SecLojas, SecAtualizacao, SecSobr
 struct Secao { Simbolo icone; const char *grupo, *nome, *texto, *nota; int pagina; };
 const char kNaHora[] = "Cada mudança é gravada no console na hora, como no menu do PS3.";
 const Secao kSecoes[SecTotal] = {
-    {STela, "Martini", "Tela inicial", "O que acontece ao ligar o console, e a imagem do Martini.", "Se o HEN não terminar de ativar, segure R2 ao ativá-lo: ele liga sem abrir o Martini.", -1},
+    {STela, "Martini", "Tela", "A imagem do Martini.", "Estas opções valem só para o Martini. As dos jogos ficam em Vídeo.", -1},
     {SFone, "", "Música e sons", "O que se ouve no Martini.", "A música para sozinha ao abrir um jogo e ao suspender o console.", -1},
     {SJogos, "", "Jogos", "Como os jogos são abertos e o que fazer ao sair deles.", "Os jogos são procurados no disco do PS3 e nos pendrives, em PS3ISO, GAMES e PSXISO.", PagJogos},
     {SPacote, "", "Pacotes", "Instalar arquivos PKG e temas que já estão no console ou num pendrive.", "Copie os arquivos para a raiz do pendrive ou para a pasta packages.", -1},
@@ -120,13 +120,6 @@ void MudarContagemComAviso() {
                   : "O HEN recusou o módulo, ou ele não respondeu. A volta dos jogos, as horas e a ventoinha dependem dele.", op);
         return;
     }
-    if(Modulo() == ModuloAtivo && g_config.telaInicial) {
-        std::vector<Opcao> op;
-        op.push_back(Opcao{"Manter ligado", std::function<void()>(), false});
-        op.push_back(Opcao{"Desligar", []() { MudarContagem(false); }, true});
-        AbrirMenu("Desligar o módulo?", "É ele que abre o Martini com o console, faz a volta dos jogos, conta as horas e cuida da ventoinha.", op);
-        return;
-    }
     MudarContagem(Modulo() != ModuloAtivo);
 }
 
@@ -207,6 +200,12 @@ void Confirmar(const std::string &titulo, const std::string &texto, const std::s
 }
 
 }
+void RefazerBanco(const std::string &titulo, const std::string &texto) {
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Agora não", std::function<void()>(), false});
+    op.push_back(Opcao{"Reiniciar e refazer a lista", []() { Executar(ReconstruirBanco); }, false});
+    AbrirMenu(titulo, texto + "O console reinicia e refaz a lista de jogos do menu. Pode levar vários minutos; não o desligue nesse tempo. Jogos e saves ficam; listas de músicas e fotos podem se perder. Depois, ative o HEN de novo.", op);
+}
 void ReiniciarComAviso() { Confirmar("Reiniciar o console?", "O HEN precisa ser ativado de novo depois.", "Reiniciar", Reiniciar); }
 namespace {
 
@@ -232,7 +231,6 @@ std::vector<Linha> Linhas(int secao) {
     std::vector<Linha> r;
     const std::function<void()> nada;
     if(secao == SecTela) {
-        r.push_back(Linha{"Abrir o Martini com o console", "Assim que o HEN é ativado.", g_config.telaInicial ? "Ligado" : "Desligado", []() { MudarInicio(!g_config.telaInicial); }, ""});
         static const std::vector<std::string> res = {"Automática", "720p", "A do console"};
         r.push_back(Linha{"Resolução do Martini", "Em 720p o console desenha menos e a tela fica mais fluida. Vale ao abrir de novo.", res[g_config.resolucao] + ", agora " + ResolucaoAtual(), []() {
             Escolher("Resolução do Martini", "Automática usa a do console e passa para 720p se a tela não chegar a 60 quadros por segundo. Os jogos não mudam.", res, g_config.resolucao,
@@ -246,6 +244,12 @@ std::vector<Linha> Linhas(int secao) {
         r.push_back(Linha{"Jogos em disco virtual", g_config.discoDireto ? "ISO, pasta e PS1: o jogo começa assim que você escolhe Abrir." : "O disco é montado, e você abre pelo menu do PS3.", g_config.discoDireto ? "Abrir direto" : "Só montar", []() { g_config.discoDireto = !g_config.discoDireto; SalvarConfig(); }, ""});
         r.push_back(Linha{"Voltar ao Martini ao sair de um jogo", VoltaTravou() ? "A última volta travou o console, e o Martini a desligou." : "Para os jogos que você abriu por aqui.", g_config.voltar && !VoltaTravou() ? "Ligado" : "Desligado", []() { g_config.voltar = !g_config.voltar || VoltaTravou(); EsquecerVolta(); SalvarConfig(); MudarVolta(g_config.voltar); }, ""});
         r.push_back(Linha{"Módulo do Martini", "Conta as horas, faz a volta dos jogos e cuida da ventoinha.", EstadoDaContagem(), MudarContagemComAviso, ""});
+        const int fora = int(std::count_if(g.jogos.begin(), g.jogos.end(), [](const Jogo &j) { return j.foraDoMenu; }));
+        if(fora) {
+            char n[24];
+            snprintf(n, sizeof n, fora == 1 ? "%d jogo" : "%d jogos", fora);
+            r.push_back(Linha{"Fora do menu do PS3", "Estão no disco, mas falta refazer a lista do console.", n, []() { RefazerBanco("Refazer a lista do PS3?", ""); }, "Refazer"});
+        }
         r.push_back(Linha{"Procurar jogos de novo", "Para o que você copiou com o Martini aberto.", Varrendo() ? "Procurando" : "", []() { PedirVarredura(); Recado("Procurando jogos"); }, "Procurar"});
         JuntarLinhasDoPs3(PagJogos, r);
     } else if(secao == SecPacotes) {
@@ -254,7 +258,7 @@ std::vector<Linha> Linhas(int secao) {
         snprintf(n, sizeof n, l.size() == 1 ? "%d arquivo" : "%d arquivos", int(l.size()));
         for(const PacoteLocal &p : l) r.push_back(Linha{p.nome, p.caminho, TamanhoLegivel(p.tamanho), [p]() { OpcoesDoPacote(p); }, "Instalar"});
         r.push_back(Linha{"Procurar pacotes de novo", "", ProcurandoPacotes() ? "Procurando" : l.empty() ? "Nenhum encontrado" : n, []() { PedirPacotes(); }, "Procurar"});
-        r.push_back(Linha{"Instalador preferido", g_config.instalarPeloPs3 ? "Fecha o Martini e abre o instalador do PS3." : "Instala sem sair daqui. Temas sempre vão pelo PS3.", g_config.instalarPeloPs3 ? "Do PS3" : "Do Martini", []() { g_config.instalarPeloPs3 = !g_config.instalarPeloPs3; SalvarConfig(); }, ""});
+        r.push_back(Linha{"Instalador preferido", g_config.instalarPeloPs3 ? "Fecha o Martini, instala e volta. O jogo entra no menu do PS3." : "Instala sem sair daqui, mas o jogo não aparece no menu do PS3.", g_config.instalarPeloPs3 ? "Do PS3" : "Do Martini", []() { g_config.instalarPeloPs3 = !g_config.instalarPeloPs3; SalvarConfig(); }, ""});
         r.push_back(Linha{"Depois de instalar", g_config.apagarPkg ? "O pacote sai do disco do console. Nada é apagado de pendrives." : "O pacote fica em /dev_hdd0/packages.", g_config.apagarPkg ? "Apagar" : "Guardar", []() { g_config.apagarPkg = !g_config.apagarPkg; SalvarConfig(); }, ""});
     } else if(secao == SecDesempenho) {
         if(Modulo() != ModuloAtivo) {

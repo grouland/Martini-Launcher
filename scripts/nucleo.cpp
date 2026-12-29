@@ -49,6 +49,29 @@ static void Cripto() {
     for(int i = 0; i < 1000000; i += 1000 + i % 7) u.Juntar(std::string(1000 + i % 7, 'a').data(), std::min(1000 + i % 7, 1000000 - i));
     IGUAL(u.Fechar(), "34aa973cd4c4daa4f61eeb2bdbad27316534016f");  // FIPS 180, um milhão de letras "a"
     const auto ficha = [](const char *c, const char *ver) { Sfo x; if(*c) x["CATEGORY"] = c; if(*ver) x["APP_VER"] = ver; return x; };
+    // Licença no cabeçalho do programa, com as medidas de um EBOOT de verdade.
+    const auto eboot = [](char licenca, const char *conteudo) {
+        std::string d(0x400, '\0');
+        d.replace(0, 3, "SCE");
+        d[0x5E] = 2; d[0x66] = 1;                       // informações em 0x200, com 0x100 bytes
+        d[0x203] = 1; d[0x207] = 0x30; d[0x233] = 2; d[0x237] = 0x40; d[0x273] = 3; d[0x277] = char(0x90);
+        d.replace(0x280, 3, "NPD"); d[0x28B] = licenca; d.replace(0x290, std::strlen(conteudo), conteudo);
+        return d;
+    };
+    std::string cont;
+    CONFERE(LicencaDoPrograma(eboot(2, "EP9000-NPEA00279_00-ICO0000000000001"), cont) == 2 && ExigeLicenca(2)); IGUAL(cont, "EP9000-NPEA00279_00-ICO0000000000001");
+    CONFERE(LicencaDoPrograma(eboot(3, "UP0001-NP0APOLLO_00-0000000000000000"), cont) == 3 && !ExigeLicenca(3));
+    CONFERE(LicencaDoPrograma(eboot(9, "x"), cont) == 0 && LicencaDoPrograma("", cont) == 0 && LicencaDoPrograma(std::string("SCE\0", 4) + std::string(200, '\xff'), cont) == 0);
+    for(std::size_t i = 0; i < 0x400; i += 7) LicencaDoPrograma(eboot(2, "x").substr(0, i), cont);  // cortado não lê fora
+    {
+        const std::set<std::string> quais = {"NPEB90001", "NP0APOLLO", "NPUB31218"};
+        std::set<std::string> achados;
+        const std::string banco = std::string("\0\x09", 2) + "0\x17\x98NPEB90001" + std::string(4, '\0') + "npub31218" + std::string(1, '\0') + "NP0APOLLOX" + std::string(1, '\0') + "NPUB31218";
+        TitulosNoBanco(banco, quais, achados);
+        CONFERE(achados.size() == 1 && achados.count("NPEB90001"));  // minúsculas, nome maior e texto sem fim não valem
+        TitulosNoBanco("", quais, achados); TitulosNoBanco(std::string(20, '\0'), quais, achados);
+        CONFERE(achados.size() == 1);
+    }
     CONFERE(FicaAFicha(ficha("HG", "01.00"), ficha("GD", "")) && !FicaAFicha(ficha("HG", "01.00"), ficha("HG", "01.02")) && FicaAFicha(ficha("DG", "01.00"), ficha("GD", "01.01")) && !FicaAFicha(ficha("", ""), ficha("GD", "")));
     CONFERE(FicaAFicha(ficha("GD", "01.02"), ficha("GD", "")) && FicaAFicha(ficha("GD", "01.10"), ficha("GD", "01.02")) && !FicaAFicha(ficha("GD", "01.02"), ficha("GD", "01.03")) && !FicaAFicha(ficha("GD", ""), ficha("GD", "")));
     Sha256 a; a.Juntar("abc", 3);

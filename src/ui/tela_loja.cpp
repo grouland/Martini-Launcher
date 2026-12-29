@@ -4,7 +4,9 @@
 #include <algorithm>
 #include <cstdio>
 #include <map>
+#include "../core/formatos.hpp"
 #include "../core/texto.hpp"
+#include "ajustes.hpp"
 #include "../ps3/console.hpp"
 
 namespace martini {
@@ -83,11 +85,25 @@ std::string Rotulo(const ItemLoja &it) {
 }
 void MiniaturaDoItem(const ItemLoja &it, float x, float y, float w, float h, float a) { Miniatura(Pedir(CapaDe(it)), it.nome, Rotulo(it), x, y, w, h, a); }
 
+}
 const char *NomeDoEstado(EstadoItem e) {
-    static const char *n[] = {"Na fila", "Baixando", "Instalando", "Concluído", "Falhou", "Cancelado"};
+    static const char *n[] = {"Na fila", "Baixando", "Instalando", "Pronto para instalar", "Concluído", "Falhou", "Cancelado"};
     return n[e];
 }
-
+void OferecerInstalacao() {
+    const int n = Prontos(), falta = EmAndamento();
+    if(!n) return;
+    char t[48];
+    snprintf(t, sizeof t, n == 1 ? "Instalar agora" : "Instalar os %d agora", n);
+    std::vector<Opcao> op;
+    op.push_back(Opcao{t, []() {
+        std::string e;
+        if(!PodeFechar()) return;
+        if(InstalarProntos(e)) g.sair = true; else Recado(e, true);
+    }, false});
+    op.push_back(Opcao{"Depois", std::function<void()>(), false});
+    AbrirMenu(n == 1 ? "Download pronto para instalar" : "Downloads prontos para instalar", std::string(VoltaTravou() ? "O Martini fecha e o PS3 instala. Depois, abra o Martini de novo. Assim" : "O Martini fecha, o PS3 instala e o Martini volta. Assim") + std::string(" o jogo também aparece no menu do PS3. ") +
+              (falta ? "O que ainda está baixando continua de onde parou." : n == 1 ? "Se escolher depois, ele espera em Downloads." : "Se escolher depois, eles esperam em Downloads."), op);
 }
 
 namespace {
@@ -98,9 +114,12 @@ void PorNaFila(const ItemLoja &it) {
 }
 }
 void PedirDownload(const ItemLoja &it) {
+    for(const Transferencia &t : Fila()) if(t.item.url == it.url && t.estado == ParaInstalar) { OferecerInstalacao(); return; }
     std::string aviso;
+    const bool daStore = (it.tipo == ItemJogo || it.tipo == ItemDlc) && CodigoDeJogo(it.titulo_id) && !it.conteudo.empty() && it.url.find(".playstation.net/") != std::string::npos;
     if(MexeNoSistema(it)) aviso = "Este pacote pode trocar arquivos do sistema do PS3. Na versão de firmware errada, o console pode parar de ligar. Confira antes na página do autor.";
     else if(it.soCfw && !VersaoDoHen().empty()) aviso = "A loja diz que este é só para CFW. Neste console, com HEN, ele pode não abrir.";
+    else if(daStore && !LicencaNoConsole(it.conteudo)) aviso = "Este é da PlayStation Store. Se for pago, o PS3 só abre com a licença da conta que o comprou, e ela não está neste console. O Martini não fornece licenças.";
     if(aviso.empty()) { PorNaFila(it); return; }
     std::vector<Opcao> op;
     op.push_back(Opcao{"Não instalar", std::function<void()>(), false});
@@ -210,10 +229,10 @@ void DesenharLoja(float dt) {
 
         std::string est;
         u32 cor = kTexto2;
-        for(const Transferencia &t : fila) if(t.item.url == it.url && t.estado <= Instalando) {
+        for(const Transferencia &t : fila) if(t.item.url == it.url && t.estado < Concluido) {
             est = NomeDoEstado(t.estado);
             cor = kOliva;
-            if(t.estado != NaFila && t.total) { char p[8]; snprintf(p, sizeof p, " %d%%", int(t.feito * 100 / t.total)); est += p; }
+            if((t.estado == Baixando || t.estado == Instalando) && t.total) { char p[8]; snprintf(p, sizeof p, " %d%%", int(t.feito * 100 / t.total)); est += p; }
         }
         if(est.empty() && !aqui.empty()) { est = TemAtualizacao(it.versaoApp.empty() ? it.versao : it.versaoApp, aqui) ? "Atualização" : "Instalado"; if(est != "Instalado") cor = kOliva; }
         const float we = est.empty() ? 0 : LarguraTexto(FPequena, est) + 20;
@@ -254,7 +273,13 @@ void TratarDownloads(u32 b) {
     if(b & BQuadrado) { LimparTerminados(); g_dFoco = 0; return; }
     if(!(b & BX) || g_dFoco >= n) return;
     const Transferencia t = f[g_dFoco];
-    if(t.estado <= Instalando) {
+    if(t.estado == ParaInstalar) {
+        std::vector<Opcao> op;
+        op.push_back(Opcao{"Instalar", OferecerInstalacao, false});
+        op.push_back(Opcao{"Fechar", std::function<void()>(), false});
+        op.push_back(Opcao{"Apagar o que foi baixado", [t]() { CancelarItem(t.id); }, true});
+        AbrirMenu(t.item.nome, "Já foi baixado e espera a instalação.", op);
+    } else if(t.estado <= Instalando) {
         std::vector<Opcao> op;
         op.push_back(Opcao{"Continuar baixando", std::function<void()>(), false});
         op.push_back(Opcao{"Cancelar", [t]() { CancelarItem(t.id); }, true});
@@ -283,7 +308,7 @@ void DesenharDownloads(float dt) {
         if(!t.titulo.empty()) it.titulo_id = t.titulo;
         MiniaturaDoItem(it, x + 14, y + 13, 68, 68, a);
         const std::string e = NomeDoEstado(t.estado);
-        const u32 cor = t.estado == Falhou ? kErro : t.estado == Concluido || anda ? kOliva : kTexto2;
+        const u32 cor = t.estado == Falhou ? kErro : t.estado == Concluido || t.estado == ParaInstalar || anda ? kOliva : kTexto2;
         const float we = LarguraTexto(FBotao, e);
         Texto(FBotao, x + gw - 22 - we, y + 14, e, ComAlfa(cor, a));
         Texto(FCorpo, x + 102, y + 14, t.item.nome, ComAlfa(kTexto, a), gw - 156 - we);
@@ -296,6 +321,7 @@ void DesenharDownloads(float dt) {
             }
             Barra(x + 102, y + 76, gw - 124, t.total ? float(double(t.feito) / t.total) : 0, kOliva);
         } else if(t.estado == NaFila) s = t.item.tamanho ? TamanhoLegivel(t.item.tamanho) : "Aguardando a vez";
+        else if(t.estado == ParaInstalar) s = (t.item.tamanho ? TamanhoLegivel(t.item.tamanho) + "   " : "") + "Baixado. Aperte X para instalar pelo PS3.";
         Texto(FPequena, x + 102, y + 45, s, ComAlfa(kTexto2, a), gw - 124);
     }
     Texto(FTitulo, kMargem, 92, "Downloads", kTexto);
@@ -303,8 +329,8 @@ void DesenharDownloads(float dt) {
     if(n) {
         const Transferencia &t = f[g_dFoco];
         std::vector<Dica> d;
-        if(t.estado != Concluido || JogoPeloCodigo(t.titulo)) d.push_back(Dica{BX, t.estado <= Instalando ? "Cancelar" : t.estado == Concluido ? "Abrir" : "Tentar de novo"});
-        if(EmAndamento() < n) d.push_back(Dica{BQuadrado, "Limpar terminados"});
+        if(t.estado != Concluido || JogoPeloCodigo(t.titulo)) d.push_back(Dica{BX, t.estado == ParaInstalar ? "Instalar" : t.estado <= Instalando ? "Cancelar" : t.estado == Concluido ? "Abrir" : "Tentar de novo"});
+        if(EmAndamento() + Prontos() < n) d.push_back(Dica{BQuadrado, "Limpar terminados"});
         Dicas(d);
     }
 }

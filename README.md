@@ -1,6 +1,6 @@
 # Martini Launcher
 
-**A tela inicial do seu PS3 com HEN: abre os jogos, conta as horas, mostra os troféus e baixa e instala novos.**
+**O launcher do seu PS3 com HEN: abre os jogos, conta as horas, mostra os troféus e baixa e instala novos.**
 
 ![Tela principal](docs/imagens/tela-principal.png)
 
@@ -10,14 +10,14 @@
 
 | O que você faz | O que você recebe |
 |---|---|
-| Responde "Sim" na primeira abertura | O Martini abre sozinho quando o HEN liga e volta quando você fecha um jogo |
 | Abre o Martini | Uma fileira com os jogos que você usou há pouco, com horas, troféus e ações à mão |
 | Abre a Biblioteca | Tudo o que está no console, em abas por aparelho, homebrews e favoritos. Você cria as suas abas, move jogos entre elas e junta jogos em coleções |
+| Fecha um jogo aberto pelo Martini | O console volta para o Martini |
 | Abre os detalhes de um título | Capa, banner, estúdio, ano, gênero, horas jogadas e troféus |
 | Abre os Troféus | Todos os jogos com troféus, a porcentagem de cada um e o que falta |
 | Abre Jogos ou Portados | Os jogos de todas as lojas juntos, um cartão por jogo, com versões, complementos e atualizações na página dele: os melhor e os pior avaliados, os mais baixados, as novidades, gêneros, ordem, filtros e busca |
-| Escolhe um item na Loja | O arquivo é baixado, conferido e instalado; dá para abrir em seguida |
-| Abre um PKG do pendrive | Ele é instalado em Ajustes → Pacotes, sem sair do Martini |
+| Escolhe um item na Loja | O arquivo é baixado e conferido, e o próprio PS3 o instala: o Martini fecha, espera e volta. O jogo aparece nele e no menu do PS3 |
+| Abre um PKG do pendrive | Ele é instalado em Ajustes → Pacotes |
 | Quer ajustar o console | Rede, vídeo, som, idioma, energia, controle dos pais, ventoinha e opções do HEN, sem sair do Martini |
 | Quer desligar | O botão ao lado de Ajustes tem Desligar, Reiniciar e Suspender, que corta a imagem na TV e deixa os downloads seguirem; qualquer botão do controle volta. O PS3 não tem modo de repouso: suspenso, ele continua ligado |
 | Abre a Loja sem internet | As listas e as capas já vêm no pacote. Os homebrews essenciais já vêm dentro do Martini e são instalados na hora, menos o ManaGunZ, que é baixado |
@@ -34,26 +34,34 @@
 
 O pendrive só é preciso na primeira vez. Depois, o Martini se atualiza sozinho pela internet.
 
-A pré-release **1.2.2-beta.3** corrige o que deve ser a causa do travamento ao ativar o HEN com o Martini como tela inicial, e a volta depois de um jogo. As duas
-correções ainda precisam de confirmação em consoles reais. Quem já usa o Martini pode recebê-la pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
+Quem já usa o Martini recebe as versões de teste pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
 **Procurar atualização**. A atualização mantém os ajustes, as lojas cadastradas, os favoritos e os downloads atuais, e acrescenta as novas lojas.
 
-## Martini como tela inicial
+## Se o console travar ao ativar o HEN
 
-Na primeira abertura com o HEN ativo, o Martini pergunta se deve ser a tela inicial. Com "Sim":
+Até a 1.2.2-beta.3, o Martini podia abrir junto com o HEN, e em alguns consoles isso travava o desbloqueio. A opção foi retirada.
+Se o seu trava depois da mensagem "Welcome to PS3HEN":
 
-- toda vez que você ativar o HEN, ele abre sozinho, uns 15 segundos depois;
-- quando você fecha um jogo, o console volta para ele;
-- **para ficar no menu do PS3, aperte R2** enquanto o aviso "Abrindo o Martini" está na tela.
+1. No computador, crie um arquivo vazio chamado `boot_plugins.txt` na raiz de um pendrive FAT32.
+2. Desligue o console no botão, ligue de novo e ponha o pendrive em uma das portas USB da frente. Deixe só ele.
+3. Espere o pendrive aparecer no menu e ative o HEN. Ele usa a lista do pendrive no lugar da do disco, e não carrega nenhum módulo,
+   nem o webMAN MOD. Nada é apagado.
+4. Instale a versão nova e abra o Martini uma vez: ele tira a própria linha do `/dev_hdd0/boot_plugins.txt` e mantém as dos outros programas.
+5. Tire o pendrive e reinicie. Os outros módulos voltam.
 
-Você muda isso em **Ajustes → Tela inicial**. Não precisa do webMAN MOD, e nada é gravado na
-memória interna do sistema: o Martini acrescenta uma linha ao `/dev_hdd0/boot_plugins.txt`, a lista de módulos
-que o próprio HEN carrega, e mantém as que já estavam lá.
+Segurar **R2** ao ativar o HEN também pula os módulos, mas ele lê o controle uma vez só, logo no começo. Segure antes de escolher Enable HEN.
+Se "Welcome to PS3HEN" aparecer, o R2 não foi lido.
 
-**Se o HEN não terminar de ativar:** segure **R2** ao escolher Enable HEN, até aparecer "Welcome to PS3HEN". Ele liga sem
-carregar nenhum módulo; abra o Martini e desligue a opção. Se não bastar, ponha um arquivo `boot_plugins.txt` vazio na raiz de um
-pendrive FAT32, na porta USB mais à direita: o HEN usa esse no lugar do que está no disco. Se uma partida não termina, o Martini não
-abre sozinho na seguinte. Se você reinstalar o HEN, abra o Martini uma vez para ligar de novo.
+Sem pendrive, apague o Martini pela coluna Jogo do menu do PS3, com triângulo, antes de ativar o HEN: ele pula módulo que não existe mais.
+Isso apaga também os ajustes, as horas de jogo e os favoritos do Martini.
+
+## Se um jogo não aparece ou não abre
+
+- **Está no Martini, mas não no menu do PS3:** foi instalado por uma versão antiga, que não avisava o console. Em **Ajustes → Jogos → Fora do menu
+  do PS3**, escolha refazer a lista. O console reinicia e pode levar vários minutos; jogos e saves ficam, mas listas de músicas e fotos
+  podem se perder. Ative o HEN de novo depois.
+- **"Falta a licença deste jogo":** jogo pago da PlayStation Store só abre com a licença da conta que o comprou. O Martini não a fornece.
+- **"Pronto para instalar" em Downloads:** falta a instalação. Aperte X no item.
 
 ## Ajustes do console
 
@@ -61,10 +69,10 @@ abre sozinho na seguinte. Se você reinstalar o HEN, abra o Martini uma vez para
 
 | Seção | O que tem |
 |---|---|
-| Tela inicial | Abrir com o console, resolução do Martini e quadros por segundo |
+| Tela | Resolução do Martini e quadros por segundo |
 | Música e sons | Quatro músicas de fundo e três conjuntos de sons de navegação, ou desligados |
 | Jogos | Abrir direto ou só montar, voltar ao Martini ao sair de um jogo, módulo |
-| Pacotes | PKG e temas no console ou no pendrive, pelo Martini ou pelo instalador do PS3 |
+| Pacotes | PKG e temas no console ou no pendrive, pelo instalador do PS3 ou pelo Martini. Só o do PS3 põe o jogo no menu do console |
 | Rede | Cabo ou sem fio, procurar redes, senha, IP, DNS, proxy, UPnP e servidores de mídia |
 | Vídeo e Som | Resolução, cores, descanso de tela e saída de som |
 | Filmes e Música | Idiomas, ampliação e som de BD e DVD, cópia de CDs e reprodução |
@@ -83,8 +91,8 @@ do PS3 faz, como Bluetooth, usuários, backup e acertar o relógio à mão, abre
 
 ![Detalhes de um jogo](docs/imagens/detalhes.png)
 
-- **Horas:** contam a partir da instalação do Martini, para jogos abertos por ele ou pelo menu do PS3. Se ele
-  não for a tela inicial, abra-o uma vez a cada vez que ligar o console. Sessões com menos de 10 segundos não entram.
+- **Horas:** contam a partir da instalação do Martini, para jogos abertos por ele ou pelo menu do PS3. Abra-o
+  uma vez a cada vez que ligar o console: é aí que a contagem começa. Sessões com menos de 10 segundos não entram.
 - **Troféus:** vêm do que o PS3 já gravou no console, do usuário que está ligado. O Martini só lê: não
   desbloqueia nem apaga troféus.
 - **Porcentagem de conclusão:** é a dos troféus, com os pesos do PS3: bronze 15, prata 30 e ouro 90; a platina não
@@ -227,7 +235,7 @@ Só `url` é obrigatório. Sem `icon` e `banner`, as imagens saem de dentro do p
 download em partes; com `title_id` de um jogo comercial, a capa e os dados vêm da GameTDB. Também servem listas CSV e TSV do PKGi, TSV do NoPayStation identificado pelo cabeçalho e um texto com um endereço por linha.
 As colunas RAP e de download de RAP não são importadas e são removidas antes de guardar o cache de uma lista NoPayStation.
 Títulos que exigem licença dependem da licença já disponível no console.
-Um `.pkg` é instalado, um `.iso` vai para `PS3ISO` e o resto vai para `/dev_hdd0/packages`. De um `.zip`, o Martini tira o `.pkg` e o instala; se houver vários, guarda todos para você escolher em Ajustes → Pacotes. Com `"system": "PS1"`, um `.bin`, `.iso` ou
+Um `.pkg` é instalado pelo PS3, um `.iso` vai para `PS3ISO` e o resto vai para `/dev_hdd0/packages`. De um `.zip`, o Martini tira o `.pkg` e o instala; se houver vários, guarda todos para você escolher em Ajustes → Pacotes. Com `"system": "PS1"`, um `.bin`, `.iso` ou
 `.zip` com a imagem vai para `PSXISO`, e a folha `.cue` é criada se faltar.
 
 ## Compilar

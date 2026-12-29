@@ -11,7 +11,7 @@
 namespace martini {
 
 #define MARTINI_ID "MARTINI00"
-#define MARTINI_VERSAO "1.2.2-beta.3"  // única fonte da versão; a tag da release é "v" mais isto
+#define MARTINI_VERSAO "1.2.3-beta.1"  // única fonte da versão; a tag da release é "v" mais isto
 extern const char kPasta[];   // /dev_hdd0/game/MARTINI00/USRDIR
 
 void IniciarSistema();        // antes de tudo: carrega a biblioteca de disco do console
@@ -79,6 +79,9 @@ private:
 
 // Extrai o PKG para /dev_hdd0/game/<título>. PkgPeloMenu: só o instalador do PS3 pode.
 // |proprio|: é a atualização do Martini, e só aceita pacote dele.
+// O instalador do PS3 não diz se deu certo: quem diz é o disco. |titulo| recebe o código do pacote.
+enum Conferencia { PacoteEntrou, PacoteNaoEntrou, PacoteSemComoSaber, PacoteInvalido };
+Conferencia ConferirPacote(const std::string &pkg, std::string &titulo, std::string &erro, bool soLer = false);  // |soLer|: só se o pacote presta
 enum ResultadoPkg { PkgInstalado, PkgFalhou, PkgInvalido, PkgPeloMenu };
 ResultadoPkg InstalarPkg(const std::string &pkg, std::function<bool(u64, u64)> progresso, std::string &titulo, std::string &erro, bool proprio = false);
 bool TrocandoArquivos();  // instante final de uma instalação: não encerre o programa agora

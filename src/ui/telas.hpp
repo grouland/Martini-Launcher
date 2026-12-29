@@ -70,6 +70,9 @@ void AbrirTitulo(const Conjunto &c);
 bool TituloAberto();
 void TratarTitulo(u32 b);     void DesenharTitulo(float dt);
 void PedirDownload(const ItemLoja &it);
+const char *NomeDoEstado(EstadoItem e);
+void OferecerInstalacao();            // fecha o Martini, o PS3 instala o que foi baixado e o Martini volta
+void RefazerBanco(const std::string &titulo, const std::string &texto);  // pergunta, reinicia e refaz as listas do menu do PS3
 
 // Onde está o controle em cada tela, num número só: o som de navegação toca quando ele muda.
 u32 PosicaoDoTitulo();

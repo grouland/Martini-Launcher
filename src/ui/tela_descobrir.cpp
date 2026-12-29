@@ -170,7 +170,7 @@ std::string Legenda(const ItemLoja &it, int ordem) {
 }
 // O que acontece com o item agora, ou "" se nada.
 std::string Situacao(const ItemLoja &it, const std::vector<Transferencia> &fila) {
-    for(const Transferencia &t : fila) if(t.item.url == it.url && t.estado <= Instalando) return t.estado == NaFila ? "Na fila" : t.estado == Baixando ? "Baixando" : "Instalando";
+    for(const Transferencia &t : fila) if(t.item.url == it.url && t.estado < Concluido) return NomeDoEstado(t.estado);
     return VersaoAqui(it.titulo_id).empty() ? "" : "Instalado";
 }
 

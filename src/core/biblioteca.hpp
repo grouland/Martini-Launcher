@@ -18,9 +18,12 @@ typedef std::map<std::string, Classe> Classes;
 void LerClasses(const std::string &tabela, Classes &c);  // "código<TAB>J" ou "código<TAB>A" por linha
 
 struct Jogo {
-    Jogo() : tipo(TipoApp), classe(SemClasse), iconePos(0), iconeTam(0), fundoPos(0), fundoTam(0), tamanho(0), nota(0) {}
+    Jogo() : tipo(TipoApp), classe(SemClasse), foraDoMenu(false), semLicenca(false), livre(false), iconePos(0), iconeTam(0), fundoPos(0), fundoTam(0), tamanho(0), nota(0) {}
     Tipo tipo;
     Classe classe;
+    bool foraDoMenu;      // instalado, mas o menu do PS3 não o conhece: foi extraído sem passar pelo instalador do console
+    bool semLicenca;      // da PlayStation Store, e a licença não está no console
+    bool livre;           // o programa não exige licença: pode ser aberto sem passar pelo menu do PS3
     std::string id;       // BLES01234, ou SCUS-94163 no PS1; vazio quando não deu para ler
     std::string trofeus;  // NPWR00000_00, o conjunto de troféus do jogo
     std::string nome;
@@ -81,6 +84,10 @@ bool Passa(const Jogo &j, const Usos &u, const Organizacao &o, int filtro);
 
 // Índices de |jogos| que passam no filtro e na busca. |recentes|: último aberto primeiro.
 std::vector<int> Selecionar(const std::vector<Jogo> &jogos, const Usos &u, const Organizacao &o, int filtro, const std::string &busca, bool recentes);
+
+// Marca em |achados| os |codigos| que aparecem em |pedaco| do banco do menu do PS3 (metadata_db_hdd), onde cada texto termina
+// em zero. Pedaços seguidos precisam se sobrepor em 9 bytes.
+void TitulosNoBanco(const std::string &pedaco, const std::set<std::string> &codigos, std::set<std::string> &achados);
 
 std::string EscreverUsos(const Usos &u);
 void LerUsos(const std::string &json, Usos &u);
