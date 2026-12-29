@@ -3,9 +3,10 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <map>
 #include <new>
-#include <set>
 #include <vector>
 #include "../core/cripto.hpp"
 #include "../core/formatos.hpp"
@@ -25,12 +26,16 @@ const int kFusao = 14;  // pontos em que o ícone largo se mistura ao halo
 const int kVagas = 56, kHaloL = 48, kHaloA = 27, kFundoL = 1280, kFundoA = 720;
 enum Estado { Livre, Pedida, Lendo, Pronta, Falhou };
 
-struct Vaga { std::string chave, fonte; u64 pos, tam, uso; volatile int estado; bool remota; int melhora; Capa capa; Vaga() : pos(0), tam(0), uso(0), estado(Livre), remota(false), melhora(0) {} };
-enum { NadaMelhor, FaltaMelhor, ChegouMelhor };
-Vaga g_vagas[kVagas], g_fundos[2];
+struct Vaga { std::string chave, fonte; u64 pos, tam, uso; volatile int estado; bool remota; int melhora; u64 volta; Capa capa; Vaga() : pos(0), tam(0), uso(0), estado(Livre), remota(false), melhora(0), volta(0) {} };  // volta: quando tentar de novo a que falhou
+enum { NadaMelhor, FaltaMelhor, BuscandoMelhor, ChegouMelhor };
+const int kMinis = 8, kTarefasDeRede = 3;
+Vaga g_vagas[kVagas], g_minis[kMinis], g_faixas[2], g_fundos[2];
 Trava *g_trava;
 u64 g_quadro = 1;
-std::set<std::string> g_semImagem;  // endereços que já falharam nesta sessão
+// Endereços que falharam, e quando vale tentar de novo. O que o servidor diz que não existe também fica no disco.
+std::map<std::string, u64> g_semImagem;
+const u64 kSemPrazo = ~0ull, kDiasSemImagem = 15;
+Trava *g_abrindo;                   // uma imagem da internet aberta por vez: três ao mesmo tempo pesariam na tela
 
 typedef std::vector<u32> Pixels;
 
@@ -53,6 +58,40 @@ void Reduzir(const u8 *o, int ow, int oh, float x0, float y0, float w, float h, 
             for(int i = a; i < b; ++i) { const u8 *p = o + (i * ow + c) * 4; for(int j = c; j < e; ++j, p += 4) { r += p[0]; g += p[1]; bl += p[2]; al += p[3]; ++n; } }
             d[y * dw + x] = (al / n) << 24 | (r / n) << 16 | (g / n) << 8 | bl / n;
         }
+    }
+}
+
+// Imagem menor que o lugar dela: mistura os vizinhos, para os pontos não aparecerem.
+void Ampliar(const u8 *o, int ow, int oh, float x0, float y0, float w, float h, Pixels &d, int dw, int dh) {
+    d.resize(dw * dh);
+    for(int y = 0; y < dh; ++y) {
+        const float sy = std::max(0.0f, std::min(oh - 1.001f, y0 + (y + 0.5f) * h / dh - 0.5f));
+        const int iy = int(sy), fy = int((sy - iy) * 256);
+        for(int x = 0; x < dw; ++x) {
+            const float sx = std::max(0.0f, std::min(ow - 1.001f, x0 + (x + 0.5f) * w / dw - 0.5f));
+            const int ix = int(sx), fx = int((sx - ix) * 256);
+            const u8 *p = o + (iy * ow + ix) * 4, *q = p + ow * 4;
+            u32 c[4];
+            for(int i = 0; i < 4; ++i) c[i] = ((p[i] * (256 - fx) + p[i + 4] * fx) * (256 - fy) + (q[i] * (256 - fx) + q[i + 4] * fx) * fy) >> 16;
+            d[y * dw + x] = c[3] << 24 | c[0] << 16 | c[1] << 8 | c[2];
+        }
+    }
+}
+
+// Escurece embaixo e à esquerda, onde o texto do destaque é escrito.
+void Sombrear(Pixels &p, int w, int h) {
+    for(int y = 0; y < h; ++y) for(int x = 0; x < w; ++x) {
+        const float a = std::max(0.0f, 1 - x / (w * 0.75f)), b = std::max(0.0f, (y - h * 0.25f) / (h * 0.75f));
+        const u32 k = u32(256 * (1 - 0.88f * std::min(1.0f, a * 0.75f + b * 0.75f))), c = p[y * w + x];
+        p[y * w + x] = 0xFF000000 | ((c >> 16 & 255) * k >> 8) << 16 | ((c >> 8 & 255) * k >> 8) << 8 | (c & 255) * k >> 8;
+    }
+}
+
+void Arredondar(Pixels &p, int w, int h, float raio) {
+    for(int y = 0; y < h; ++y) for(int x = 0; x < w; ++x) {
+        const float dx = x < raio ? raio - x - 0.5f : x >= w - raio ? x + 0.5f - (w - raio) : 0, dy = y < raio ? raio - y - 0.5f : y >= h - raio ? y + 0.5f - (h - raio) : 0;
+        const float a = dx > 0 && dy > 0 ? std::max(0.0f, std::min(1.0f, raio - std::sqrt(dx * dx + dy * dy) + 0.5f)) : 1;
+        p[y * w + x] = (p[y * w + x] & 0xFFFFFF) | u32(a * 255) << 24;
     }
 }
 
@@ -82,6 +121,26 @@ std::string Guardada(const std::string &lugar) {
     Sha256 h;
     h.Juntar(lugar.data(), lugar.size());
     return std::string(kPastaCapas) + "/" + h.Fechar().substr(0, 20);
+}
+
+bool NaoTem(const std::string &l) { Guarda g(*g_trava); const auto i = g_semImagem.find(l); return i != g_semImagem.end() && Milis() < i->second; }
+// |http|: 0 se a falha foi da rede, que pode voltar logo.
+void AnotarFalta(const std::string &l, int http) {
+    const bool acabou = http == 404 || http == 410;
+    Registrar("sem imagem (%d) em %s", http, l.c_str());
+    if(acabou) { char t[24]; snprintf(t, sizeof t, "%llu", (unsigned long long)Agora()); GravarArquivo(Guardada(l) + ".nada", t); }
+    Guarda g(*g_trava);
+    g_semImagem[l] = acabou ? kSemPrazo : Milis() + (http ? 600000 : 60000);
+}
+// Só na primeira vez que o endereço aparece na sessão.
+bool FaltaAnotada(const std::string &l) {
+    std::string s;
+    if(!LerArquivo(Guardada(l) + ".nada", s, 64)) return false;
+    const u64 quando = strtoull(s.c_str(), 0, 10), agora = Agora();
+    if(agora >= quando + kDiasSemImagem * 86400 || agora + 86400 < quando) { ApagarTudo(Guardada(l) + ".nada"); return false; }
+    Guarda g(*g_trava);
+    g_semImagem[l] = kSemPrazo;
+    return true;
 }
 
 bool LerDentro(Leitor &a, const Pkg &p, bool iso, const std::string &nome, std::string &d, u64 limite) {
@@ -136,23 +195,26 @@ Resultado Carregar(Vaga &v, bool fundo, bool rede) {
             if(Montar(v, fundo, d)) { v.melhora = falta ? FaltaMelhor : NadaMelhor; return Abriu; }
             continue;
         }
-        { Guarda g(*g_trava); if(g_semImagem.count(l)) continue; }
+        if(NaoTem(l)) continue;
         const std::string arq = Guardada(l);
         if(LerGravado(arq, d)) {
             if(Montar(v, fundo, d)) { v.melhora = NadaMelhor; return Abriu; }
             ApagarTudo(arq);
             // A mesma imagem voltaria igual: sem isto, a capa melhor seria baixada sem parar.
-            if(melhor) { Guarda g(*g_trava); g_semImagem.insert(l); continue; }
-        }
+            if(melhor) { Guarda g(*g_trava); g_semImagem[l] = kSemPrazo; continue; }
+        } else if(FaltaAnotada(l)) continue;
         if(!rede && melhor) { falta = true; continue; }
         if(!rede) return PrecisaDaRede;
         const bool dentro = ComecaCom(l, "icone:") || ComecaCom(l, "fundo:");
-        const bool veio = dentro ? TirarDoPacote(l.substr(6), l[0] == 'f', d) : EhHttp(l) && Buscar(l, d, x, e, 4 * 1024 * 1024);
+        int http = dentro ? 1 : 0;
+        const bool veio = dentro ? TirarDoPacote(l.substr(6), l[0] == 'f', d) : EhHttp(l) && Buscar(l, d, x, e, 4 * 1024 * 1024, &http);
+        if(!veio && http == 200) http = 0;  // caiu no meio: é a rede, e não falta da imagem
         std::string copia = d;
-        if(veio && Montar(v, fundo, d)) { GravarArquivo(arq, copia); return Abriu; }
-        Registrar("sem imagem em %s", l.c_str());
-        Guarda g(*g_trava);
-        g_semImagem.insert(l);
+        bool abriu = false;
+        if(veio) { Guarda g(*g_abrindo); abriu = Montar(v, fundo, d); }
+        if(abriu) { GravarArquivo(arq, copia); return Abriu; }
+        AnotarFalta(l, veio && !dentro ? 404 : http);  // veio, mas não é uma imagem: não vai mudar
+        if(!http && !veio) v.volta = Milis() + 60000;
     }
     return falta ? PrecisaDaRede : NaoAbriu;
 }
@@ -166,9 +228,13 @@ bool Montar(Vaga &v, bool fundo, std::string &d) {
     std::string().swap(d);
     Pixels p;
     if(fundo) {
-        const float r = float(w) / h, alvo = 16.0f / 9;
+        const int dl = v.capa.arte.larg, da = v.capa.arte.alt;
+        const float r = float(w) / h, alvo = float(dl) / da;
         const float cw = r > alvo ? h * alvo : w, ch = r > alvo ? h : w / alvo;
-        Reduzir(o, w, h, (w - cw) / 2, (h - ch) / 2, cw, ch, p, kFundoL, kFundoA);
+        if(cw < dl) Ampliar(o, w, h, (w - cw) / 2, (h - ch) / 2, cw, ch, p, dl, da);
+        else Reduzir(o, w, h, (w - cw) / 2, (h - ch) / 2, cw, ch, p, dl, da);
+        if(dl == kFaixaL) Sombrear(p, dl, da);
+        if(dl != kFundoL) Arredondar(p, dl, da, dl == kFaixaL ? 24 : 16);
         // A transparência fica: há fundos quase vazios, feitos para aparecer sobre o papel de parede do PS3.
         for(std::size_t i = 0; i < p.size(); ++i) v.capa.arte.pixels[i] = p[i];
         stbi_image_free(o);
@@ -238,17 +304,18 @@ bool BuscarMelhor(const std::string &fonte) {
         i = f + 1;
         if(!ComecaCom(l, "melhor:")) continue;
         const std::string url = l.substr(7);
-        { Guarda g(*g_trava); if(g_semImagem.count(url)) continue; }
+        if(NaoTem(url) || FaltaAnotada(url)) continue;
         std::string d, x, e;
-        int w = 0, h = 0, c = 0;
-        if(Buscar(url, d, x, e, 4 * 1024 * 1024) && stbi_info_from_memory((const u8 *)d.data(), d.size(), &w, &h, &c) && w > 1 && h > 1 && w <= 4096 && h <= 4096 && w * h <= 6000000 && GravarArquivo(Guardada(url), d)) return true;
-        Guarda g(*g_trava);
-        g_semImagem.insert(url);
+        int w = 0, h = 0, c = 0, http = 0;
+        const bool veio = Buscar(url, d, x, e, 4 * 1024 * 1024, &http), serve = veio && stbi_info_from_memory((const u8 *)d.data(), d.size(), &w, &h, &c) && w > 1 && h > 1 && w <= 4096 && h <= 4096 && w * h <= 6000000;
+        if(serve && GravarArquivo(Guardada(url), d)) return true;
+        // Só é falta o que o servidor disse que não tem, ou o que chegou inteiro e não é imagem. Queda no meio e disco cheio passam.
+        AnotarFalta(url, veio && !serve ? 404 : http == 200 ? 0 : http);
     }
     return false;
 }
 
-// Uma tarefa para o disco e outra para a internet: loja lenta não segura as capas locais. Toda imagem
+// Uma tarefa para o disco e outras para a internet: loja lenta não segura as capas locais. Toda imagem
 // começa na do disco e só passa para a outra se nada do que está no console serviu.
 void Trabalhar(bool remota) {
     for(;;) {
@@ -257,6 +324,8 @@ void Trabalhar(bool remota) {
         {
             Guarda g(*g_trava);
             for(Vaga &x : g_vagas) if(x.estado == Pedida && x.remota == remota && (!v || x.uso > v->uso)) v = &x;
+            if(!v) for(Vaga &x : g_minis) if(x.estado == Pedida && x.remota == remota && (!v || x.uso > v->uso)) { v = &x; fundo = true; }
+            if(!v) for(Vaga &x : g_faixas) if(x.estado == Pedida && x.remota == remota) { v = &x; fundo = true; }
             // Fundo só depois das capas à vista: elas aparecem antes.
             if(!v) for(Vaga &x : g_fundos) if(x.estado == Pedida && x.remota == remota) { v = &x; fundo = true; }
             // Quem já saiu da tela não gasta internet; se voltar, é pedido de novo.
@@ -267,7 +336,7 @@ void Trabalhar(bool remota) {
             std::string chave, fonte;
             if(remota) {
                 Guarda g(*g_trava);
-                for(Vaga &x : g_vagas) if(x.estado == Pronta && x.melhora == FaltaMelhor && x.uso + 30 > g_quadro) { v = &x; chave = x.chave; fonte = x.fonte; break; }
+                for(Vaga &x : g_vagas) if(x.estado == Pronta && x.melhora == FaltaMelhor && x.uso + 30 > g_quadro) { v = &x; chave = x.chave; fonte = x.fonte; x.melhora = BuscandoMelhor; break; }
             }
             if(!v) { Dormir(15); continue; }
             bool veio = false;
@@ -294,6 +363,8 @@ Vaga *Achar(Vaga *v, int n, const std::string &fonte, u64 pos, u64 tam) {
     for(int i = 0; i < n; ++i) {
         if(v[i].estado != Livre && v[i].chave == k) {
             v[i].uso = g_quadro;
+            // Faltou internet: tenta de novo, com a capa do nome na tela enquanto isso.
+            if(v[i].estado == Falhou && v[i].volta && Milis() > v[i].volta) { v[i].volta = 0; v[i].remota = false; v[i].estado = Pedida; }
             if(v[i].melhora != ChegouMelhor || v[i].estado != Pronta) return &v[i];
             // A nova carrega em outra vaga: esta ainda pode estar na fila do chip gráfico.
             v[i].estado = Livre;
@@ -304,7 +375,7 @@ Vaga *Achar(Vaga *v, int n, const std::string &fonte, u64 pos, u64 tam) {
         if(v[i].estado != Lendo && v[i].uso + 3 < g_quadro && (!velha || v[i].uso < velha->uso)) velha = &v[i];
     }
     if(!velha) return 0;
-    velha->chave = k; velha->fonte = fonte; velha->remota = false; velha->melhora = NadaMelhor; velha->pos = pos; velha->tam = tam; velha->uso = g_quadro;
+    velha->chave = k; velha->fonte = fonte; velha->remota = false; velha->melhora = NadaMelhor; velha->pos = pos; velha->tam = tam; velha->uso = g_quadro; velha->volta = 0;
     velha->capa.pronta = velha->capa.falhou = false; velha->capa.entrada = 0;
     velha->estado = Pedida;
     return velha;
@@ -316,22 +387,48 @@ std::string FichaGuardada(const std::string &url) { return Guardada(url) + ".sfo
 
 void IniciarImagens() {
     g_trava = new Trava;
+    g_abrindo = new Trava;
     g_quadro = 10;
     for(Vaga &v : g_vagas) { v.capa.arte = NovaTextura(kCapaL, kCapaA); v.capa.halo = NovaTextura(kHaloL, kHaloA); }
     for(Vaga &v : g_fundos) v.capa.arte = NovaTextura(kFundoL, kFundoA);
+    for(Vaga &v : g_minis) v.capa.arte = NovaTextura(kMiniL, kMiniA);
+    for(Vaga &v : g_faixas) v.capa.arte = NovaTextura(kFaixaL, kFaixaA);
     CriarTarefa("imagens", []() {
-        // As capas baixadas não crescem para sempre: passou da conta, começa de novo.
-        if(Listar(kPastaCapas).size() > 1500) ApagarTudo(kPastaCapas);
         CriarPastas(kPastaCapas);
         Trabalhar(false);
     });
-    CriarTarefa("icones", []() { Trabalhar(true); });
+    for(int i = 0; i < kTarefasDeRede; ++i) CriarTarefa("icones", []() { Trabalhar(true); });
+    CriarTarefa("limpeza", []() {
+        // As capas baixadas não crescem para sempre: passou da conta, saem as mais antigas.
+        Dormir(20000);
+        std::vector<std::pair<u64, std::string> > l;
+        for(const Entrada &e : Listar(kPastaCapas)) l.push_back(std::make_pair(u64(0), e.nome));
+        if(l.size() <= 4000) return;
+        for(auto &x : l) { x.first = DataDe(std::string(kPastaCapas) + "/" + x.second); Dormir(1); }
+        std::sort(l.begin(), l.end());
+        for(std::size_t i = 0; i < l.size() - 3000; ++i) ApagarTudo(std::string(kPastaCapas) + "/" + l[i].second);
+        Registrar("capas: %d das mais antigas apagadas", int(l.size() - 3000));
+    }, 2500);
 }
 
 Capa *PedirCapa(const std::string &fonte, u64 pos, u64 tam) {
     if(fonte.empty()) return 0;
     Guarda g(*g_trava);
     Vaga *v = Achar(g_vagas, kVagas, fonte, pos, tam);
+    return v ? &v->capa : 0;
+}
+
+Capa *PedirMini(const std::string &fonte) {
+    if(fonte.empty()) return 0;
+    Guarda g(*g_trava);
+    Vaga *v = Achar(g_minis, kMinis, fonte, 0, 0);
+    return v ? &v->capa : 0;
+}
+
+Capa *PedirFaixa(const std::string &fonte) {
+    if(fonte.empty()) return 0;
+    Guarda g(*g_trava);
+    Vaga *v = Achar(g_faixas, 2, fonte, 0, 0);
     return v ? &v->capa : 0;
 }
 
@@ -348,6 +445,8 @@ const Textura *PedirFundo(const std::string &fonte, u64 pos, u64 tam, float &opa
 void AvancarImagens(float dt) {
     ++g_quadro;
     for(Vaga &v : g_vagas) if(v.capa.pronta && v.capa.entrada < 1) { v.capa.entrada += dt * 5; if(v.capa.entrada > 1) v.capa.entrada = 1; }
+    for(Vaga &v : g_minis) if(v.capa.pronta && v.capa.entrada < 1) { v.capa.entrada += dt * 5; if(v.capa.entrada > 1) v.capa.entrada = 1; }
+    for(Vaga &v : g_faixas) if(v.capa.pronta && v.capa.entrada < 1) { v.capa.entrada += dt * 4; if(v.capa.entrada > 1) v.capa.entrada = 1; }
     for(Vaga &v : g_fundos) if(v.capa.pronta && v.capa.entrada < 1) { v.capa.entrada += dt * 2.5f; if(v.capa.entrada > 1) v.capa.entrada = 1; }
 }
 

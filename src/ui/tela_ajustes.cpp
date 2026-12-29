@@ -244,7 +244,7 @@ std::vector<Linha> Linhas(int secao) {
         r.push_back(LinhaDeSom("Sons de navegação", "Ao mover, entrar, voltar e nos avisos.", "Desligados", ConjuntosDeSons(), g_config.sons, MudarSons));
     } else if(secao == SecJogos) {
         r.push_back(Linha{"Jogos em disco virtual", g_config.discoDireto ? "ISO, pasta e PS1: o jogo começa assim que você escolhe Abrir." : "O disco é montado, e você abre pelo menu do PS3.", g_config.discoDireto ? "Abrir direto" : "Só montar", []() { g_config.discoDireto = !g_config.discoDireto; SalvarConfig(); }, ""});
-        r.push_back(Linha{"Voltar ao Martini ao sair de um jogo", "Para os jogos que você abriu por aqui.", g_config.voltar ? "Ligado" : "Desligado", []() { g_config.voltar = !g_config.voltar; SalvarConfig(); MudarVolta(g_config.voltar); }, ""});
+        r.push_back(Linha{"Voltar ao Martini ao sair de um jogo", VoltaTravou() ? "A última volta travou o console, e o Martini a desligou." : "Para os jogos que você abriu por aqui.", g_config.voltar && !VoltaTravou() ? "Ligado" : "Desligado", []() { g_config.voltar = !g_config.voltar || VoltaTravou(); EsquecerVolta(); SalvarConfig(); MudarVolta(g_config.voltar); }, ""});
         r.push_back(Linha{"Módulo do Martini", "Conta as horas, faz a volta dos jogos e cuida da ventoinha.", EstadoDaContagem(), MudarContagemComAviso, ""});
         r.push_back(Linha{"Procurar jogos de novo", "Para o que você copiou com o Martini aberto.", Varrendo() ? "Procurando" : "", []() { PedirVarredura(); Recado("Procurando jogos"); }, "Procurar"});
         JuntarLinhasDoPs3(PagJogos, r);

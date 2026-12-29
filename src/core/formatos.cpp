@@ -147,6 +147,13 @@ std::string CartaoDePs1() {
     return c;
 }
 
+bool FicaAFicha(const Sfo &velha, const Sfo &nova) {
+    const auto v = [](const Sfo &s, const char *k) { const Sfo::const_iterator i = s.find(k); return i == s.end() ? std::string() : i->second; };
+    const std::string a = v(velha, "CATEGORY"), b = v(nova, "CATEGORY");
+    if(a.empty() || b != "GD") return false;
+    return a != "GD" || v(nova, "APP_VER") < v(velha, "APP_VER");  // "01.02": sempre com os zeros
+}
+
 bool CodigoDeJogo(const std::string &id) {
     if(id.size() != 9) return false;
     const std::string p = id.substr(0, 2);

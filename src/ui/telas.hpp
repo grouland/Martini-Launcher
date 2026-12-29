@@ -62,7 +62,10 @@ std::string ResumoDe(const std::string &id);  // gênero, ano e estúdio
 
 // Página com capa, banner, informações e troféus; cobre a aba.
 void AbrirTitulo(const Jogo &j);
-void AbrirTitulo(const ItemLoja &it);
+// |arquivos|: o que as lojas têm do mesmo jogo. Vazio: procura no acervo, se ele já foi lido.
+void AbrirTitulo(const ItemLoja &it, const std::vector<ItemLoja> &arquivos = std::vector<ItemLoja>());
+void AbrirExtras(const Jogo &j);      // a mesma página, nas atualizações e complementos de um jogo do console
+const Acervo *AcervoAtual(bool pedir);  // 0 enquanto não foi lido; |pedir| manda ler
 void AbrirTitulo(const Conjunto &c);
 bool TituloAberto();
 void TratarTitulo(u32 b);     void DesenharTitulo(float dt);

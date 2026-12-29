@@ -18,6 +18,7 @@ namespace martini {
 
 Config g_config;
 Usos g_usos;
+Organizacao g_org;
 
 namespace {
 Trava *g_t;
@@ -28,6 +29,7 @@ std::vector<Jogo> g_lista;
 std::vector<Conjunto> g_trofeus;
 volatile bool g_trofeusNovos = false, g_baseLida = false;
 std::string g_base;  // só escrita antes de g_baseLida
+Classes g_classes;   // só da tarefa do disco
 
 Pagina g_pagina;
 int g_paginaVista = 0;
@@ -57,7 +59,8 @@ void SalvarFila() {  // sem a trava g_t na mão
             if(t.estado == Concluido || t.estado == Cancelado) continue;
             Json x = Json::NovoObjeto();
             x.Por("url", t.item.url); x.Por("nome", t.item.nome); x.Por("arquivo", t.item.arquivo);
-            x.Por("icone", t.item.icone); x.Por("sha256", t.item.sha256); x.Por("titulo_id", t.item.titulo_id); x.Por("sistema", t.item.sistema);
+            x.Por("icone", t.item.icone); x.Por("sha256", t.item.sha256); x.Por("sha1", t.item.sha1); x.Por("titulo_id", t.item.titulo_id); x.Por("sistema", t.item.sistema);
+            x.Por("tipo", Json::DeNumero(double(t.item.tipo)));
             x.Por("tamanho", Json::DeNumero(double(t.item.tamanho)));
             if(t.estado == Falhou) x.Por("falha", t.mensagem);
             // Se o programa cair instalando, não tenta sozinho de novo: poderia cair em ciclo.
@@ -76,7 +79,8 @@ void CarregarFila() {
         Transferencia t;
         ItemLoja &it = t.item;
         it.url = x["url"].Str(); it.nome = x["nome"].Str(); it.arquivo = NomeSeguro(x["arquivo"].Str());
-        it.icone = x["icone"].Str(); it.sha256 = x["sha256"].Str(); it.titulo_id = x["titulo_id"].Str(); it.sistema = x["sistema"].Str(); it.tamanho = x["tamanho"].Num();
+        it.icone = x["icone"].Str(); it.sha256 = x["sha256"].Str(); it.sha1 = x["sha1"].Str(); it.titulo_id = x["titulo_id"].Str(); it.sistema = x["sistema"].Str(); it.tamanho = x["tamanho"].Num();
+        if(x["tipo"].Num() == ItemAtualizacao) it.tipo = ItemAtualizacao;  // as seguintes dependem dela
         if(it.url.empty() || it.arquivo.empty()) continue;
         t.id = g_proximo++;
         t.total = it.tamanho;
@@ -248,6 +252,7 @@ void Processar(const Transferencia &t) {
         if(t.item.tamanho > ja && EspacoLivre() < t.item.tamanho - ja) { Mudar(t.id, Falhou, "Falta espaço no disco para " + TamanhoLegivel(t.item.tamanho) + "."); return; }
         Mudar(t.id, Baixando);
         ok = Baixar(t.item.url, destino, t.item.sha256, andar, erro);
+        if(ok && !t.item.sha1.empty() && SomaDoPacoteOficial(destino) != t.item.sha1) { ok = false; estragado = true; erro = "O arquivo veio diferente do anunciado. Tente de novo."; }
     }
     if(ok && zip && !disco) {
         int quantos = 1;
@@ -296,12 +301,24 @@ void Processar(const Transferencia &t) {
     else Mudar(t.id, cancelado ? Cancelado : Falhou, cancelado ? "Cancelado." : erro);
 }
 
+// Uma atualização que não entrou leva junto as mais novas do mesmo jogo: elas podem depender dela. Com a trava g_t na mão.
+void PararSeguintes(const Transferencia &t) {
+    if(t.item.tipo != ItemAtualizacao || t.estado <= Concluido || t.item.titulo_id.empty()) return;
+    for(Transferencia &x : g_fila) if(x.id > t.id && x.estado == NaFila && x.item.tipo == ItemAtualizacao && x.item.titulo_id == t.item.titulo_id) {
+        x.estado = t.estado;
+        x.mensagem = "A atualização anterior não foi instalada. Repita aquela primeiro.";
+        g_salvar = true;
+    }
+}
+
 void TarefaFila() {
     for(;;) {
         Transferencia t;
         { Guarda g(*g_t); for(const Transferencia &x : g_fila) if(x.estado == NaFila) { t = x; break; } }
         if(t.id) {
             try { Processar(t); } catch(const std::bad_alloc &) { Mudar(t.id, Falhou, "Faltou memória para este arquivo."); }
+            Guarda g(*g_t);
+            if(const Transferencia *x = PorId(t.id)) PararSeguintes(Transferencia(*x));
         }
         else Dormir(100);
     }
@@ -370,13 +387,15 @@ void LerCatalogoGuardado(Pagina &p, const std::string &guardada, bool rede, cons
         return;
     }
     porIcones(u);
+    p.mudou = true;
     p.itens.swap(u);
     p.estado = ListaPronta;
     std::string semLicencas;
     if(!CatalogoSemLicencas(corpo, semLicencas)) { Registrar("catálogo: cache não gravado; TSV de licenças malformado"); return; }
     static Trava gravando;  // a Loja e o acervo podem baixar a mesma lista ao mesmo tempo
     Guarda g(gravando);
-    if(semLicencas != antes) GravarArquivo(ultima, semLicencas);
+    p.mudou = semLicencas != antes;
+    if(p.mudou) GravarArquivo(ultima, semLicencas);
 }
 
 // Lida na primeira tarefa que precisar; depois disso não muda mais.
@@ -409,35 +428,56 @@ void LerPagina(Pagina &p, const std::function<void()> &publicar) {
     if(LerCatalogo(corpo, base, p.itens, p.erro)) p.estado = ListaPronta;
 }
 
-std::vector<ItemLoja> g_acervo;
+// A contagem do shared_ptr não é protegida entre tarefas neste compilador: só se copia ou solta com a trava g_t.
+// O antigo passa por g_acervosVelhos e é apagado pela tarefa do disco, porque são dezenas de megabytes e a tela pararia. Só entra
+// ali quem não tem outro dono: a tarefa o solta já sem a trava.
+AcervoLido g_acervo;
+std::vector<AcervoLido> g_acervosVelhos;
 EstadoDoAcervo g_acervoEstado;
 int g_acervoId = 0, g_acervoVisto = 0;
 std::string g_acervoDe;  // os endereços ligados na última leitura
 
 // Primeiro o que está no disco, para a tela abrir na hora; depois, de novo, com o que vier da internet.
-void LerAcervo(const std::string &de, const std::vector<std::string> &enderecos) {
-    std::string tabela;
+void LerAcervo(const std::string &de, const std::vector<Loja> &lojas) {
+    std::string tabela, base, texto;
+    Classes classes;
     LerArquivo(Local("catalogos/generos.tsv"), tabela);
+    LerArquivo(Local("jogos.tsv"), base, 4 << 20);
+    if(LerArquivo(Local("catalogos/classes.tsv"), texto, 1 << 20)) LerClasses(texto, classes);
     for(int volta = 0; volta < 2; ++volta) {
         std::vector<std::vector<ItemLoja> > listas;
-        bool guardado = false;
-        for(const std::string &e : enderecos) {
+        bool guardado = false, mudou = volta == 0;
+        for(const Loja &loja : lojas) {
+            const std::string &e = loja.endereco;
             const LojaDeArquivo *f = DoPacote(e);
             const bool copia = f && !f->guardada.empty();
             if(volta == 0 && !copia && EhHttp(e)) continue;
             Pagina p;
             p.endereco = e;
             const auto nada = []() {};
-            try { if(copia) LerCatalogoGuardado(p, f->guardada.c_str(), volta == 1, nada); else LerPagina(p, nada); } catch(const std::bad_alloc &) { p.itens.clear(); }
-            DarNotas(p.itens);
+            try {
+                if(copia) LerCatalogoGuardado(p, f->guardada.c_str(), volta == 1, nada); else LerPagina(p, nada);
+                DarNotas(p.itens);
+                for(ItemLoja &it : p.itens) it.loja = loja.nome;
+                listas.push_back(std::vector<ItemLoja>());
+            } catch(const std::bad_alloc &) { Registrar("acervo: faltou memória para %s", e.c_str()); continue; }
             guardado = guardado || p.guardada || (EhHttp(e) && p.estado == ListaErro);
-            listas.push_back(p.itens);
+            mudou = mudou || p.mudou || (!copia && EhHttp(e) && !p.itens.empty());
+            listas.back().swap(p.itens);
         }
-        std::vector<ItemLoja> a = MontarAcervo(listas, tabela);
-        Registrar("acervo: %d jogos%s", int(a.size()), volta ? guardado ? ", sem internet" : ", atualizado" : "");
+        std::shared_ptr<Acervo> a;
+        const u64 t0 = Milis();
+        // Nada novo na internet: o que está na tela já é isto, e montar de novo só gastaria memória.
+        try { if(mudou) { a.reset(new Acervo); MontarAcervo(listas, tabela, base, classes, *a); } } catch(const std::bad_alloc &) { a.reset(); Registrar("acervo: faltou memória"); }
+        if(a) Registrar("acervo: %d jogos em %d ms%s", int(a->jogos.size()), int(Milis() - t0), volta ? ", atualizado" : "");
+        else Registrar("acervo: nada novo%s", guardado ? ", sem internet" : "");
         Guarda g(*g_t);
         if(g_acervoDe != de) return;  // ligaram ou desligaram um catálogo no meio: outra leitura já começou
-        g_acervo.swap(a);
+        if(a) {
+            if(g_acervo && g_acervo.use_count() == 1) { g_acervosVelhos.push_back(AcervoLido()); g_acervosVelhos.back().swap(g_acervo); }  // a tela nem o viu
+            g_acervo = a;
+            a.reset();
+        }
         g_acervoEstado.atualizando = volta == 0;
         g_acervoEstado.guardado = guardado;
         ++g_acervoId;
@@ -490,6 +530,7 @@ void TarefaDisco() {
         }
         if(g_salvar) SalvarFila();
         if(g_sobras) LimparSobras();
+        { std::vector<AcervoLido> velhos; { Guarda g(*g_t); velhos.swap(g_acervosVelhos); } }
         std::string apagar;
         { Guarda g(*g_t); for(const Remocao &r : g_remover) if(!r.feita) { apagar = r.caminho; break; } }
         if(!apagar.empty()) {
@@ -503,11 +544,13 @@ void TarefaDisco() {
             const u64 t0 = Milis();
             std::vector<Jogo> l = VarrerBiblioteca();
             if(!g_baseLida) { if(!LerArquivo(Local("jogos.tsv"), g_base, 4 << 20)) g_base.clear(); g_baseLida = true; }
+            if(g_classes.empty()) { std::string t; if(LerArquivo(Local("catalogos/classes.tsv"), t, 1 << 20)) LerClasses(t, g_classes); }
             for(Jogo &j : l) {
-                const std::string s = SistemaDoTipo(j.tipo);
-                j.nota = NotaDe(TabelaDasNotas(), j.id, s == "APP" ? "" : s, j.nome);
+                DarClasse(j, g_classes);
+                const std::string s = j.Caseiro() ? "" : SistemaDe(j);
+                j.nota = NotaDe(TabelaDasNotas(), j.id, s, j.nome);
                 Ficha f;  // o nome do arquivo pode não ser o do jogo; o da base é
-                if(!j.nota && s != "APP" && FichaDoCodigo(j.id, f)) j.nota = NotaDe(TabelaDasNotas(), j.id, s, f.nome);
+                if(!j.nota && !s.empty() && FichaDoCodigo(j.id, f)) j.nota = NotaDe(TabelaDasNotas(), j.id, s, f.nome);
             }
             Registrar("biblioteca: %d itens em %d ms", int(l.size()), int(Milis() - t0));
             {
@@ -552,6 +595,7 @@ void CarregarConfig() {
     Config c;
     g_arquivoConfig = "config.json";
     if(LerGravado(Local("usos.json"), s)) LerUsos(s, g_usos);
+    if(LerGravado(Local("organizacao.json"), s)) LerOrganizacao(s, g_org);
     if(!LerArquivo(Local("lojas.json"), s)) s.clear();
     if(!LerLojas(s, g_fabrica, e)) { g_inclusao.pronta = true; g_inclusao.erro = e; Registrar("lojas.json: %s", e.c_str()); }  // alguém o mudou por FTP e errou
 #ifdef MARTINI_TESTE
@@ -582,6 +626,7 @@ void CarregarConfig() {
         c.instalarPeloPs3 = j["instalar_pelo_ps3"].Log();
         c.mostrarFps = j["mostrar_fps"].Log();
         c.telaLenta = j["tela_lenta"].Log();
+        c.lojasReunidas = j["lojas_reunidas"].Log();
         c.resolucao = int(j["resolucao"].Num() % 3);
         c.ventoinha = int(j["ventoinha"].Num() % 3);
         if(j["alvo"].Num()) c.alvo = int(j["alvo"].Num() % 100);
@@ -593,7 +638,9 @@ void CarregarConfig() {
             l.nome = x["nome"].Str(); l.endereco = x["endereco"].Str(); l.ativa = x["ativa"].Log(true);
             if(l.endereco.empty()) continue;
             const LojaDeArquivo *f = DoPacote(l.endereco);
-            l.jogos = x["jogos"].Log(f && f->jogos);
+            l.jogos = x["jogos"].Log(!f || f->jogos);
+            // Antes, loja digitada entrava fora destas telas, e os complementos e as demonstrações não tinham lugar nelas.
+            if(!c.lojasReunidas && (!f || f->jogos)) l.jogos = true;
             c.lojas.push_back(l);
         }
         for(const Json &x : j["lojas_vistas"].Itens()) c.lojasVistas.push_back(x.Str());
@@ -612,6 +659,7 @@ void CarregarConfig() {
         if(std::any_of(c.lojas.begin(), c.lojas.end(), [&l](const Loja &x) { return x.endereco == l.endereco; })) continue;  // a pessoa já tinha cadastrado
         c.lojas.push_back(l);
     }
+    c.lojasReunidas = true;
     g_config = c;
 }
 
@@ -630,6 +678,7 @@ void SalvarConfig() {
     Json vistas = Json::NovaLista();
     for(const std::string &x : g_config.lojasVistas) vistas.Juntar(x);
     j.Por("lojas_vistas", vistas);
+    j.Por("lojas_reunidas", Json::DeLogico(g_config.lojasReunidas));
     j.Por("tela_lenta", Json::DeLogico(g_config.telaLenta));
     j.Por("resolucao", Json::DeNumero(g_config.resolucao));
     j.Por("ventoinha", Json::DeNumero(g_config.ventoinha));
@@ -645,6 +694,7 @@ void SalvarConfig() {
     j.Por("lojas", l);
     GravarArquivo(Local(g_arquivoConfig), j.Escrever());
 }
+bool SalvarOrganizacao() { return GravarArquivo(Local("organizacao.json"), EscreverOrganizacao(g_org)); }
 bool SalvarUsos() { return GravarArquivo(Local("usos.json"), EscreverUsos(g_usos)); }
 
 void PedirVarredura() { g_varrer = true; }
@@ -845,8 +895,8 @@ bool PaginaMudou(Pagina &p) {
 
 void PedirAcervo() {
     std::string de = "\n";
-    std::vector<std::string> enderecos;
-    for(const Loja &l : g_config.lojas) if(l.ativa && l.jogos) { de += l.endereco + "\n"; enderecos.push_back(l.endereco); }
+    std::vector<Loja> lojas;
+    for(const Loja &l : g_config.lojas) if(l.ativa && l.jogos) { de += l.endereco + "\n"; lojas.push_back(l); }
     {
         Guarda g(*g_t);
         if(de == g_acervoDe) return;
@@ -855,7 +905,7 @@ void PedirAcervo() {
         g_acervoEstado.atualizando = true;
         ++g_acervoId;
     }
-    CriarTarefa("acervo", [de, enderecos]() { LerAcervo(de, enderecos); });
+    CriarTarefa("acervo", [de, lojas]() { LerAcervo(de, lojas); });
 }
 void IncluirLojasDeArquivo() { CriarTarefa("lojas", ProcurarLojas); }
 bool LojasIncluidas(std::string &titulo, std::string &texto) {
@@ -876,13 +926,100 @@ bool LojasIncluidas(std::string &titulo, std::string &texto) {
     texto = (ja ? t : "") + r.erro;
     return true;
 }
-bool AcervoMudou(std::vector<ItemLoja> &s, EstadoDoAcervo &e) {
+bool AcervoMudou(AcervoLido &s, EstadoDoAcervo &e) {
     Guarda g(*g_t);
     if(g_acervoVisto == g_acervoId) return false;
     g_acervoVisto = g_acervoId;
+    if(s && s != g_acervo) { g_acervosVelhos.push_back(AcervoLido()); g_acervosVelhos.back().swap(s); }
     s = g_acervo;
     e = g_acervoEstado;
     return true;
+}
+
+// --- Ficha da loja oficial e atualizações de um título ---
+namespace {
+struct Pedido { Pedido() : estado(PedidoEmCurso), quando(0) {} EstadoPedido estado; u64 quando; FichaDaLoja ficha; std::vector<ItemLoja> itens; };
+std::map<std::string, Pedido> g_pedidos;   // "f" e os conteúdos, ou "a" e o código
+std::vector<std::string> g_aBuscar;        // o último pedido é o primeiro atendido: é o da página aberta
+const u64 kDiasDaFicha = 30;
+
+EstadoPedido BuscarFicha(const std::string &conteudos, FichaDaLoja &f) {
+    EstadoPedido r = PedidoSemDados;
+    FichaDaLoja reserva;  // só tem imagens: o texto é de uma loja do Oriente
+    bool guardou = false;
+    const auto serve = [&]() {
+        if(Oriental(f.descricao)) f.descricao.clear();
+        if(Oriental(f.generos)) f.generos.clear();
+        if(Oriental(f.editora)) f.editora.clear();
+        if(!f.descricao.empty()) return true;
+        if(!guardou) { reserva = f; guardou = true; }
+        return false;
+    };
+    CriarPastas(Local("fichas"));
+    for(std::size_t i = 0; i < conteudos.size();) {
+        const std::size_t fim = std::min(conteudos.size(), conteudos.find('\n', i));
+        const std::string c = conteudos.substr(i, fim - i), url = EnderecoDaFicha(c), arq = Local("fichas/") + c + ".json";
+        i = fim + 1;
+        if(url.empty()) continue;  // também garante que |c| serve de nome de arquivo
+        std::string s, x, e;
+        const u64 feita = DataDe(arq), agora = Agora();
+        const bool vale = feita && agora < feita + kDiasDaFicha * 86400;
+        if(vale && LerGravado(arq, s)) { if(LerFicha(s, f)) { if(serve()) return PedidoPronto; continue; } if(s == "nada") continue; }
+        int http = 0;
+        const bool veio = Buscar(url, s, x, e, 1024 * 1024, &http);
+        if(veio && LerFichaDaLoja(s, f)) { GravarArquivo(arq, EscreverFicha(f)); if(serve()) return PedidoPronto; continue; }
+        if(veio || http == 404 || http == 410) GravarArquivo(arq, "nada"); else r = PedidoFalhou;
+    }
+    if(guardou) { f = reserva; return PedidoPronto; }
+    f = FichaDaLoja();
+    return r;
+}
+void TarefaPedidos() {
+    for(;;) {
+        std::string k;
+        { Guarda g(*g_t); if(!g_aBuscar.empty()) { k = g_aBuscar.back(); g_aBuscar.pop_back(); } }
+        if(k.empty()) { Dormir(50); continue; }
+        Pedido p;
+        try {
+            if(k[0] == 'f') p.estado = BuscarFicha(k.substr(1), p.ficha);
+            else {
+                std::string s, x, e;
+                int http = 0;
+                const std::string url = EnderecoDasAtualizacoes(k.substr(1));
+                const bool veio = !url.empty() && Buscar(url, s, x, e, 256 * 1024, &http);
+                p.estado = veio && LerAtualizacoes(s, k.substr(1), p.itens) && !p.itens.empty() ? PedidoPronto : veio || http == 404 || url.empty() ? PedidoSemDados : PedidoFalhou;
+                Registrar("atualizações de %s: %d", k.c_str() + 1, p.estado == PedidoFalhou ? -1 : int(p.itens.size()));
+            }
+        } catch(const std::bad_alloc &) { p.estado = PedidoFalhou; }
+        p.quando = Milis();
+        Guarda g(*g_t);
+        g_pedidos[k] = p;
+    }
+}
+// Falha da rede vale por um minuto; depois, a página pede de novo.
+const Pedido *Pedir_(const std::string &k) {  // com a trava g_t na mão
+    static bool viva = false;
+    if(!viva) { viva = true; CriarTarefa("fichas", TarefaPedidos); }
+    const auto i = g_pedidos.find(k);
+    if(i != g_pedidos.end() && (i->second.estado != PedidoFalhou || Milis() < i->second.quando + 60000)) return &i->second;
+    if(g_pedidos.size() > 80) for(auto x = g_pedidos.begin(); x != g_pedidos.end();) { if(x->second.estado != PedidoEmCurso) g_pedidos.erase(x++); else ++x; }
+    g_aBuscar.push_back(k);
+    return &(g_pedidos[k] = Pedido());
+}
+}
+EstadoPedido PedirFicha(const std::string &conteudos, FichaDaLoja &f) {
+    if(conteudos.empty()) return PedidoSemDados;
+    Guarda g(*g_t);
+    const Pedido *p = Pedir_("f" + conteudos);
+    if(p->estado == PedidoPronto) f = p->ficha;
+    return p->estado;
+}
+EstadoPedido PedirAtualizacoes(const std::string &codigo, std::vector<ItemLoja> &v) {
+    if(EnderecoDasAtualizacoes(codigo).empty()) return PedidoSemDados;
+    Guarda g(*g_t);
+    const Pedido *p = Pedir_("a" + codigo);
+    if(p->estado == PedidoPronto) v = p->itens;
+    return p->estado;
 }
 
 bool VemJunto(const ItemLoja &it) { return !it.titulo_id.empty() && !it.sha256.empty() && it.tamanho && TamanhoDe(Junto(it)) == it.tamanho; }
@@ -905,7 +1042,7 @@ void CancelarItem(int id) {
     Transferencia *t = PorId(id);
     if(!t) return;
     t->cancelar = true;
-    if(t->estado == NaFila) { t->estado = Cancelado; t->mensagem = "Cancelado."; g_salvar = g_sobras = true; }
+    if(t->estado == NaFila) { t->estado = Cancelado; t->mensagem = "Cancelado."; g_salvar = g_sobras = true; PararSeguintes(Transferencia(*t)); }
 }
 void RepetirItem(int id) {
     Guarda g(*g_t);

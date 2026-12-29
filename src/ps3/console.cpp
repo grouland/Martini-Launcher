@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <lv2/systime.h>
 #include <ppu-lv2.h>
 #include <sys/process.h>
 #include <sysmodule/sysmodule.h>
@@ -246,6 +247,15 @@ bool Responde(int ms, std::string &versao) {
     return false;
 }
 
+bool NaVaga() {
+    for(int v = 0; v < 7 && !g_simulado; ++v) {
+        char nome[64] = "", arquivo[300] = "";
+        Sc8(kPs3Mapi, kInfoDoModulo, v, P(nome), P(arquivo));
+        if(!strcmp(nome, "martini_residente")) return true;
+    }
+    return false;
+}
+
 void Descarregar() {
     for(int v = 0; v < 7; ++v) {
         char nome[64] = "", arquivo[300] = "";
@@ -267,6 +277,10 @@ void RecuperarLista() {
 
 EstadoModulo Modulo() { return g_modulo; }
 
+namespace { volatile bool g_faltou = false; }
+bool FaltouNoInicio() { return g_faltou; }
+void EsquecerFalta() { g_faltou = false; ApagarTudo(Dados("travou.txt")); }
+
 void LigarModulo(bool insistir) {
     g_modulo = ModuloCarregando;
     CriarPastas(std::string(kPasta) + "/residente");
@@ -275,10 +289,15 @@ void LigarModulo(bool insistir) {
     const std::string marca = Dados("carga.txt");
     std::string versao;
     bool ok = Responde(2000, versao);
+    if(!ok && NaVaga()) ok = Responde(25000, versao);  // o HEN acabou de ligar, e o módulo ainda está na espera dele
+    // Está na lista de início e não veio com o HEN: ou ele travou e foi religado com R2, ou a partida anterior travou.
+    // Na memória e ainda calado não é falta: pode estar esperando o navegador do HEN fechar.
+    if((!ok && !NaVaga() && ListaDeInicioEmDia()) || Existe(Dados("travou.txt"))) { g_faltou = true; Registrar("módulo: não veio com o HEN, ou travou na partida"); }
     if(ok && Existe(marca)) ApagarTudo(marca);  // o Martini foi fechado durante a carga, mas ela deu certo
     // Se o console travou na última carga, a marca ficou: não repete sozinho.
     if(!ok && Existe(marca) && !insistir) { Registrar("módulo: a última carga não terminou"); g_modulo = ModuloTravou; return; }
-    if(ok && versao != MARTINI_VERSAO) { Descarregar(); ok = false; }  // o Martini foi atualizado
+    if(ok && versao != MARTINI_VERSAO) { Descarregar(); versao.clear(); ok = false; }  // o Martini foi atualizado
+    if(!ok && NaVaga()) { Registrar("módulo: está na memória, mas não responde"); g_modulo = ModuloFalhou; return; }  // dois brigariam pelo menu
     if(!ok) {
         GravarArquivo(marca, MARTINI_VERSAO);
         const std::string arq = ArquivoDoModulo();
@@ -329,7 +348,23 @@ bool MudarTelaInicial(bool liga, std::string &erro) {
 
 void MudarVolta(bool liga) { GravarArquivo(Dados("voltar.txt"), liga ? "1" : "0"); }
 
-void ConfirmarAbertura() { for(const char *n : {"tentativas.txt", "partida.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n)); }
+// Trava na volta de um jogo só se resolve desligando o console: a marca que ficou é de outra ligação dele.
+namespace { bool g_voltaTravou = false; }  // guardado: a tela de Ajustes pergunta a cada quadro
+bool VoltaTravou() { return g_voltaTravou; }
+void EsquecerVolta() { if(g_voltaTravou) ApagarTudo(Dados("volta-travou.txt")); g_voltaTravou = false; }
+
+void ConfirmarAbertura() {
+    std::string v;
+    if(LerArquivo(Dados("voltando.txt"), v, 64)) {
+        const s64 ligou = s64(Agora()) - s64(sysGetSystemTime() / 1000000), marca = s64(strtoull(v.c_str(), 0, 10));
+        const bool travou = marca - ligou > 60 || ligou - marca > 60;
+        if(travou) GravarArquivo(Dados("volta-travou.txt"), "1");
+        Registrar("volta de um jogo: %s", travou ? "travou da última vez, e foi desligada" : "deu certo");
+        ApagarTudo(Dados("voltando.txt"));
+    }
+    g_voltaTravou = Existe(Dados("volta-travou.txt"));
+    for(const char *n : {"tentativas.txt", "partida.txt"}) if(Existe(Dados(n))) ApagarTudo(Dados(n));
+}
 
 bool Medir(Medidas &m) {
     std::string v, t;

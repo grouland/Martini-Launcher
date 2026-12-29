@@ -236,6 +236,18 @@ void OferecerInicio() {
 }
 void DesenharQuadro() { Quadro(); }
 
+namespace {
+// O HEN só chega aqui sem o módulo se a pessoa segurou R2, quase sempre porque o console travou ao ligar.
+void OferecerSemInicio() {
+    EsquecerFalta();
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Travou: tirar o Martini do início", []() { MudarInicio(false); }, false});
+    op.push_back(Opcao{"Não travou: manter como está", std::function<void()>(), false});
+    AbrirMenu("O Martini não abriu junto com o HEN", "Se o console travou na tela de desbloqueio, tire o Martini do início: o HEN volta a ligar sozinho, e você abre o Martini pela coluna Jogo. "
+              "Se você só segurou R2 para ficar no menu do PS3, não precisa mudar nada.", op);
+}
+}
+
 // Só o logo, enquanto as letras e as imagens são preparadas.
 void Apresentar() {
     for(int i = 0; i < 2; ++i) { ComecarQuadro(kFundo); Imagem(g_logo, 586, 306, 108, 108); TerminarQuadro(); }
@@ -274,6 +286,7 @@ void Rodar() {
         if(!ModalAberto() && AvisoDaAtualizacao(titulo, texto, erro)) { if(titulo.empty()) Recado(texto, erro); else Avisar(titulo, texto); }
         std::string tituloLojas, textoLojas;
         if(!ModalAberto() && LojasIncluidas(tituloLojas, textoLojas)) Avisar(tituloLojas, textoLojas);
+        if(!ModalAberto() && g.carregou && g_config.telaInicial && FaltouNoInicio()) OferecerSemInicio();
         if(!ModalAberto() && g.carregou && !g_config.perguntouInicio && Modulo() == ModuloAtivo) OferecerInicio();
         const u32 lido = LerControle(), b = Abrindo() ? 0 : lido, antes = Posicao();
         if(b) {

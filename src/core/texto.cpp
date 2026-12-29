@@ -46,6 +46,7 @@ std::string TamanhoLegivel(std::uint64_t b) {
     return t;
 }
 
+std::string DataCurta(const std::string &d) { return d.size() == 10 ? d.substr(8) + "/" + d.substr(5, 2) + "/" + d.substr(0, 4) : ""; }
 std::string Numeral(unsigned long n) { char t[24]; snprintf(t, sizeof t, "%lu", n); return t; }
 std::string DuracaoLegivel(std::uint32_t s) {
     char t[40];

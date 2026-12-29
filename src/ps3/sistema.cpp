@@ -8,6 +8,7 @@
 #include <sys/systime.h>
 #include <sys/thread.h>
 #include "../core/cripto.hpp"
+#include "../core/formatos.hpp"
 #include "../core/texto.hpp"
 
 namespace martini {
@@ -156,6 +157,20 @@ std::string SomaDoArquivo(const std::string &c) {
     return s.Fechar();
 }
 
+std::string SomaDoPacoteOficial(const std::string &c) {
+    Arquivo a;
+    if(!a.AbrirLeitura(c) || a.Tamanho() <= 32) return "";
+    const u64 fim = a.Tamanho() - 32;
+    SomaSha1 s;
+    std::string b(256 * 1024, '\0');
+    for(u64 p = 0; p < fim; p += b.size()) {
+        const std::size_t n = std::size_t(fim - p < b.size() ? fim - p : b.size());
+        if(!a.Ler(p, &b[0], n)) return "";
+        s.Juntar(b.data(), n);
+    }
+    return s.Fechar();
+}
+
 bool Arquivo::AbrirLeitura(const std::string &c) {
     Fechar();
     if(sysLv2FsOpen(c.c_str(), SYS_O_RDONLY, &fd_, 0, 0, 0) != 0) { fd_ = -1; return false; }
@@ -295,6 +310,10 @@ ResultadoPkg InstalarPkg(const std::string &pkg, std::function<bool(u64, u64)> p
     bool ok = p.Extrair(a, d, erro);
     if(ok) {
         g_trocando = true;
+        // Um complemento traz a própria ficha: no lugar da do jogo, ele sumiria do menu do PS3.
+        std::string velha, nova_;
+        Sfo v, n;
+        if(LerArquivo(final + "/PARAM.SFO", velha, 64 * 1024) && LerArquivo(nova + "/PARAM.SFO", nova_, 64 * 1024) && LerSfo(velha.data(), velha.size(), v) && LerSfo(nova_.data(), nova_.size(), n) && FicaAFicha(v, n)) ApagarTudo(nova + "/PARAM.SFO");
         ok = Existe(final) ? Trocar(nova, final, true) : Renomear(nova, final);
         g_trocando = false;
         if(!ok) erro = "Não consegui concluir a instalação. Tente de novo.";

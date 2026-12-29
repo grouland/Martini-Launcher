@@ -113,7 +113,7 @@ float g_recadoT = 0, g_recadoV = 0;
 
 void CarregarBotoes() {
     for(Desenho &i : g_icones) CarregarPng(std::string(kPasta) + "/botoes/" + i.arquivo + ".png", i.t);
-    static const char *n[] = {"jogos", "biblioteca", "trofeus", "loja", "downloads", "ajustes", "estrela", "estrela-cheia", "ps3", "ps2", "ps1", "psp", "app", "atualizar", "info", "tela", "mais", "pontos", "seta", "pacote", "ventoinha", "energia", "chave", "rede", "video", "som", "firmware", "filme", "musica", "relogio", "sistema", "cadeado", "fone", "inicio", "portados", "descobrir", "genero"};
+    static const char *n[] = {"jogos", "biblioteca", "trofeus", "loja", "downloads", "ajustes", "estrela", "estrela-cheia", "ps3", "ps2", "ps1", "psp", "app", "atualizar", "info", "tela", "mais", "pontos", "seta", "pacote", "ventoinha", "energia", "chave", "rede", "video", "som", "firmware", "filme", "musica", "relogio", "sistema", "cadeado", "fone", "inicio", "portados", "descobrir", "genero", "homebrew", "pasta", "certo"};
     for(int i = 0; i < STotal; ++i) {
         Textura &t = g_simbolos[i];
         // Branco também onde é transparente: a redução não escurece a borda.

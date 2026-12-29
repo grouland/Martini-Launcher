@@ -9,6 +9,9 @@ namespace martini {
 
 typedef std::map<std::string, std::string> Sfo;  // números viram texto decimal
 bool LerSfo(const void *dados, std::size_t n, Sfo &saida);
+// Um pacote vai entrar na pasta de um título que já existe. true: fica o PARAM.SFO de lá. É o caso do complemento, que
+// traz uma ficha de dados (GD), sobre um jogo instalado, ou sobre dados de uma atualização mais nova.
+bool FicaAFicha(const Sfo &velha, const Sfo &nova);
 
 struct ArquivoIso { std::uint64_t pos; std::uint64_t tamanho; };
 // Acha "PS3_GAME/PARAM.SFO" dentro de uma ISO 9660, sem diferenciar maiúsculas.

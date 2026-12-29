@@ -34,7 +34,7 @@ void Girador(float cx, float cy, float t);
 void Vazio(const std::string &titulo, const std::string &texto, float cx, float y);
 
 void CarregarBotoes();
-enum Simbolo { SJogos, SBiblioteca, STrofeus, SLoja, SDownloads, SAjustes, SEstrela, SEstrelaCheia, SPs3, SPs2, SPs1, SPsp, SApp, SAtualizar, SInfo, STela, SMais, SPontos, SSeta, SPacote, SVentoinha, SEnergia, SChave, SRede, SVideo, SSom, SFirmware, SFilme, SMusica, SRelogio, SSistema, SCadeado, SFone, SInicio, SPortados, SDescobrir, SGenero, STotal };
+enum Simbolo { SJogos, SBiblioteca, STrofeus, SLoja, SDownloads, SAjustes, SEstrela, SEstrelaCheia, SPs3, SPs2, SPs1, SPsp, SApp, SAtualizar, SInfo, STela, SMais, SPontos, SSeta, SPacote, SVentoinha, SEnergia, SChave, SRede, SVideo, SSom, SFirmware, SFilme, SMusica, SRelogio, SSistema, SCadeado, SFone, SInicio, SPortados, SDescobrir, SGenero, SHomebrew, SPasta, SCerto, STotal };
 void Icone(Simbolo s, float x, float y, float tam, u32 cor);
 // Vira uma pílula com o texto quando |aberto| chega a 1. Devolve a largura. |cheio|: branco com o desenho escuro.
 float BotaoDeIcone(Simbolo s, const std::string &texto, float x, float y, float alt, float aberto, bool cheio, u32 cor);

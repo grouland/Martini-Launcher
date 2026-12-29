@@ -2,6 +2,7 @@
 #include <cstdio>
 #include <cstring>
 #include <map>
+#include "../src/core/acervo.hpp"
 #include "../src/core/base.hpp"
 #include "../src/core/biblioteca.hpp"
 #include "../src/core/catalogo.hpp"
@@ -44,6 +45,12 @@ static void Cripto() {
     IGUAL(Hex(s, 20), "a9993e364706816aba3e25717850c26c9cd0d89d");
     Sha1("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", 56, s);
     IGUAL(Hex(s, 20), "84983e441c3bd26ebaae4aa1f95129e5e54670f1");
+    SomaSha1 u;
+    for(int i = 0; i < 1000000; i += 1000 + i % 7) u.Juntar(std::string(1000 + i % 7, 'a').data(), std::min(1000 + i % 7, 1000000 - i));
+    IGUAL(u.Fechar(), "34aa973cd4c4daa4f61eeb2bdbad27316534016f");  // FIPS 180, um milhão de letras "a"
+    const auto ficha = [](const char *c, const char *ver) { Sfo x; if(*c) x["CATEGORY"] = c; if(*ver) x["APP_VER"] = ver; return x; };
+    CONFERE(FicaAFicha(ficha("HG", "01.00"), ficha("GD", "")) && !FicaAFicha(ficha("HG", "01.00"), ficha("HG", "01.02")) && FicaAFicha(ficha("DG", "01.00"), ficha("GD", "01.01")) && !FicaAFicha(ficha("", ""), ficha("GD", "")));
+    CONFERE(FicaAFicha(ficha("GD", "01.02"), ficha("GD", "")) && FicaAFicha(ficha("GD", "01.10"), ficha("GD", "01.02")) && !FicaAFicha(ficha("GD", "01.02"), ficha("GD", "01.03")) && !FicaAFicha(ficha("GD", ""), ficha("GD", "")));
     Sha256 a; a.Juntar("abc", 3);
     IGUAL(a.Fechar(), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
     Sha256 m; const std::string mil(1000, 'a');
@@ -173,10 +180,13 @@ static void JsonECatalogo() {
     CONFERE(LerCatalogo("[{\"url\":\"http://x/a2.pkg\",\"name\":\"alpha\",\"title_id\":\"AAAA00001\",\"category\":\"games\",\"date\":\"2026-03-01\",\"size\":70,\"downloads\":9,\"tags\":[\"port\"],\"description\":\"english\"},"
         "{\"url\":\"http://x/b.pkg\",\"name\":\"Beta\",\"title_id\":\"BBBB00001\",\"category\":\"games\",\"tags\":[\"Racing\",\"original\"],\"downloads\":20,\"date\":\"ontem\"},"
         "{\"url\":\"http://x/c.pkg\",\"name\":\"Gama\",\"title_id\":\"CCCC00001\",\"category\":\"games\",\"tags\":[\"port\",\"racing\"]},{\"url\":\"http://x/d.pkg\",\"name\":\"Demo\",\"category\":\"games\"}]", "http://x/", ls[1], e));
-    const std::vector<ItemLoja> ac = MontarAcervo(ls, "# nota\nAAAA00001\tP\tAção\tAlfa bonito\n?Demo\t-\t-\tDemo\n");
-    CONFERE(ac.size() == 3); if(ac.size() != 3) return;
+    Acervo av;
+    MontarAcervo(ls, "# nota\nAAAA00001\tP\tAção\tAlfa bonito\n?Demo\t-\t-\tDemo\n", "", Classes(), av);
+    const std::vector<ItemLoja> ac = av.jogos;
+    CONFERE(ac.size() == 3 && ls[0].empty()); if(ac.size() != 3) return;
+    CONFERE(av.arquivos.size() == 4 && av.de[0].size() == 2 && av.arquivos[av.de[0][0]].url == "http://x/a2.pkg" && av.arquivos[av.de[0][1]].url == "http://x/a1.pkg");
     IGUAL(ac[0].nome, "Alfa bonito"); IGUAL(ac[0].genero, "Ação"); IGUAL(ac[0].descricao, "em português"); IGUAL(ac[0].url, "http://x/a2.pkg"); CONFERE(ac[0].portado && ac[0].tamanho == 70 && ac[0].downloads == 9);
-    IGUAL(ac[1].genero, "Corrida"); IGUAL(ac[1].data, ""); CONFERE(!ac[1].portado && ac[2].portado);
+    IGUAL(ac[1].genero, "Corrida"); IGUAL(ac[1].data, ""); CONFERE(!ac[1].portado && ac[2].portado && ac[0].caseiro && ac[1].caseiro);
     const auto ordem = [&ac](int o) { std::vector<int> q = {0, 1, 2}; Ordenar(q, ac, o); std::string r; for(int i : q) r += char('0' + i); return r; };
     std::vector<ItemLoja> an = ac;
     an[0].nota = 60; an[1].nota = 90;
@@ -190,11 +200,21 @@ static void JsonECatalogo() {
     CONFERE(!NotaDe(tn, "P3ORBIT01", "", "Orbital") && NotaDe(tn, "P3ORBIT01", "PS3", "Orbital") == 50 && !NotaDe(tn, "X", "PS2", "Orbital"));
     IGUAL(ordem(MaisBaixados), "102"); IGUAL(ordem(MenosBaixados), "012"); IGUAL(ordem(Novidades), "012"); IGUAL(ordem(PorNome), "012");
     CONFERE(CasaBusca(ac[0], "ACAO alfa") && CasaBusca(ac[0], "  portugues ") && !CasaBusca(ac[0], "alfa corrida") && CasaBusca(ac[1], "corrida"));
-    CONFERE(MontarAcervo(std::vector<std::vector<ItemLoja> >(), "").empty());
+    { std::vector<std::vector<ItemLoja> > nada; Acervo z; MontarAcervo(nada, "", "", Classes(), z); CONFERE(z.jogos.empty() && z.arquivos.empty()); }
+    {
+        std::vector<std::vector<ItemLoja> > of(1, std::vector<ItemLoja>(4));
+        const char *cod[] = {"NPEB00001", "", "FEITO0001", "NPEB00002"};
+        for(int i = 0; i < 4; ++i) { of[0][i].titulo_id = cod[i]; of[0][i].nome = Numeral(i); of[0][i].categoria = "Jogos"; if(i < 2) of[0][i].sistema = "PS3"; }
+        for(int i = 0; i < 4; ++i) of[0][i].url = "http://x/" + Numeral(i);
+        Acervo z;
+        MontarAcervo(of, "NPEB00002\tJ\tTiro\tFeito em casa\n", "", Classes(), z);
+        std::vector<ItemLoja> q(z.jogos);  // em ordem de nome: 0, 1, 2 e o da tabela
+        CONFERE(q.size() == 4 && !q[0].caseiro && !q[1].caseiro && q[2].caseiro && q[3].caseiro); IGUAL(q[0].genero, kGeneroPs3); IGUAL(q[2].genero, "Outros"); IGUAL(q[3].genero, "Tiro");
+    }
     std::vector<LojaDeArquivo> lj;
     CONFERE(LerLojas("\xEF\xBB\xBF{\"lojas\":[{\"nome\":\"A\",\"endereco\":\"https://x.com/a.json\",\"jogos\":true},{\"endereco\":\"minha.txt\",\"ativa\":false,\"guardada\":\"../x\"},{\"nome\":\"sem\"},{\"endereco\":\"../fora.json\"},{\"endereco\":\"/etc/x\"},\"https://y.com/b.tsv\"]}", lj, e) && lj.size() == 3);
     if(lj.size() != 3) return;
-    CONFERE(lj[0].ativa && lj[0].jogos && !lj[1].ativa && !lj[1].jogos); IGUAL(lj[1].nome, "minha"); IGUAL(lj[1].guardada, ""); IGUAL(lj[2].nome, "y.com");
+    CONFERE(lj[0].ativa && lj[0].jogos && !lj[1].ativa && lj[1].jogos); IGUAL(lj[1].nome, "minha"); IGUAL(lj[1].guardada, ""); IGUAL(lj[2].nome, "y.com");
     CONFERE(!LerLojas("", lj, e)); CONFERE(!LerLojas("{\"lojas\":[]}", lj, e)); CONFERE(!LerLojas("{\"lojas\":[{]}", lj, e));
     CONFERE(!LerCatalogo("<html>", "http://x.com/", v, e)); CONFERE(!LerCatalogo("", "http://x.com/", v, e)); CONFERE(!LerCatalogo("{\"error\":\"fechada\"}", "http://x.com/", v, e)); IGUAL(e, "fechada");
 }
@@ -234,21 +254,115 @@ static void Formatos() {
 
 static void Bib() {
     std::vector<Jogo> v(3); v[0].nome = "Zeta"; v[0].tipo = TipoPs3Iso; v[0].caminho = "/z"; v[1].nome = "Ágata"; v[1].caminho = "/a"; v[2].nome = "beta"; v[2].tipo = TipoPs1; v[2].caminho = "/b";
-    Usos u; u["/b"].ultima = 5; u["/z"].ultima = 9; u["/a"].favorito = true;
-    std::vector<int> r = Selecionar(v, u, FiltroTodos, "", false); CONFERE(r.size() == 3 && r[0] == 1 && r[1] == 2 && r[2] == 0);
-    r = Selecionar(v, u, FiltroTodos, "", true); CONFERE(r[0] == 0 && r[1] == 2 && r[2] == 1);
-    r = Selecionar(v, u, FiltroFavoritos, "", false); CONFERE(r.size() == 1 && r[0] == 1);
-    r = Selecionar(v, u, FiltroTodos, "aga", false); CONFERE(r.size() == 1); CONFERE(Selecionar(v, u, FiltroPs3, "", false).size() == 1);
+    Organizacao o; Usos u; u["/b"].ultima = 5; u["/z"].ultima = 9; u["/a"].favorito = true;
+    std::vector<int> r = Selecionar(v, u, o, FiltroTodos, "", false); CONFERE(r.size() == 3 && r[0] == 1 && r[1] == 2 && r[2] == 0);
+    r = Selecionar(v, u, o, FiltroTodos, "", true); CONFERE(r[0] == 0 && r[1] == 2 && r[2] == 1);
+    r = Selecionar(v, u, o, FiltroFavoritos, "", false); CONFERE(r.size() == 1 && r[0] == 1);
+    r = Selecionar(v, u, o, FiltroTodos, "aga", false); CONFERE(r.size() == 1); CONFERE(Selecionar(v, u, o, FiltroPs3, "", false).size() == 1);
     Usos w; LerUsos(EscreverUsos(u), w); CONFERE(w.size() == 3 && w["/z"].ultima == 9 && w["/a"].favorito); LerUsos("lixo", w); CONFERE(w.empty());
     IGUAL(QuandoLegivel(0, 100), "Nunca aberto"); IGUAL(QuandoLegivel(1000, 1000 + 3 * 86400), "Há 3 dias"); IGUAL(QuandoLegivel(500, 100), "Há pouco");
+}
+
+static void Familias() {
+    std::string si, e;
+    bool d = false;
+    const auto limpo = [&](const char *n) { si.clear(); return NomeLimpo(n, si, d); };
+    IGUAL(limpo("Oddworld: Abe's Oddysee (PSX)"), "Oddworld: Abe's Oddysee"); IGUAL(si, "PS1"); CONFERE(!d);
+    IGUAL(limpo("Trine™ (DEMO)"), "Trine™"); CONFERE(d); IGUAL(limpo("Sleeping Dogs Demo"), "Sleeping Dogs"); CONFERE(d);
+    IGUAL(limpo("Jam City (English/Chinese Ver.)"), "Jam City"); IGUAL(limpo("Twisted Metal Black - French Version (PS2)"), "Twisted Metal Black"); IGUAL(si, "PS2");
+    IGUAL(limpo("Drakengard 3 - v1.01"), "Drakengard 3"); IGUAL(limpo("Brave (Disney-Pixar Brave)"), "Brave (Disney-Pixar Brave)"); IGUAL(limpo("(DEMO)"), "(DEMO)"); IGUAL(limpo("Demo"), "Demo");
+    IGUAL(limpo("Resident Evil 4 HD"), "Resident Evil 4 HD"); IGUAL(limpo("Flower™ 體驗版"), "Flower™"); CONFERE(d); IGUAL(limpo(""), "");
+
+    const std::string cab = "Title ID\tRegion\tName\tPKG direct link\tContent ID\tFile Size\n";
+    const auto l = [](const char *id, const char *nome, const char *url, const char *cid) { return std::string(id) + "\tUS\t" + nome + "\thttp://x/" + url + ".pkg\t" + cid + "\t1000\n"; };
+    const std::string U = "UP0001-NPUB00001_00-0000000000000001", E = "EP0001-NPEB00001_00-0000000000000001";
+    std::vector<std::vector<ItemLoja> > ls(4);
+    CONFERE(LerCatalogo(cab + l("NPEB00001", "Braid", "eu", E.c_str()) + l("NPUB00001", "Braid™", "us", U.c_str()) + l("NPUB00001", "Braid Demo", "demo", "") + l("NPUB00002", "Braid 2", "b2", "") + l("NPUJ00001", "Braid (PSX)", "psx", "") +
+        l("", "", "semnome", "") + l("NPUB00003", "Netflix", "netflix", "") + l("NPUB00001", "Braid Soundtrack", "trilha", "") + l("NPUB00004", "Sozinho (DEMO)", "sodemo", ""), "http://x/PS3_GAMES.tsv", ls[0], e));
+    CONFERE(LerCatalogo(cab + l("NPUB00001", "Nivel extra", "dlc1", "") + l("NPUB00001", "Roupa", "dlc2", "") + l("BLUS00001", "Mapa do disco", "dlc3", "") + l("BLUS00009", "Sem jogo", "dlc4", ""), "http://x/nps-dlcs.tsv", ls[1], e));
+    CONFERE(LerCatalogo(cab + l("NPUB00001", "Tema Braid", "tema", ""), "http://x/PS3_THEMES.tsv", ls[2], e));
+    CONFERE(LerCatalogo("[{\"url\":\"http://h/braid.pkg\",\"name\":\"Braid\",\"title_id\":\"BRAIDHOME\",\"category\":\"games\"},{\"url\":\"http://x/us.pkg\",\"name\":\"Braid\",\"title_id\":\"NPUB00001\",\"category\":\"games\",\"description\":\"tempo\"}]", "http://h/", ls[3], e));
+    Classes c;
+    LerClasses("NPUB00003\tA\n", c);
+    Acervo a;
+    MontarAcervo(ls, "", "BLUS00001\tBraid 2\t\t\t\t\t\t\n", c, a);
+    std::string nomes;
+    for(std::size_t i = 0; i < a.jogos.size(); ++i) nomes += a.jogos[i].nome + "/" + a.jogos[i].genero + "/" + Numeral(a.de[i].size()) + " ";
+    IGUAL(nomes, "Braid/PlayStation 1/1 Braid/Outros/1 Braid 2/PlayStation 3/2 Braid™/PlayStation 3/6 Sozinho/Demonstrações/1 ");
+    if(a.jogos.size() != 5) return;
+    const ItemLoja &b = a.jogos[3];
+    IGUAL(b.url, "http://x/us.pkg"); IGUAL(b.descricao, "tempo"); CONFERE(!b.caseiro && b.capas.find(U) != std::string::npos && b.capas.find(E) != std::string::npos && b.capas.find(U) < b.capas.find(E));
+    std::string tipos;
+    for(int i : a.de[3]) tipos += char('0' + a.arquivos[i].tipo);
+    IGUAL(tipos, "001222");
+    CONFERE(ExtrasDoCodigo(a, "BLUS00009").size() == 1 && ExtrasDoCodigo(a, "NPUB00001").size() == 3 && ExtrasDoCodigo(a, "").empty());
+    CONFERE(CasaBusca(b, "braid tempo") && !CasaBusca(b, "netflix"));
+
+    std::vector<std::vector<ItemLoja> > jp(1);
+    CONFERE(LerCatalogo(cab + l("NPJA00005", "\xE3\x83\xAC\xE3\x83\x9F\xE3\x83\xB3\xE3\x82\xB0\xE3\x82\xB9", "jp", "") + l("NPEA00005", "Lemmings\xE2\x84\xA2", "eu2", "") + l("NPJB00090", "\xE5\xBF\x8D", "shinobi", "") + l("NPJB00091", "\xE5\xBF\x8D", "semBase", ""), "http://x/PS3_GAMES.tsv", jp[0], e));
+    MontarAcervo(jp, "", "NPJA00005\tLemmings\t\t\t\t\t\t\nNPJB00090\tSuper Shinobi, The\t\t\t\t\t\t\n", c, a);
+    CONFERE(a.jogos.size() == 3 && a.jogos[0].nome.compare(0, 8, "Lemmings") == 0 && a.de[0].size() == 2); IGUAL(a.jogos[1].nome, "The Super Shinobi");
+
+    IGUAL(EnderecoDaFicha(U), "https://store.playstation.com/store/api/chihiro/00_09_000/container/US/en/19/" + U);
+    CONFERE(EnderecoDaFicha(E).find("/GB/en/") != std::string::npos && EnderecoDaFicha("XP0001-NPUB00001_00-0000000000000001").empty() && EnderecoDaFicha("UP0001-NPUB00001_00-000000000000/../").empty() && CapaDaLoja("").empty());
+    FichaDaLoja f, g;
+    CONFERE(LerFichaDaLoja("{\"long_desc\":\" Um<br>\\r\\n<b>dois</b> &amp; tr&eacute;s\",\"provider_name\":\"Casa\",\"release_date\":\"2012-02-14T00:00:00Z\",\"metadata\":{\"genre\":{\"values\":[\"Adventure\",\"Novo\"]}},\"images\":[{\"type\":12,\"url\":\"https://a.dl.playstation.net/f.png\"},{\"type\":12,\"url\":\"https://mal.com/f.png\"}],"
+        "\"promomedia\":[{\"materials\":[{\"urls\":[{\"type\":26,\"url\":\"https://n.dl.playstation.net/1.jpg\"},{\"type\":28,\"url\":\"https://n.dl.playstation.net/v.mp4\"},{\"type\":25,\"url\":\"https://n.dl.playstation.net/1.jpg\"},{\"type\":26,\"url\":\"https://playstation.net.mal.com/2.jpg\"}]}]}]}", f));
+    IGUAL(f.descricao, "Um dois & tr&eacute;s"); IGUAL(f.generos, "Aventura, Novo"); IGUAL(f.data, "2012-02-14"); IGUAL(f.fundo, "https://a.dl.playstation.net/f.png"); CONFERE(f.capturas.size() == 1);
+    CONFERE(LerFicha(EscreverFicha(f), g) && g.descricao == f.descricao && g.capturas == f.capturas && g.fundo == f.fundo && !LerFichaDaLoja("<html>", g) && !LerFichaDaLoja("[]", g));
+    CONFERE(LerFichaDaLoja("{\"long_desc\":\"" + std::string(5000, 'a') + "<\"}", g) && g.descricao.size() <= 1800);
+
+    const std::string soma(40, 'a'), pk = "<package version=\"01.02\" size=\"20\" sha1sum=\"" + soma + "\" url=\"http://b0.ww.np.dl.playstation.net/x/B.pkg\" ps3_system_ver=\"04.5000\">", px = "<package version=\"01.01\" size=\"10\" sha1sum=\"" + soma + "\" url=\"http://b0.ww.np.dl.playstation.net/x/A.pkg\" ps3_system_ver=\"03.0000\"/>";
+    std::vector<ItemLoja> u;
+    CONFERE(LerAtualizacoes("<titlepatch titleid=\"BLES01697\">" + pk + "</package>" + px + "<package version=\"01.03\" sha1sum=\"" + soma + "\" url=\"http://mal.com/C.pkg\"/><package version=\"01.04\" sha1sum=\"zz\" url=\"http://b0.ww.np.dl.playstation.net/D.pkg\"/><package version=", "BLES01697", u) && u.size() == 2);
+    if(u.size() == 2) { IGUAL(u[0].versao, "01.01"); IGUAL(u[1].arquivo, "B.pkg"); IGUAL(u[1].descricao, "Pede o firmware 4.50 ou mais novo"); CONFERE(u[1].tamanho == 20 && u[1].tipo == ItemAtualizacao); }
+    CONFERE(!LerAtualizacoes("", "BLES01697", u) && !LerAtualizacoes("<titlepatch titleid=\"BLES01698\">" + pk, "BLES01697", u) && EnderecoDasAtualizacoes("X").empty());
+}
+
+static void Organizar() {
+    Classes k; LerClasses("# nota\tJ\nBLES80608\tA\r\nJOGO00001\tJ\nAPPS00001\tA\nruim\nRUIM00001\tX\n\tJ\nCURTO\t", k);
+    CONFERE(k.size() == 3 && k["BLES80608"] == ClasseApp && k["JOGO00001"] == ClasseHomebrew);
+    std::vector<Jogo> v(6);
+    const char *ids[] = {"BLES01234", "BLES80608", "JOGO00001", "APPS00001", "NOVO00001", "SCUS-94163"};
+    for(int i = 0; i < 6; ++i) { v[i].id = ids[i]; v[i].nome = ids[i]; v[i].caminho = std::string("/") + ids[i]; v[i].tipo = i < 2 ? TipoPs3Hd : i < 5 ? TipoApp : TipoPs1; DarClasse(v[i], k); }
+    const int abas[] = {FiltroPs3, FiltroApps, FiltroHomebrews, FiltroApps, FiltroHomebrews, FiltroPs1};
+    for(int i = 0; i < 6; ++i) CONFERE(AbaAutomatica(v[i]) == abas[i]);
+    IGUAL(NomeDoTipo(v[1]), "Aplicativo"); IGUAL(NomeDoTipo(v[4]), "Homebrew"); IGUAL(SistemaDe(v[2]), "HOMEBREW"); IGUAL(SistemaDe(v[3]), "APP"); CONFERE(!v[0].Caseiro() && v[1].Instalado());
+
+    Organizacao o;
+    const Usos u;
+    const int luta = o.CriarAba(" Luta "), rpg = o.CriarAba("RPG");
+    CONFERE(EhAbaCriada(luta) && EhAbaCriada(rpg) && luta != rpg); IGUAL(o.NomeDe(luta), "Luta");
+    CONFERE(!o.CriarAba("luta") && !o.CriarAba("") && !o.CriarAba("homebrews") && !o.CriarAba("Coleções") && !o.CriarColecao("LUTA"));
+    o.Mover(v[0], luta); o.Mover(v[4], FiltroApps);
+    CONFERE(Selecionar(v, u, o, FiltroPs3, "", false).empty() && Selecionar(v, u, o, luta, "", false).size() == 1 && Selecionar(v, u, o, FiltroApps, "", false).size() == 3);
+    CONFERE(Selecionar(v, u, o, FiltroTodos, "", false).size() == 6);
+    const int z = o.CriarColecao("Zelda"), c = o.CriarColecao("Ação");
+    CONFERE(EhColecao(z) && EhColecao(c) && z != c && o.colecoes[0].id == c);
+    o.AcharColecao(z)->jogos.insert(v[0].Chave()); o.AcharColecao(z)->jogos.insert(v[5].Chave()); o.AcharColecao(z)->jogos.insert("/saiu"); o.AcharColecao(c)->jogos.insert(v[0].Chave());
+    CONFERE(Selecionar(v, u, o, z, "", false).size() == 2 && Selecionar(v, u, o, c, "", false).size() == 1);
+
+    Organizacao w; LerOrganizacao(EscreverOrganizacao(o), w);
+    CONFERE(w.abas.size() == 2 && w.colecoes.size() == 2 && w.AbaDe(v[0]) == luta && w.AbaDe(v[4]) == FiltroApps && w.AcharColecao(z)->jogos.size() == 3); IGUAL(EscreverOrganizacao(w), EscreverOrganizacao(o));
+    w.Deslocar(rpg, 1); CONFERE(w.abas[1].id == rpg); w.Deslocar(rpg, -1); CONFERE(w.abas[0].id == rpg);
+    CONFERE(w.Renomear(luta, "LUTA") && w.Renomear(z, "A Lenda") && !w.Renomear(c, "rpg") && !w.Renomear(999, "x")); CONFERE(w.colecoes[0].id == z);
+    w.Mover(v[4], FiltroHomebrews); CONFERE(w.onde.size() == 1);
+    w.Apagar(luta); w.Apagar(z); CONFERE(w.onde.empty() && w.AbaDe(v[0]) == FiltroPs3 && w.abas.size() == 1 && w.colecoes.size() == 1 && !Passa(v[0], u, w, z)); IGUAL(w.NomeDe(z), "");
+
+    LerOrganizacao("lixo", w); CONFERE(w.abas.empty() && w.colecoes.empty());
+    LerOrganizacao("{\"abas\":[{\"id\":100,\"nome\":\"A\"},{\"id\":100,\"nome\":\"B\"},{\"id\":7,\"nome\":\"C\"},{\"id\":101,\"nome\":\"a\"},5],\"onde\":{\"/x\":\"ps1\",\"/y\":555,\"/z\":100,\"/w\":\"nada\",\"/v\":2},"
+        "\"colecoes\":[{\"id\":10000,\"nome\":\"D\",\"jogos\":[\"/x\",3,\"\"]},{\"id\":10000,\"nome\":\"E\"},{\"id\":99999999999,\"nome\":\"F\"},{\"id\":10001}]}", w);
+    CONFERE(w.abas.size() == 1 && w.onde.size() == 2 && w.onde["/x"] == FiltroPs1 && w.onde["/z"] == 100 && w.colecoes.size() == 1 && w.colecoes[0].jogos.size() == 1);
+    for(int i = 0; i < 40; ++i) w.CriarAba("aba " + Numeral(i));
+    CONFERE(int(w.abas.size()) == kMaxAbas);
 }
 
 static void DiscosDaLoja() {
     Tipo t = TipoApp;
     CONFERE(TipoDaCategoria("1P", "NPUI94163", t) && t == TipoPs1Hd); CONFERE(TipoDaCategoria("2P", "NPUD20000", t) && t == TipoPs2Hd); CONFERE(TipoDaCategoria("PP", "NPUX80000", t) && t == TipoPspHd);
     CONFERE(TipoDaCategoria("HG", "BLES01234", t) && t == TipoPs3Hd); CONFERE(TipoDaCategoria("HG", "PPSSPP001", t) && t == TipoApp); CONFERE(!TipoDaCategoria("GD", "BLES01234", t));
-    Jogo j; j.tipo = TipoPs1; CONFERE(j.DeDisco()); j.tipo = TipoPs2Hd; CONFERE(j.Instalado() && Passa(j, Usos(), FiltroPs2) && !Passa(j, Usos(), FiltroPs3) && !Passa(j, Usos(), FiltroApps));
-    IGUAL(SistemaDoTipo(TipoPs3Iso), "PS3"); IGUAL(SistemaDoTipo(TipoPspHd), "PSP");
+    Jogo j; j.tipo = TipoPs1; CONFERE(j.DeDisco()); j.tipo = TipoPs2Hd; CONFERE(j.Instalado() && Passa(j, Usos(), Organizacao(), FiltroPs2) && !Passa(j, Usos(), Organizacao(), FiltroPs3) && !Passa(j, Usos(), Organizacao(), FiltroApps));
+    j.tipo = TipoPs3Iso; IGUAL(SistemaDe(j), "PS3"); j.tipo = TipoPspHd; IGUAL(SistemaDe(j), "PSP"); IGUAL(NomeDoTipo(j), "PSP instalado");
 
     const std::string c = CartaoDePs1();
     CONFERE(c.size() == 131072 && c.substr(0, 2) == "MC" && c[127] == 0x0E && c.compare(63 * 128, 128, c, 0, 128) == 0);
@@ -547,7 +661,7 @@ static void Sons() {
 }
 
 int main(int argc, char **argv) {
-    Cripto(); Texto(); JsonECatalogo(); Formatos(); Bib(); DiscosDaLoja(); TrofeusESessoes(); Versoes(); OpcoesDoConsole(); Sons();
+    Cripto(); Texto(); JsonECatalogo(); Formatos(); Bib(); Familias(); Organizar(); DiscosDaLoja(); TrofeusESessoes(); Versoes(); OpcoesDoConsole(); Sons();
     for(int i = 1; i < argc; ++i) Pacote(argv[i]);
     std::printf("%d de %d verificações passaram\n", g_total - g_falhas, g_total);
     return g_falhas != 0;

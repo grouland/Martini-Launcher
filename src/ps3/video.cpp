@@ -65,17 +65,23 @@ int AltDasLetras() { return g_esc > 1.2f ? 2048 : 1024; }
 struct Letra { float u0, v0, u1, v1, x, y, w, h, avanco; };
 struct Tam { const char *arquivo; float tam; };
 const Tam kTam[FonteTotal] = {{"forte", 15}, {"normal", 17}, {"normal", 20}, {"forte", 20}, {"normal", 25}, {"leve", 33}, {"leve", 44}};
-const int kNLetras = 0x17F - 0x20 + 0x27 - 0x10 + 1;
+const u32 kAvulsas[] = {0x2122, 0x20AC, 0x2192};  // ™ € →
+const int kNAvulsas = sizeof kAvulsas / sizeof *kAvulsas, kNLetras = 0x17F - 0x20 + 0x27 - 0x10 + 1 + kNAvulsas;
 Letra g_letras[FonteTotal][kNLetras];
 float g_subida[FonteTotal], g_linha[FonteTotal];
 Textura g_atlas;
 
 int Indice(u32 c) {
+    // As listas japonesas usam letras de largura dupla, que são as mesmas com outro código.
+    if(c >= 0xFF01 && c <= 0xFF5E) c -= 0xFEE0;
+    else if(c == 0x3000) c = ' ';
+    else if(c == 0x301C) c = '~';
     if(c >= 0x20 && c < 0x17F) return int(c) - 0x20;
     if(c >= 0x2010 && c <= 0x2027) return int(c) - 0x2010 + 0x17F - 0x20;
+    for(int i = 0; i < kNAvulsas; ++i) if(c == kAvulsas[i]) return kNLetras - kNAvulsas + i;
     return '?' - 0x20;
 }
-u32 Codigo(int i) { return i < 0x17F - 0x20 ? 0x20 + i : 0x2010 + (i - (0x17F - 0x20)); }
+u32 Codigo(int i) { return i >= kNLetras - kNAvulsas ? kAvulsas[i - (kNLetras - kNAvulsas)] : i < 0x17F - 0x20 ? 0x20 + i : 0x2010 + (i - (0x17F - 0x20)); }
 
 u32 Proximo(const std::string &s, std::size_t &i) {
     const u8 c = s[i++];

@@ -119,6 +119,7 @@ void DigitarLoja() {
     Loja l;
     l.endereco = e;
     l.nome = n.empty() ? "Loja" : n;
+    l.jogos = true;  // as telas Jogos e Portados reúnem todas
     g_config.lojas.push_back(l);
     SalvarConfig();
     g_loja = int(Ativas().size()) - 1;

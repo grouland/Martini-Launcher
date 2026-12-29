@@ -14,7 +14,21 @@ private:
     std::uint32_t rk_[44];
 };
 
-void Sha1(const void *dados, std::size_t n, std::uint8_t saida[20]);  // até 119 bytes
+void Sha1(const void *dados, std::size_t n, std::uint8_t saida[20]);
+
+class SomaSha1 {  // em partes: a dos pacotes oficiais de atualização
+public:
+    SomaSha1();
+    void Juntar(const void *dados, std::size_t n);
+    void Fechar(std::uint8_t saida[20]);
+    std::string Fechar();  // 40 dígitos hexadecimais, minúsculos
+private:
+    void Bloco(const std::uint8_t *p);
+    std::uint32_t h_[5];
+    std::uint8_t resto_[64];
+    std::size_t nresto_;
+    std::uint64_t total_;
+};
 
 class Sha256 {
 public:

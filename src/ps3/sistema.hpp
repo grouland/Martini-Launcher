@@ -11,7 +11,7 @@
 namespace martini {
 
 #define MARTINI_ID "MARTINI00"
-#define MARTINI_VERSAO "1.2.2-beta.2"  // única fonte da versão; a tag da release é "v" mais isto
+#define MARTINI_VERSAO "1.2.2-beta.3"  // única fonte da versão; a tag da release é "v" mais isto
 extern const char kPasta[];   // /dev_hdd0/game/MARTINI00/USRDIR
 
 void IniciarSistema();        // antes de tudo: carrega a biblioteca de disco do console
@@ -47,6 +47,7 @@ bool GravarArquivo(const std::string &caminho, const std::string &dados);  // tr
 bool LerGravado(const std::string &caminho, std::string &saida);           // par de GravarArquivo
 u64 EspacoLivre();
 std::string SomaDoArquivo(const std::string &caminho);                     // SHA-256; "" se não deu para ler
+std::string SomaDoPacoteOficial(const std::string &caminho);               // SHA-1 sem os 32 bytes do fim, onde o pacote a guarda
 
 class Arquivo : public Leitor {
 public:

@@ -1,13 +1,13 @@
 {
  "lojas": [
-  {"nome": "Homebrews essenciais", "endereco": "homebrews.json"},
+  {"nome": "Homebrews essenciais", "endereco": "homebrews.json", "jogos": false},
   {"nome": "Jogos e emuladores livres", "endereco": "jogos-livres.json", "jogos": true},
   {"nome": "Ports de jogos", "endereco": "catalogos/ports.json", "jogos": true},
   {"nome": "Homebrew Catalog", "endereco": "https://raw.githubusercontent.com/HunterBowTen/ps3-homebrew-catalog/main/catalog/HOMEBREW.json", "jogos": true, "guardada": "catalogos/homebrew.json"},
   {"nome": "Crossflow", "endereco": "https://raw.githubusercontent.com/bvilleretro/database-ps3/HEAD/catalog.json", "jogos": true, "guardada": "catalogos/crossflow.json"},
   {"nome": "NoPayStation", "endereco": "https://nopaystation.com/tsv/PS3_GAMES.tsv", "guardada": "catalogos/nps-jogos.tsv", "jogos": true},
-  {"nome": "NoPayStation — DLCs PS3", "endereco": "https://nopaystation.com/tsv/PS3_DLCS.tsv", "guardada": "catalogos/nps-dlcs.tsv", "jogos": false},
-  {"nome": "NoPayStation — demos PS3", "endereco": "https://nopaystation.com/tsv/PS3_DEMOS.tsv", "guardada": "catalogos/nps-demos.tsv", "jogos": false},
+  {"nome": "NoPayStation — DLCs PS3", "endereco": "https://nopaystation.com/tsv/PS3_DLCS.tsv", "guardada": "catalogos/nps-dlcs.tsv", "jogos": true},
+  {"nome": "NoPayStation — demos PS3", "endereco": "https://nopaystation.com/tsv/PS3_DEMOS.tsv", "guardada": "catalogos/nps-demos.tsv", "jogos": true},
   {"nome": "NoPayStation — temas PS3", "endereco": "https://nopaystation.com/tsv/PS3_THEMES.tsv", "guardada": "catalogos/nps-temas.tsv", "jogos": false},
   {"nome": "NoPayStation — avatares PS3", "endereco": "https://nopaystation.com/tsv/PS3_AVATARS.tsv", "guardada": "catalogos/nps-avatares.tsv", "jogos": false},
   {"nome": "PS3-Pro/Stores — instaladores", "endereco": "catalogos/ps3-pro.json", "jogos": false},
@@ -21,8 +21,8 @@
   {"nome": "PS3-Pro — Java", "endereco": "catalogos/ps3-pro-java.json", "jogos": false},
   {"nome": "PS3-Pro — mods", "endereco": "catalogos/ps3-pro-mods.json", "jogos": false},
   {"nome": "PS3-Pro — não lançados", "endereco": "catalogos/ps3-pro-nao-lancados.json", "jogos": false},
-  {"nome": "FenixStore — instalador", "endereco": "catalogos/fenix.json"},
-  {"nome": "Lumos — pendente", "endereco": "catalogos/lumos.json"},
-  {"nome": "Eclipse — pendente", "endereco": "catalogos/eclipse.json"}
+  {"nome": "FenixStore — instalador", "endereco": "catalogos/fenix.json", "jogos": false},
+  {"nome": "Lumos — pendente", "endereco": "catalogos/lumos.json", "jogos": false},
+  {"nome": "Eclipse — pendente", "endereco": "catalogos/eclipse.json", "jogos": false}
  ]
 }

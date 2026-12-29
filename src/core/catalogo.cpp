@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <map>
+#include "formatos.hpp"
 #include "json.hpp"
 #include "texto.hpp"
 
@@ -156,6 +157,8 @@ bool LerTexto(const std::string &corpo, const std::string &base, std::vector<Ite
     std::map<std::string, std::size_t> camposNps;
     const std::string arquivo = Minusculas(NomeDoArquivo(base));
     const bool jogosPs3 = arquivo == "ps3_games.tsv" || arquivo == "nps-jogos.tsv";
+    const auto lista = [&arquivo](const char *a, const char *b) { return arquivo == a || arquivo == b; };
+    const int tipo = lista("ps3_dlcs.tsv", "nps-dlcs.tsv") ? ItemDlc : lista("ps3_demos.tsv", "nps-demos.tsv") ? ItemDemo : lista("ps3_themes.tsv", "nps-temas.tsv") || lista("ps3_avatars.tsv", "nps-avatares.tsv") ? ItemOutro : ItemJogo;
     for(std::size_t i = corpo.compare(0, 3, "\xEF\xBB\xBF") == 0 ? 3 : 0; i < corpo.size() && saida.size() < kMaximo;) {
         std::size_t f = corpo.find('\n', i);
         if(f == std::string::npos) f = corpo.size();
@@ -181,7 +184,10 @@ bool LerTexto(const std::string &corpo, const std::string &base, std::vector<Ite
             it.tamanho = TamanhoDecimal(ColunaNps(c, camposNps, "file size"));
             it.sha256 = Sha256Valido(ColunaNps(c, camposNps, "sha256"));
             it.data = DataNps(ColunaNps(c, camposNps, "last modification date"));
-            if(jogosPs3) { it.categoria = "Jogos"; it.sistema = "PS3"; }
+            it.conteudo = ColunaNps(c, camposNps, "content id");
+            it.tipo = tipo;
+            if(tipo == ItemJogo && jogosPs3) { it.categoria = "Jogos"; it.sistema = "PS3"; if(it.nome.empty()) it.tipo = ItemOutro; }  // sem nome, o do arquivo não diz que jogo é
+            if(tipo == ItemDemo) it.sistema = "PS3";
             // As colunas RAP e Download .RAP file não participam do item.
             Completar(it, url, base);
             if(!it.url.empty() && !it.arquivo.empty()) saida.push_back(it);
@@ -190,6 +196,7 @@ bool LerTexto(const std::string &corpo, const std::string &base, std::vector<Ite
         if(c.size() < 6 || !EhHttp(Aparar(c[5]))) continue;
         ItemLoja it;
         it.titulo_id = TituloDoConteudo(c[0]);
+        if(c[0].size() == 36) it.conteudo = c[0];
         it.nome = Aparar(c[2]);
         it.descricao = Aparar(c[3]);
         if(c.size() > 6) it.tamanho = strtoull(c[6].c_str(), 0, 10);
@@ -205,93 +212,6 @@ bool PelaPasta(const ItemLoja &a, const ItemLoja &b) {
     return ParaBusca(a.nome) < ParaBusca(b.nome);
 }
 
-}
-
-namespace {
-struct Classe { char aba; std::string genero, nome; };
-
-std::map<std::string, Classe> LerTabela(const std::string &t) {
-    std::map<std::string, Classe> r;
-    for(std::size_t i = 0; i < t.size();) {
-        std::size_t f = t.find('\n', i);
-        if(f == std::string::npos) f = t.size();
-        const std::vector<std::string> c = Colunas(Aparar(t.substr(i, f - i)), '\t');
-        i = f + 1;
-        if(c.size() < 4 || c[0].empty() || c[0][0] == '#' || c[1].size() != 1) continue;
-        const Classe k = {c[1][0], c[2], c[3]};
-        r[c[0]] = k;
-    }
-    return r;
-}
-
-bool EhJogo(const ItemLoja &it) { return it.categoria == "Ports" || it.categoria.compare(0, 5, "Jogos") == 0; }
-
-void Classificar(ItemLoja &it) {
-    static const char *generos[][2] = {{"racing", "Corrida"}, {"fighting", "Luta"}, {"platform", "Plataforma"}, {"strategy", "Estratégia"}, {"rpg", "RPG"}, {"horror", "Terror"},
-        {"puzzle", "Quebra-cabeça"}, {"rhythm", "Música"}, {"music", "Música"}, {"table game", "Tabuleiro"}, {"shooter", "Tiro"}, {"adventure", "Aventura"}, {"action", "Ação"}, {"arcade", "Arcade"}};
-    const auto tem = [&it](const std::string &e) { return it.etiquetas.find("," + e + ",") != std::string::npos; };
-    it.genero = "Outros";
-    for(const auto &g : generos) if(tem(g[0])) { it.genero = g[1]; break; }
-    const std::string d = ParaBusca(it.descricao + " " + it.nome);
-    it.portado = it.categoria == "Ports" || tem("port") || tem("source port");
-    for(const char *s : {"own copy", "own game data", "source port", "port of", "native port"}) it.portado = it.portado || d.find(s) != std::string::npos;
-}
-}
-
-std::vector<ItemLoja> MontarAcervo(const std::vector<std::vector<ItemLoja> > &listas, const std::string &tabela) {
-    const std::map<std::string, Classe> t = LerTabela(tabela);
-    std::vector<ItemLoja> r;
-    std::map<std::string, std::size_t> onde;
-    for(const std::vector<ItemLoja> &l : listas) for(const ItemLoja &it : l) {
-        if(it.pasta || !EhJogo(it)) continue;
-        const std::string chave = it.titulo_id.empty() ? "?" + it.nome : it.titulo_id;
-        const auto k = t.find(chave);
-        if(k != t.end() && k->second.aba == '-') continue;
-        const auto o = onde.find(chave);
-        if(o == onde.end()) {
-            onde[chave] = r.size();
-            r.push_back(it);
-            ItemLoja &n = r.back();
-            Classificar(n);
-            if(k != t.end()) { n.genero = k->second.genero; n.nome = k->second.nome; n.portado = k->second.aba == 'P'; }
-            continue;
-        }
-        ItemLoja &n = r[o->second];
-        if(it.data > n.data) {
-            n.url = it.url; n.arquivo = it.arquivo; n.versao = it.versao; n.versaoApp = it.versaoApp;
-            n.sha256 = it.sha256; n.tamanho = it.tamanho; n.data = it.data; n.soCfw = it.soCfw;
-        }
-        if(n.descricao.empty()) n.descricao = it.descricao;
-        if(n.icone.empty()) n.icone = it.icone;
-        if(n.fundo.empty()) n.fundo = it.fundo;
-        if(!n.nota) n.nota = it.nota;
-        n.downloads = std::max(n.downloads, it.downloads);
-    }
-    return r;
-}
-
-void Ordenar(std::vector<int> &q, const std::vector<ItemLoja> &a, int ordem) {
-    std::stable_sort(q.begin(), q.end(), [&a, ordem](int i, int j) {
-        const ItemLoja &x = a[i], &y = a[j];
-        if(ordem == MelhorNota && x.nota != y.nota) return x.nota > y.nota;
-        if(ordem == PiorNota && x.nota != y.nota) return x.nota && (!y.nota || x.nota < y.nota);
-        if(ordem <= MaisBaixados && x.downloads != y.downloads) return x.downloads > y.downloads;
-        if(ordem == MenosBaixados && x.downloads != y.downloads) return x.downloads && (!y.downloads || x.downloads < y.downloads);
-        if(ordem == Novidades && x.data != y.data) return x.data > y.data;
-        if(ordem == Menores && x.tamanho != y.tamanho) return x.tamanho && (!y.tamanho || x.tamanho < y.tamanho);
-        if(ordem == Maiores && x.tamanho != y.tamanho) return x.tamanho > y.tamanho;
-        return ParaBusca(x.nome) < ParaBusca(y.nome);
-    });
-}
-
-bool CasaBusca(const ItemLoja &it, const std::string &busca) {
-    const std::string onde = ParaBusca(it.nome + " " + it.autor + " " + it.genero + " " + it.descricao), b = ParaBusca(busca);
-    for(std::size_t i = 0; i < b.size();) {
-        const std::size_t f = std::min(b.size(), b.find(' ', i));
-        if(f > i && onde.find(b.substr(i, f - i)) == std::string::npos) return false;
-        i = f + 1;
-    }
-    return true;
 }
 
 std::string PastaDoItem(const ItemLoja &it) {
@@ -324,7 +244,7 @@ bool LerLojas(const std::string &corpo, std::vector<LojaDeArquivo> &saida, std::
         l.nome = Primeiro(x, "nome", "name");
         l.guardada = x["guardada"].Str();
         l.ativa = x["ativa"].Log(true);
-        l.jogos = x["jogos"].Log();
+        l.jogos = x["jogos"].Log(true);
         if(l.endereco.empty() || l.endereco.find("..") != std::string::npos || (l.endereco[0] == '/' && l.endereco.compare(0, 5, "/dev_"))) continue;
         if(!l.guardada.empty() && (l.guardada[0] == '/' || l.guardada.find("..") != std::string::npos)) l.guardada.clear();
         if(l.nome.empty()) l.nome = EhHttp(l.endereco) ? ServidorDe(l.endereco) : TituloDoArquivo(NomeSeguro(l.endereco));

@@ -1,4 +1,5 @@
-// Página de um título (capa, banner, informações, tempo de jogo e troféus) e a aba Troféus.
+// Página de um título (capa, banner, informações, tempo de jogo, troféus e, na loja, versões, complementos e
+// atualizações) e a aba Troféus.
 #include "telas.hpp"
 
 #include <algorithm>
@@ -12,8 +13,11 @@ namespace martini {
 namespace {
 
 enum { PgFechada, PgJogo, PgLoja, PgConjunto };
+enum Secao { SeVisao, SeVersoes, SeExtras, SeAtual, SeTotal };  // da página de um jogo da loja
+const char *const kSecoesDaLoja[] = {"Visão geral", "Versões", "Complementos", "Atualizações"};
+const int kCapturas = 4;
 struct Pagina_ {
-    Pagina_() : tipo(PgFechada), temTrofeus(false), junto(false), filtro(0), foco(0), rola(0), fichaEm(0) {}
+    Pagina_() : tipo(PgFechada), temTrofeus(false), junto(false), filtro(0), foco(0), rola(0), fichaEm(0), secao(SeVisao), ampliada(-1), quer(false), visto(0), ficha(PedidoSemDados), oficiais(PedidoSemDados) {}
     int tipo;
     Jogo jogo;
     ItemLoja item;
@@ -24,6 +28,13 @@ struct Pagina_ {
     int filtro, foco;        // filtro dos troféus: 0 todos, 1 conquistados, 2 faltam
     float rola;
     u64 fichaEm;             // última procura do PARAM.SFO do pacote remoto
+    // Só na página da loja. |foco| -1 é o botão principal; daí em diante, uma captura ou uma linha da lista.
+    int secao, ampliada;     // ampliada: captura em tela cheia
+    bool quer;               // manda ler o acervo, se ele ainda não foi lido
+    const Acervo *visto;     // o acervo em que já procurou
+    std::vector<ItemLoja> listas[SeTotal];
+    EstadoPedido ficha, oficiais;
+    FichaDaLoja dados;
 };
 Pagina_ p;
 
@@ -38,7 +49,8 @@ std::vector<int> Visiveis() {
 
 void Abrir_(int tipo) {
     p.tipo = tipo;
-    p.filtro = p.foco = 0;
+    p.filtro = 0;
+    p.foco = tipo == PgLoja ? -1 : 0;
     p.rola = 0;
     p.fichaEm = 0;
     Escurecer();
@@ -91,12 +103,150 @@ const Transferencia *NaFilaDe(const std::vector<Transferencia> &f, const std::st
     return 0;
 }
 
+// --- Página de um jogo da loja ---
+std::string Regiao(const std::string &id) {
+    if(!CodigoDeJogo(id)) return "";
+    switch(id[2]) { case 'E': return "Europa"; case 'U': return "Estados Unidos"; case 'J': return "Japão"; case 'K': return "Coreia"; case 'A': case 'H': return "Ásia"; default: return ""; }
+}
+std::string Juntas(const std::vector<std::string> &v) { std::string r; for(const std::string &s : v) if(!s.empty()) r += (r.empty() ? "" : "   ") + s; return r; }
+std::string VersaoDe(const ItemLoja &it) { return !it.versaoApp.empty() ? it.versaoApp : it.versao; }
+// O que distingue um arquivo dos outros do mesmo jogo.
+std::string DetalheDe(const ItemLoja &it, bool curto = false) {
+    const std::string v = VersaoDe(it);
+    return Juntas({Regiao(it.titulo_id), it.titulo_id, v.empty() ? "" : "Versão " + v, it.tamanho ? TamanhoLegivel(it.tamanho) : "", curto ? "" : it.loja, curto || it.tipo != ItemAtualizacao ? "" : it.descricao});
+}
+u64 Soma(const std::vector<ItemLoja> &v) { u64 t = 0; for(const ItemLoja &i : v) t += i.tamanho; return t; }
+// O item aberto é um complemento ou uma atualização, e não o jogo: o botão principal é dele.
+bool Avulso() { return !p.item.url.empty() && (p.item.tipo == ItemDlc || p.item.tipo == ItemAtualizacao); }
+// O que "Baixar todos" leva: só os do mesmo código do jogo, porque os de outra região vão para outra pasta e não servem nele, e só as
+// atualizações que faltam. Se nenhum é deste código, só vale quando todos são de um código só.
+std::vector<int> Lote(int s) {
+    std::vector<int> r;
+    if(s != SeExtras && s != SeAtual) return r;
+    const std::vector<ItemLoja> &l = p.listas[s];
+    const bool tem = std::any_of(l.begin(), l.end(), [](const ItemLoja &i) { return i.titulo_id == p.codigo; });
+    if(!tem && std::any_of(l.begin(), l.end(), [&l](const ItemLoja &i) { return i.titulo_id != l[0].titulo_id; })) return r;
+    const std::string aqui = s == SeAtual ? VersaoAqui(p.codigo) : "";
+    for(std::size_t i = 0; i < l.size(); ++i) if((!tem || l[i].titulo_id == p.codigo) && (aqui.empty() || aqui == "?" || VersaoDe(l[i]) > aqui)) r.push_back(int(i));
+    return r;
+}
+bool TemTodos(int s) { return Lote(s).size() > 1; }
+int Capturas() { return std::min(kCapturas, int(p.dados.capturas.size())); }
+int Focaveis() { return p.secao == SeVisao ? Capturas() : int(p.listas[p.secao].size()) + TemTodos(p.secao); }
+bool Existe_(int s) { return s == SeVisao || p.listas[s].size() > (s == SeVersoes ? 1 : 0) || (s == SeAtual && p.oficiais == PedidoEmCurso); }
+
+void Separar(const std::vector<ItemLoja> &arquivos) {
+    for(std::vector<ItemLoja> &l : p.listas) l.clear();
+    for(const ItemLoja &i : arquivos) p.listas[i.tipo == ItemDlc ? SeExtras : i.tipo == ItemAtualizacao ? SeAtual : SeVersoes].push_back(i);
+    if(p.listas[SeVersoes].empty() && !p.item.url.empty()) p.listas[SeVersoes].push_back(p.item);
+    p.ficha = p.oficiais = PedidoEmCurso;
+}
+// O código que está no console: o jogo pode ter sido instalado pela versão de outra região.
+void AcharNoConsole() {
+    p.aqui = VersaoAqui(p.item.titulo_id);
+    p.codigo = p.item.titulo_id;
+    if(p.item.caseiro || JogoPeloCodigo(p.codigo)) return;
+    for(const ItemLoja &i : p.listas[SeVersoes]) if(i.tipo == ItemJogo && JogoPeloCodigo(i.titulo_id)) { p.codigo = i.titulo_id; p.aqui = VersaoAqui(i.titulo_id); return; }
+}
+const Jogo *DoConsole() { return Avulso() ? 0 : JogoPeloCodigo(p.codigo); }
+
+// Chamado a cada quadro: traz o que faltava do acervo, a ficha da loja oficial e as atualizações.
+void Completar() {
+    const Acervo *a = AcervoAtual(p.quer);
+    if(a && a != p.visto) {
+        p.visto = a;
+        if(p.listas[SeVersoes].size() < 2 && p.listas[SeExtras].empty() && p.listas[SeAtual].empty()) {
+            int achou = -1;
+            for(std::size_t i = 0; achou < 0 && i < a->jogos.size(); ++i) for(int k : a->de[i]) {
+                const ItemLoja &f = a->arquivos[k];
+                if(p.item.url.empty() ? !f.titulo_id.empty() && f.titulo_id == p.item.titulo_id : f.url == p.item.url) { achou = int(i); break; }
+            }
+            std::vector<ItemLoja> l;
+            if(achou >= 0) {
+                for(int k : a->de[achou]) l.push_back(a->arquivos[k]);
+                const std::string nome = p.item.nome, id = p.item.titulo_id;
+                const bool doConsole = p.item.url.empty();
+                if(doConsole) p.item = a->jogos[achou]; else { p.item.capas = a->jogos[achou].capas; if(p.item.conteudo.empty()) p.item.conteudo = a->jogos[achou].conteudo; }
+                if(doConsole) { p.item.nome = nome; p.item.titulo_id = id; }
+            } else l = ExtrasDoCodigo(*a, p.item.titulo_id);
+            if(!l.empty()) Separar(l);
+        }
+    }
+    AcharNoConsole();
+    if(p.ficha == PedidoEmCurso) {
+        std::string c = p.item.conteudo;
+        int n = !c.empty();
+        for(const ItemLoja &i : p.listas[SeVersoes]) if(!i.conteudo.empty() && n < 4 && c.find(i.conteudo) == std::string::npos) { c += (c.empty() ? "" : "\n") + i.conteudo; ++n; }
+        p.ficha = PedirFicha(c, p.dados);
+    }
+    if(p.oficiais == PedidoEmCurso) {
+        std::vector<ItemLoja> v;
+        p.oficiais = p.item.caseiro ? PedidoSemDados : PedirAtualizacoes(p.codigo, v);
+        if(p.oficiais == PedidoPronto) {
+            for(ItemLoja &i : v) i.nome = p.item.nome + ", atualização " + i.versao;
+            // As da lista oficial, que vêm conferidas, no lugar das iguais das outras lojas. Depois, da mais antiga para a mais nova.
+            for(const ItemLoja &i : p.listas[SeAtual]) if(std::none_of(v.begin(), v.end(), [&i](const ItemLoja &o) { return o.arquivo == i.arquivo || (o.titulo_id == i.titulo_id && VersaoDe(o) == VersaoDe(i)); })) v.push_back(i);
+            std::stable_sort(v.begin(), v.end(), [](const ItemLoja &a, const ItemLoja &b) { return VersaoDe(a) < VersaoDe(b); });
+            p.listas[SeAtual].swap(v);
+        }
+    }
+    if(!Existe_(p.secao)) { p.secao = SeVisao; p.foco = -1; }
+    p.foco = std::min(p.foco, Focaveis() - 1);
+}
+
+void PorTodos(const std::vector<ItemLoja> &v) {
+    int n = 0;
+    std::string erro, e;
+    // Na ordem da lista: uma atualização pode depender da anterior.
+    for(const ItemLoja &i : v) if(Enfileirar(i, e)) ++n; else erro = e;
+    char t[48];
+    snprintf(t, sizeof t, n == 1 ? "%d arquivo na fila" : "%d arquivos na fila", n);
+    if(n) Recado(t); else Recado(erro, true);
+}
+const std::size_t kNoLote = 100;  // a fila é desenhada inteira a cada quadro
+void BaixarTodos() {
+    const std::vector<Transferencia> fila = Fila();
+    std::vector<ItemLoja> v;
+    std::size_t faltam = 0;
+    for(int k : Lote(p.secao)) {
+        const ItemLoja &i = p.listas[p.secao][k];
+        if(std::any_of(fila.begin(), fila.end(), [&i](const Transferencia &t) { return t.item.url == i.url && t.estado <= Concluido; })) continue;
+        ++faltam;
+        if(v.size() < kNoLote) v.push_back(i);
+    }
+    if(v.empty()) { Recado("Todos já estão na fila"); return; }
+    std::string texto = Soma(v) ? "São " + TamanhoLegivel(Soma(v)) + ". Eles entram na fila de Downloads." : "Eles entram na fila de Downloads.";
+    if(faltam > v.size()) texto += " Dos " + Numeral(faltam) + " que faltam, vão os " + Numeral(v.size()) + " primeiros; depois, repita para os outros.";
+    std::vector<Opcao> op;
+    op.push_back(Opcao{"Baixar", [v]() { PorTodos(v); }, false});
+    op.push_back(Opcao{"Agora não", std::function<void()>(), false});
+    AbrirMenu("Baixar " + Numeral(v.size()) + (v.size() == 1 ? " arquivo?" : " arquivos?"), texto, op);
+}
+void EscolherVersao() {
+    std::vector<Opcao> op;
+    for(const ItemLoja &i : p.listas[SeVersoes]) op.push_back(Opcao{(i.tipo == ItemDemo ? "Demonstração   " : "") + DetalheDe(i, true), [i]() { PedirDownload(i); }, false});
+    AbrirMenu("Escolha a versão", "Para jogar com os seus saves e complementos, use a versão da mesma região deles.", op);
+}
+void AcaoPrincipal() {
+    const Jogo *j = DoConsole();
+    if(j) Abrir(Jogo(*j));
+    else if(Avulso()) PedirDownload(ItemLoja(p.item));
+    else if(p.listas[SeVersoes].size() > 1) EscolherVersao();
+    else if(!p.item.url.empty()) PedirDownload(p.item);
+}
+void AcaoDaLinha() {
+    const std::vector<ItemLoja> &l = p.listas[p.secao];
+    const int i = p.foco - TemTodos(p.secao);
+    if(i < 0) BaixarTodos(); else if(i < int(l.size())) PedirDownload(ItemLoja(l[i]));
+}
+
 void OpcoesDoItem() {
     const ItemLoja it = p.item;
     std::vector<Opcao> op;
-    op.push_back(Opcao{Extensao(it.arquivo) == "pkg" ? "Baixar e instalar de novo" : "Baixar de novo", [it]() { PedirDownload(it); }, false});
+    if(p.listas[SeVersoes].size() > 1) op.push_back(Opcao{"Baixar outra versão", EscolherVersao, false});
+    else if(!it.url.empty()) op.push_back(Opcao{Extensao(it.arquivo) == "pkg" ? "Baixar e instalar de novo" : "Baixar de novo", [it]() { PedirDownload(it); }, false});
     op.push_back(Opcao{"Fechar", std::function<void()>(), false});
-    AbrirMenu(it.nome, "Você tem a versão " + p.aqui + ".", op);
+    AbrirMenu(it.nome, p.aqui.empty() ? "" : "Você tem a versão " + p.aqui + ".", op);
 }
 
 void DesenharTrofeusDaPagina(float dt, float y) {
@@ -186,8 +336,9 @@ Arte CapaDe(const ItemLoja &it) {
     const Jogo *j = JogoPeloCodigo(it.titulo_id);
     Arte a = j ? CapaDe(*j) : Arte();
     const auto por = [&a](const std::string &s) { if(!s.empty()) a.fonte += (a.fonte.empty() ? "" : "\n") + s; };
-    por(it.icone);
-    if(!j) por(CapasDoCodigo(it.titulo_id));
+    // Se um lugar falha, vale o seguinte: os das listas, os da loja oficial, os do código, e o ícone de dentro do pacote.
+    if(!it.capas.empty()) por(it.capas);
+    else { por(it.icone); por(CapaDaLoja(it.conteudo)); if(!j) por(CapasDoCodigo(it.titulo_id)); }
     if(TemImagemDentro(it)) por("icone:" + it.url);
     return a;
 }
@@ -240,14 +391,24 @@ void AbrirTitulo(const Jogo &j) {
     if(c) { p.trofeus = *c; p.temTrofeus = true; }
     Abrir_(PgJogo);
 }
-void AbrirTitulo(const ItemLoja &it) {
+void AbrirTitulo(const ItemLoja &it, const std::vector<ItemLoja> &arquivos) {
     p = Pagina_();
     p.item = it;
     p.codigo = it.titulo_id;
     p.versao = it.versao;
     p.aqui = VersaoAqui(p.codigo);
     p.junto = VemJunto(it);
+    Separar(arquivos);
     Abrir_(PgLoja);
+}
+void AbrirExtras(const Jogo &j) {
+    ItemLoja it;
+    Ficha f;  // o nome do arquivo pode ser só o código
+    it.nome = j.nome == j.id && FichaDoCodigo(j.id, f) && !f.nome.empty() ? f.nome : j.nome;
+    it.titulo_id = j.id;
+    AbrirTitulo(it);
+    p.quer = true;
+    p.secao = SeAtual;
 }
 void AbrirTitulo(const Conjunto &c) {
     for(const Jogo &j : g.jogos) if(j.trofeus == c.codigo) { AbrirTitulo(Jogo(j)); return; }
@@ -259,9 +420,42 @@ void AbrirTitulo(const Conjunto &c) {
 }
 bool TituloAberto() { return p.tipo != PgFechada; }
 
-u32 PosicaoDoTitulo() { return Juntar(Juntar(p.tipo, p.filtro), p.foco); }
+u32 PosicaoDoTitulo() { return Juntar(Juntar(Juntar(p.tipo, p.filtro), p.foco), Juntar(p.secao, p.ampliada)); }
 u32 PosicaoDosTrofeus() { return g_foco; }
+namespace {
+void TratarPaginaDaLoja(u32 b) {
+    const int n = Focaveis();
+    if(p.ampliada >= 0) {
+        if((b & BEsq) && p.ampliada > 0) p.foco = --p.ampliada;
+        if((b & BDir) && p.ampliada + 1 < Capturas()) p.foco = ++p.ampliada;
+        if(b & (BO | BX)) p.ampliada = -1;
+        return;
+    }
+    if(b & BO) { p.tipo = PgFechada; Escurecer(); return; }
+    if(b & (BL1 | BR1)) {
+        int s = p.secao;
+        do s += b & BR1 ? 1 : -1; while(s > SeVisao && s < SeTotal && !Existe_(s));
+        if(s < 0 || s >= SeTotal || s == p.secao) return;
+        p.secao = s;
+        p.foco = -1;
+        p.rola = 0;
+        if(s != SeVisao && Focaveis()) p.foco = 0;
+        return;
+    }
+    const bool galeria = p.secao == SeVisao;
+    if(p.foco < 0) { if((b & BBaixo) && n) p.foco = 0; }
+    else {
+        if(galeria && (b & BEsq) && p.foco % 2) --p.foco;
+        if(galeria && (b & BDir) && !(p.foco % 2) && p.foco + 1 < n) ++p.foco;
+        if(b & BCima) p.foco = galeria && p.foco > 1 ? p.foco - 2 : galeria ? -1 : p.foco - 1;
+        else if(b & BBaixo) p.foco = galeria ? (p.foco + 2 < n ? p.foco + 2 : p.foco) : std::min(n - 1, p.foco + 1);
+    }
+    if(b & BX) { if(p.foco < 0) AcaoPrincipal(); else if(galeria) p.ampliada = p.foco; else AcaoDaLinha(); }
+    else if((b & BTriangulo) && DoConsole()) OpcoesDoItem();
+}
+}
 void TratarTitulo(u32 b) {
+    if(p.tipo == PgLoja) { TratarPaginaDaLoja(b); return; }
     const int n = int(Visiveis().size());
     if(b & BO) { p.tipo = PgFechada; Escurecer(); return; }
     if((b & (BL1 | BR1)) && p.temTrofeus) { p.filtro = (p.filtro + (b & BR1 ? 1 : 2)) % 3; p.foco = 0; p.rola = 0; return; }
@@ -274,16 +468,99 @@ void TratarTitulo(u32 b) {
         if(b & BX) Abrir(j);
         else if(b & BTriangulo) OpcoesDoJogo(j);
         else if(b & BQuadrado) Favoritar(j);
-    } else if(p.tipo == PgLoja) {
-        const Jogo *j = p.aqui.empty() ? 0 : JogoPeloCodigo(p.codigo);
-        if(b & BX) { if(j) Abrir(Jogo(*j)); else PedirDownload(p.item); }
-        else if((b & BTriangulo) && !p.aqui.empty()) OpcoesDoItem();
     }
+}
+
+namespace {
+Arte FundoDaLoja() {
+    const Jogo *j = JogoPeloCodigo(p.codigo);
+    if(j && !j->fundo.empty()) return FundoDe(*j);
+    if(p.ficha == PedidoEmCurso) return Arte();  // espera um instante: a imagem dela é a melhor
+    Arte a = FundoDe(p.item);
+    if(!p.dados.fundo.empty()) a.fonte = p.dados.fundo + (a.fonte.empty() ? "" : "\n") + a.fonte;
+    if(!p.dados.capturas.empty()) a.fonte += (a.fonte.empty() ? "" : "\n") + p.dados.capturas[0];
+    return a;
+}
+
+void DesenharSecoes(float y) {
+    float x = kMargem;
+    for(int s = 0; s < SeTotal; ++s) {
+        if(!Existe_(s)) continue;
+        const std::size_t n = p.listas[s].size();
+        const std::string t = kSecoesDaLoja[s] + (s != SeVisao && n ? "  " + Numeral(n) : std::string());
+        const float w = LarguraTexto(FCorpo, t) + 34;
+        if(s == p.secao) RetRedondo(x, y, w, 38, 19, kTexto); else Vidro(x, y, w, 38, 19);
+        Texto(FCorpo, x + 17, y + (38 - AlturaLinha(FCorpo)) / 2, t, s == p.secao ? kEscuro : 0xFFFFFFD0);
+        x += w + 8;
+    }
+}
+
+void DesenharLista(const std::vector<Transferencia> &fila, float topo, float dt) {
+    const std::vector<ItemLoja> &l = p.listas[p.secao];
+    const int extra = TemTodos(p.secao), n = int(l.size()) + extra;
+    const float passo = 74, larg = 1280 - 2 * kMargem;
+    if(!n) { if(p.oficiais == PedidoEmCurso) Girador(640, topo + 110, g.tempo); return; }
+    p.rola = Aproximar(p.rola, std::max(0.0f, std::min((p.foco - 2) * passo, n * passo - (640 - topo))), dt, 15);
+    for(int k = 0; k < n; ++k) {
+        const float y = topo + k * passo - p.rola;
+        if(y < topo - passo || y > 720) continue;
+        const float a = y < topo ? std::max(0.0f, 1 - (topo - y) / 40) : 1;
+        LinhaDeVidro(kMargem, y, larg, 66, 14, k == p.foco, a);
+        std::string nome, sub, fim;
+        u32 cor = kTexto2;
+        if(k < extra) {
+            nome = p.secao == SeAtual ? "Baixar todas, na ordem certa" : "Baixar todos";
+            u64 soma = 0;
+            const std::vector<int> lote = Lote(p.secao);
+            for(int q : lote) soma += l[q].tamanho;
+            sub = Numeral(lote.size()) + " arquivos" + (soma ? "   " + TamanhoLegivel(soma) : "");
+        } else {
+            const ItemLoja &i = l[k - extra];
+            nome = i.nome;
+            sub = DetalheDe(i);
+            if(i.tipo == ItemDemo) sub = "Demonstração   " + sub;
+            const Transferencia *t = NaFilaDe(fila, i.url);
+            const std::string aqui = i.tipo == ItemJogo || i.tipo == ItemDemo ? VersaoAqui(i.titulo_id) : "", tem = i.tipo == ItemAtualizacao ? VersaoAqui(p.codigo) : "";
+            if(t) { fim = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando"; if(t->estado != NaFila && t->total) fim += " " + Numeral((unsigned long)(t->feito * 100 / t->total)) + "%"; cor = kOliva; }
+            else if(!aqui.empty() || (!tem.empty() && tem != "?" && !i.versao.empty() && tem >= i.versao)) { fim = i.tipo == ItemAtualizacao ? "Instalada" : "Instalado"; cor = kOliva; }
+        }
+        const float wf = fim.empty() ? 0 : LarguraTexto(FPequena, fim) + 20;
+        Texto(FCorpo, kMargem + 22, y + 8, nome, ComAlfa(kTexto, a), larg - 44 - wf);
+        Texto(FPequena, kMargem + 22, y + 36, sub, ComAlfa(kTexto2, a), larg - 44 - wf);
+        if(wf > 0) Texto(FPequena, kMargem + larg - 2 - wf, y + 22, fim, ComAlfa(cor, a));
+    }
+}
+
+void DesenharGaleria(float x, float y) {
+    const float w = 240, h = 135, vao = 14;
+    if(p.ficha == PedidoEmCurso) { Girador(x + w + vao / 2, y + 120, g.tempo); return; }
+    for(int i = 0; i < Capturas(); ++i) {
+        const float px = x + (i % 2) * (w + vao), py = y + (i / 2) * (h + vao);
+        Capa *c = PedirMini(p.dados.capturas[i]);
+        const float v = c && c->pronta ? c->entrada : 0;
+        if(v < 1) Vidro(px, py, w, h, 12, 0, 1 - v);
+        if(v > 0) Imagem(c->arte, px, py, w, h, ComAlfa(kTexto, v));
+        if(i == p.foco && g_focoAceso) Foco(px - 4, py - 4, w + 8, h + 8, 16, g_relogio);
+    }
+}
+
+void DesenharAmpliada() {
+    Ret(0, 0, 1280, 720, 0x04060CF4);
+    const std::string &url = p.dados.capturas[p.ampliada];
+    float o = 0;
+    const Textura *t = PedirFundo(url, 0, 0, o);
+    Capa *c = o < 1 ? PedirMini(url) : 0;
+    const float w = 1088, h = 612, x = (1280 - w) / 2, y = 34;
+    if(c && c->pronta) Imagem(c->arte, x, y, w, h);
+    if(t) Imagem(*t, x, y, w, h, ComAlfa(kTexto, o));
+    Texto(FPequena, kMargem, 673, p.item.nome + "   " + Numeral(p.ampliada + 1) + " de " + Numeral(Capturas()), kTexto2, 700);
+    Dicas({{BO, "Voltar"}});
+}
 }
 
 void CenaDoTitulo(float dt) {
     const bool loja = p.tipo == PgLoja, jogo = p.tipo == PgJogo;
-    CenaComBanner("titulo" + (loja ? p.item.url : jogo ? p.jogo.Chave() : p.trofeus.codigo), CapaDaPagina(), jogo ? FundoDe(p.jogo) : loja ? FundoDe(p.item) : Arte(), []() {
+    CenaComBanner("titulo" + (loja ? p.item.titulo_id + p.item.url : jogo ? p.jogo.Chave() : p.trofeus.codigo), CapaDaPagina(), jogo ? FundoDe(p.jogo) : loja ? FundoDaLoja() : Arte(), []() {
         RetGradV(0, 0, 1280, 300, 0x04060CBC, 0x04060CA8);
         RetGradV(0, 300, 1280, 420, 0x04060CA8, 0x04060CF0);
     }, dt);
@@ -293,7 +570,9 @@ void DesenharTitulo(float dt) {
     VerFichaDoPacote();
     // Desinstalado, ou o pendrive saiu: a página não tem mais o que abrir.
     if(p.tipo == PgJogo && std::none_of(g.jogos.begin(), g.jogos.end(), [](const Jogo &j) { return j.caminho == p.jogo.caminho; })) { p.tipo = PgFechada; Escurecer(); return; }
-    if(p.tipo == PgLoja) p.aqui = VersaoAqui(p.codigo);
+    if(p.tipo == PgLoja) Completar();
+    if(p.ampliada >= Capturas()) p.ampliada = -1;
+    if(p.ampliada >= 0) { DesenharAmpliada(); return; }
     const bool loja = p.tipo == PgLoja, jogo = p.tipo == PgJogo;
     const Arte capa = CapaDaPagina();
     const std::string nome = loja ? p.item.nome : p.nome;
@@ -304,33 +583,35 @@ void DesenharTitulo(float dt) {
     const bool ficha = FichaDoCodigo(p.codigo, f);
     std::string sub;
     const auto por = [&sub](const std::string &s) { if(!s.empty()) sub += (sub.empty() ? "" : "   ") + s; };
-    por(jogo ? NomeDoTipo(p.jogo.tipo) : loja ? (p.item.categoria.empty() ? "" : p.item.categoria) : "Troféus deste usuário");
+    por(jogo ? NomeDoTipo(p.jogo) : loja ? (p.item.genero.empty() ? p.item.categoria : p.item.genero) : "Troféus deste usuário");
     por(p.codigo);
     if(jogo && UsoDe(p.jogo).favorito) por("Favorito");
     Texto(FCorpo, x, 88, sub, kTexto2, larg);
     // Sem dados do jogo na base, a segunda linha diz onde ele está ou de onde vem.
-    const std::string resumo = ficha ? ResumoDaFicha(f) : jogo ? p.jogo.caminho : loja ? (p.item.autor.empty() ? ServidorDe(p.item.url) : "Por " + p.item.autor) : "O jogo não está neste console.";
+    const std::string daLoja = loja ? Juntas({p.dados.generos, p.dados.editora}) : "";
+    const std::string resumo = !daLoja.empty() ? daLoja : ficha ? ResumoDaFicha(f) : jogo ? p.jogo.caminho : loja ? (!p.item.autor.empty() ? "Por " + p.item.autor : p.item.url.empty() ? p.item.loja : ServidorDe(p.item.url)) : "O jogo não está neste console.";
     Texto(FCorpo, x, 114, resumo, kTexto2, larg);
 
     const std::vector<Transferencia> fila = Fila();
     const Transferencia *t = loja ? NaFilaDe(fila, p.item.url) : 0;
-    if(jogo || loja) {
-        const bool abre = jogo || (!p.aqui.empty() && JogoPeloCodigo(p.codigo));
-        std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : Extensao(p.item.arquivo) == "pkg" || (Extensao(p.item.arquivo) == "zip" && !DiscoEmZip(p.item) && !p.item.titulo_id.empty()) ? "Baixar e instalar" : "Baixar";
+    if(jogo || (loja && (DoConsole() || !p.item.url.empty()))) {
+        const bool abre = jogo || DoConsole();
+        std::string acao = abre ? "Abrir" : p.junto ? "Instalar" : !Avulso() && p.listas[SeVersoes].size() > 1 ? "Escolher versão" : Extensao(p.item.arquivo) == "pkg" || (Extensao(p.item.arquivo) == "zip" && !DiscoEmZip(p.item) && !p.item.titulo_id.empty()) ? "Baixar e instalar" : "Baixar";
         if(t && !abre) {
             char v[40];
             acao = t->estado == NaFila ? "Na fila" : t->estado == Baixando ? "Baixando" : "Instalando";
             if(t->estado != NaFila && t->total) { snprintf(v, sizeof v, " %d%%", int(t->feito * 100 / t->total)); acao += v; }
         }
         const float w = LarguraTexto(FBotao, acao) + 90;
+        if(loja && p.foco < 0) Foco(x - 4, 146, w + 8, 56, 28, g_relogio);
         RetRedondo(x, 150, w, 48, 24, t && !abre ? kOliva : kTexto);
         DesenharBotao(BX, x + 26, 161, 26, 0x2A3144FF);
         Texto(FBotao, x + 62, 150 + (48 - AlturaLinha(FBotao)) / 2, acao, kEscuro);
         const int n = jogo ? p.jogo.nota : p.item.nota;
-        if(n || (jogo && p.jogo.tipo != TipoApp) || (loja && !p.item.genero.empty())) {
+        if(n || (jogo && !p.jogo.Caseiro()) || (loja && !p.item.genero.empty())) {
             const float we = Etiqueta(x + w + 20, 162, n, 1, 24);
-            // Aplicativo com nota só pode ser um portado: a tabela o acha pelo código.
-            if(n && (loja ? p.item.portado : p.jogo.tipo == TipoApp)) Texto(FPequena, x + w + 34 + we, 162, "Nota do jogo original", kTexto2);
+            // Homebrew com nota só pode ser um portado: a tabela o acha pelo código.
+            if(n && (loja ? p.item.portado : p.jogo.Caseiro())) Texto(FPequena, x + w + 34 + we, 162, "Nota do jogo original", kTexto2);
         }
     }
 
@@ -344,45 +625,56 @@ void DesenharTitulo(float dt) {
         cartao("Última vez", QuandoLegivel(u.ultima, Agora()));
         cartao("Aberto", v);
         cartao("Versão", p.versao.empty() ? "Não informada" : p.versao);
-        cartao(p.jogo.tamanho ? "Tamanho" : ficha && !f.idade.empty() ? "Classificação" : "Tipo", p.jogo.tamanho ? TamanhoLegivel(p.jogo.tamanho) : ficha && !f.idade.empty() ? f.idade + " anos" : NomeDoTipo(p.jogo.tipo));
+        cartao(p.jogo.tamanho ? "Tamanho" : ficha && !f.idade.empty() ? "Classificação" : "Tipo", p.jogo.tamanho ? TamanhoLegivel(p.jogo.tamanho) : ficha && !f.idade.empty() ? f.idade + " anos" : NomeDoTipo(p.jogo));
     } else if(loja) {
         std::string e = Extensao(p.item.arquivo);
         for(char &q : e) if(q >= 'a' && q <= 'z') q -= 32;
         cartao("Versão", p.versao.empty() ? "Não informada" : p.versao);
         cartao("Tamanho", p.item.tamanho ? TamanhoLegivel(p.item.tamanho) : "Não informado");
-        cartao("No console", p.aqui.empty() ? "Não instalado" : "Versão " + p.aqui);
-        cartao("Formato", e);
-        cartao("Origem", ServidorDe(p.item.url));
+        cartao(Avulso() ? "Jogo no console" : "No console", !p.aqui.empty() ? "Versão " + p.aqui : DoConsole() ? "Em disco" : "Não instalado");
+        const std::string data = DataCurta(p.dados.data.empty() ? p.item.data : p.dados.data);
+        if(!data.empty() || !e.empty()) cartao(data.empty() ? "Formato" : "Lançamento", data.empty() ? e : data);
+        if(!p.item.loja.empty() || !p.item.url.empty()) cartao("Origem", !p.item.loja.empty() ? p.item.loja : ServidorDe(p.item.url));
     } else {
         char v[32];
         snprintf(v, sizeof v, "%d de %d", p.trofeus.Ganhos(), p.trofeus.Total());
         cartao("Conquistados", v);
         cartao("Último troféu", QuandoLegivel(p.trofeus.Ultimo(), Agora()) == "Nunca aberto" ? "Nenhum" : QuandoLegivel(p.trofeus.Ultimo(), Agora()));
     }
-    for(std::size_t i = 0; i < c.size(); ++i) Cartao(kMargem + i * 235, 218, 220, c[i].first, c[i].second);
+    if(loja) DesenharSecoes(216);
+    if(!loja || p.secao == SeVisao) for(std::size_t i = 0; i < c.size(); ++i) Cartao(kMargem + i * 235, loja ? 268 : 218, 220, c[i].first, c[i].second);
 
     if(p.temTrofeus) DesenharTrofeusDaPagina(dt, 316);
+    else if(loja && p.secao != SeVisao) DesenharLista(fila, 272, dt);
     else {
         std::string titulo, texto;
         if(loja) {
-            titulo = "Sobre";
-            texto = p.item.descricao;
+            // O texto divide a largura com as capturas; sem elas, usa a tela toda.
+            const bool galeria = p.ficha == PedidoEmCurso || Capturas();
+            if(galeria) DesenharGaleria(1280 - kMargem - 494, 358);
+            texto = p.item.descricao.empty() ? p.dados.descricao : p.item.descricao;
+            if(texto.empty() && p.ficha == PedidoEmCurso) texto = "Buscando a descrição e as imagens.";
             if(texto.empty() && ficha) texto = f.nome + (f.editora.empty() ? "." : ", publicado por " + f.editora + (f.editora[f.editora.size() - 1] == '.' ? "" : "."));
             if(!p.nome.empty() && p.nome != p.item.nome) texto = "Instala como " + p.nome + ". " + texto;
-            if(texto.empty()) texto = "A loja não mandou uma descrição. O arquivo é " + p.item.arquivo + ".";
+            if(p.quer && p.item.url.empty() && !Existe_(SeExtras) && !Existe_(SeAtual)) texto = std::string(!p.visto ? "Procurando nas lojas." : p.oficiais == PedidoFalhou ? "Não consegui consultar as atualizações oficiais. Confira a internet." : "Este jogo não tem atualização oficial, e nenhuma loja ligada tem complementos dele.") + " " + texto;
+            if(texto.empty()) texto = p.item.arquivo.empty() ? "Nenhuma loja tem uma descrição deste jogo." : "A loja não mandou uma descrição. O arquivo é " + p.item.arquivo + ".";
+            Paragrafo(FCorpo, kMargem, 356, galeria ? 630 : 1160, 10, texto, kTexto2);
         } else {
             titulo = "Troféus";
             texto = p.jogo.trofeus.empty() ? (p.jogo.tipo == TipoPs1 || p.jogo.tipo >= TipoPs1Hd ? "Jogos de PS1, PS2 e PSP não têm troféus." : "Este título não tem troféus.") : "Os troféus aparecem aqui depois da primeira vez que você jogar.";
         }
-        Texto(FMedia, kMargem, 316, titulo, kTexto);
-        Paragrafo(FCorpo, kMargem, 356, 1100, 8, texto, kTexto2);
+        if(!loja) { Texto(FMedia, kMargem, 316, titulo, kTexto); Paragrafo(FCorpo, kMargem, 356, 1100, 8, texto, kTexto2); }
     }
     Rodape();
     if(jogo) Texto(FPequena, kMargem, 673, ficha ? p.jogo.caminho : "", kTexto3, 420);
     std::vector<Dica> d;
     if(p.temTrofeus) d.insert(d.end(), {{BL1, ""}, {BR1, "Filtro"}});
     if(jogo) d.insert(d.end(), {{BQuadrado, "Favorito"}, {BTriangulo, "Opções"}});
-    if(loja && !p.aqui.empty()) d.push_back(Dica{BTriangulo, "Opções"});
+    if(loja) {
+        if(p.foco >= 0) d.push_back(Dica{BX, p.secao == SeVisao ? "Ampliar" : "Baixar"});
+        if(Existe_(SeVersoes) || Existe_(SeExtras) || Existe_(SeAtual)) d.insert(d.end(), {{BL1, ""}, {BR1, "Seção"}});
+        if(DoConsole()) d.push_back(Dica{BTriangulo, "Opções"});
+    }
     d.push_back(Dica{BO, "Voltar"});
     Dicas(d);
 }

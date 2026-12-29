@@ -1,7 +1,9 @@
 // O que roda por trás das telas: biblioteca, lojas, fila de downloads e configurações.
 #pragma once
+#include <memory>
 #include <string>
 #include <vector>
+#include "../core/acervo.hpp"
 #include "../core/base.hpp"
 #include "../core/biblioteca.hpp"
 #include "../core/catalogo.hpp"
@@ -14,7 +16,7 @@ namespace martini {
 
 struct Loja { Loja() : ativa(true), jogos(false) {} std::string nome, endereco; bool ativa, jogos; };  // jogos: alimenta as telas Jogos e Portados
 struct Config {
-    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), telaInicial(false), perguntouInicio(false), voltar(true), instalarPeloPs3(false), mostrarFps(false), telaLenta(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
+    Config() : discoDireto(true), apagarPkg(true), atualizarSozinho(false), versoesBeta(false), contarHoras(true), telaInicial(false), perguntouInicio(false), voltar(true), instalarPeloPs3(false), mostrarFps(false), telaLenta(false), lojasReunidas(false), resolucao(0), ventoinha(0), alvo(65), fixa(50), musica("*"), sons("*") {}
     bool discoDireto;  // false: monta o disco e deixa abrir pelo menu do PS3
     bool apagarPkg;
     bool atualizarSozinho, versoesBeta;  // do próprio Martini
@@ -24,6 +26,7 @@ struct Config {
     bool instalarPeloPs3;  // PKG do console pelo instalador do PS3, e não pelo do Martini
     bool mostrarFps;
     bool telaLenta;        // em 1080p a tela não chegou a 60 quadros por segundo: a automática abre em 720p
+    bool lojasReunidas;    // as lojas gravadas antes da 1.3 já foram postas em Jogos e Portados, uma vez
     int resolucao;         // ResolucaoAutomatica, Resolucao720 ou ResolucaoDoConsole (video.hpp)
     int ventoinha, alvo, fixa;  // ModoVentoinha, °C e %
     std::string musica, sons;  // códigos de sons/lista.tsv; "" desligado, "*" o padrão
@@ -32,9 +35,11 @@ struct Config {
 };
 extern Config g_config;
 extern Usos g_usos;
+extern Organizacao g_org;  // abas e coleções da Biblioteca
 void CarregarConfig();
 void SalvarConfig();
 bool SalvarUsos();
+bool SalvarOrganizacao();
 
 // --- Biblioteca ---
 void PedirVarredura();
@@ -83,11 +88,12 @@ u64 LivreNoDisco();  // o valor da última consulta, feita em segundo plano
 // --- Lojas ---
 enum EstadoLista { ListaVazia, ListaCarregando, ListaPronta, ListaErro };
 struct Pagina {
-    Pagina() : estado(ListaVazia), id(0), atualizando(false), guardada(false) {}
+    Pagina() : estado(ListaVazia), id(0), atualizando(false), guardada(false), mudou(false) {}
     EstadoLista estado;
     int id;
     bool atualizando;  // mostra a lista guardada enquanto busca a nova
     bool guardada;     // não deu para buscar: é a última que veio, ou a do pacote
+    bool mudou;        // a que veio da internet é diferente da guardada
     std::string titulo, endereco, erro; std::vector<ItemLoja> itens;
 };
 void AbrirPagina(const std::string &titulo, const std::string &endereco);  // também aceita um arquivo do console
@@ -100,7 +106,14 @@ bool LojasIncluidas(std::string &titulo, std::string &texto);
 // Os jogos das lojas ligadas que têm a marca |jogos|, para as telas Jogos e Portados.
 struct EstadoDoAcervo { EstadoDoAcervo() : atualizando(false), guardado(false) {} bool atualizando, guardado; };
 void PedirAcervo();  // pode ser chamada a cada quadro: só lê de novo quando muda quais lojas estão ligadas
-bool AcervoMudou(std::vector<ItemLoja> &saida, EstadoDoAcervo &e);  // copia só quando há novidade
+typedef std::shared_ptr<const Acervo> AcervoLido;  // são milhares de itens: todos olham para o mesmo
+bool AcervoMudou(AcervoLido &saida, EstadoDoAcervo &e);  // só quando há novidade
+
+// --- O que a página de um jogo busca na internet, em segundo plano ---
+// Podem ser chamadas a cada quadro, até a resposta deixar de ser PedidoEmCurso.
+enum EstadoPedido { PedidoEmCurso, PedidoPronto, PedidoSemDados, PedidoFalhou };
+EstadoPedido PedirFicha(const std::string &conteudos, FichaDaLoja &f);  // Content IDs, um por linha: vale o primeiro que tiver ficha
+EstadoPedido PedirAtualizacoes(const std::string &codigo, std::vector<ItemLoja> &v);
 
 // --- Fila ---
 enum EstadoItem { NaFila, Baixando, Instalando, Concluido, Falhou, Cancelado };

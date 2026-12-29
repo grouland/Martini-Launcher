@@ -12,10 +12,10 @@
 |---|---|
 | Responde "Sim" na primeira abertura | O Martini abre sozinho quando o HEN liga e volta quando você fecha um jogo |
 | Abre o Martini | Uma fileira com os jogos que você usou há pouco, com horas, troféus e ações à mão |
-| Abre a Biblioteca | Tudo o que está no console, em uma grade com filtros, favoritos e busca |
+| Abre a Biblioteca | Tudo o que está no console, em abas por aparelho, homebrews e favoritos. Você cria as suas abas, move jogos entre elas e junta jogos em coleções |
 | Abre os detalhes de um título | Capa, banner, estúdio, ano, gênero, horas jogadas e troféus |
 | Abre os Troféus | Todos os jogos com troféus, a porcentagem de cada um e o que falta |
-| Abre Jogos ou Portados | Os jogos de todos os catálogos juntos: os melhor e os pior avaliados, os mais baixados, as novidades, gêneros, ordem, filtros e busca |
+| Abre Jogos ou Portados | Os jogos de todas as lojas juntos, um cartão por jogo, com versões, complementos e atualizações na página dele: os melhor e os pior avaliados, os mais baixados, as novidades, gêneros, ordem, filtros e busca |
 | Escolhe um item na Loja | O arquivo é baixado, conferido e instalado; dá para abrir em seguida |
 | Abre um PKG do pendrive | Ele é instalado em Ajustes → Pacotes, sem sair do Martini |
 | Quer ajustar o console | Rede, vídeo, som, idioma, energia, controle dos pais, ventoinha e opções do HEN, sem sair do Martini |
@@ -34,15 +34,15 @@
 
 O pendrive só é preciso na primeira vez. Depois, o Martini se atualiza sozinho pela internet.
 
-A pré-release **1.2.2-beta.2** traz as listas extras de teste no único arquivo `MartiniLauncher.pkg`.
-Quem já usa o Martini pode recebê-la pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
+A pré-release **1.2.2-beta.3** corrige o que deve ser a causa do travamento ao ativar o HEN com o Martini como tela inicial, e a volta depois de um jogo. As duas
+correções ainda precisam de confirmação em consoles reais. Quem já usa o Martini pode recebê-la pelo próprio launcher: em **Ajustes → Atualização**, ligue **Versões beta** e escolha
 **Procurar atualização**. A atualização mantém os ajustes, as lojas cadastradas, os favoritos e os downloads atuais, e acrescenta as novas lojas.
 
 ## Martini como tela inicial
 
 Na primeira abertura com o HEN ativo, o Martini pergunta se deve ser a tela inicial. Com "Sim":
 
-- toda vez que você ativar o HEN, ele abre sozinho;
+- toda vez que você ativar o HEN, ele abre sozinho, uns 15 segundos depois;
 - quando você fecha um jogo, o console volta para ele;
 - **para ficar no menu do PS3, aperte R2** enquanto o aviso "Abrindo o Martini" está na tela.
 
@@ -94,7 +94,7 @@ do PS3 faz, como Bluetooth, usuários, backup e acertar o relógio à mão, abre
 
 Para os jogos do console, o Martini mostra na hora o ícone do próprio jogo e troca pela capa da caixa quando ela chega,
 da [GameTDB](https://www.gametdb.com), pelo código do jogo. Para os da loja, usa a imagem que a loja mandou, a capa da
-GameTDB ou a que está dentro do pacote, lendo só o pedaço necessário. O que é baixado fica guardado. Sem nenhuma delas,
+GameTDB, a da loja oficial ou a que está dentro do pacote, lendo só o pedaço necessário. O que é baixado fica guardado. Sem nenhuma delas,
 desenha uma capa com o nome. O banner é o do jogo; sem ele, a capa ampliada e desfocada.
 
 ## Atualizar
@@ -147,8 +147,11 @@ símbolos e R2 conclui. Segure X em uma vogal, no C ou no N para ver os acentos.
 
 ![Portados](docs/imagens/jogos.png)
 
-**Jogos** tem os feitos para o PS3 e os livres; **Portados**, os de outros aparelhos trazidos para ele. As duas juntam as lojas ligadas em
-Ajustes → Lojas que têm a opção "Mostrar em Jogos e Portados".
+**Jogos** tem os feitos para o PS3 e os livres; **Portados**, os de outros aparelhos trazidos para ele. As duas juntam todas as suas lojas ligadas.
+Para deixar uma de fora, desligue "Mostrar em Jogos e Portados" em Ajustes → Lojas.
+
+**Cada jogo aparece uma vez.** Na página dele, L1 e R1 passam pela visão geral, com texto e imagens, pelas versões, pelos complementos e pelas
+atualizações oficiais da Sony. Num jogo já instalado, o mesmo está em triângulo → Atualizações e complementos.
 
 **A etiqueta sob cada jogo, nestas telas e na Biblioteca,** é a nota do Metacritic (0 a 100; verde a partir de 75, amarela a partir de 50, vermelha abaixo disso).
 É ela que ordena "Melhor avaliados". Num portado, a nota é a do jogo original. Um traço quer dizer sem nota: é o caso da maioria dos jogos caseiros.
@@ -191,7 +194,7 @@ Use lojas e arquivos que você tem o direito de usar: o Martini não confere iss
 |---|---|
 | `endereco` | Obrigatório. Um endereço de internet, um caminho do console, ou o nome de uma lista que está ao lado do `lojas.json`; ela é copiada para o console |
 | `nome` | Como a loja aparece. Sem ele, vale o servidor ou o nome do arquivo |
-| `jogos` | `true` leva os jogos dela para Jogos e Portados |
+| `jogos` | `false` deixa a loja fora de Jogos e Portados. Sem o campo, ela entra |
 | `ativa` | `false` inclui a loja desligada |
 
 Loja que já está na lista não entra de novo. Um exemplo pronto, com uma lista de cada formato, está em [`docs/exemplo-de-lojas`](docs/exemplo-de-lojas): copie os arquivos para a raiz do pendrive.

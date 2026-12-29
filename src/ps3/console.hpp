@@ -32,6 +32,10 @@ bool MudarTelaInicial(bool liga, std::string &erro);
 bool ListaDeInicioEmDia();        // a linha do Martini está lá: reinstalar o HEN apaga a lista
 void MudarVolta(bool liga);       // voltar ao Martini quando um jogo aberto por ele termina
 void ConfirmarAbertura();         // o Martini abriu bem: zera a conta de tentativas do módulo
+bool FaltouNoInicio();            // a tela inicial está ligada, mas o módulo não veio com o HEN ou travou ao vir
+void EsquecerFalta();
+bool VoltaTravou();               // a última volta parou o console: ela fica desligada até EsquecerVolta
+void EsquecerVolta();
 std::string RecolherSessoes();    // o texto das sessões de jogo terminadas
 void EsquecerSessoes();           // depois de somadas e salvas
 

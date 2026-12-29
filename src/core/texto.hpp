@@ -15,6 +15,7 @@ bool ComecaCom(const std::string &s, const std::string &inicio);
 std::string ParaBusca(const std::string &s);
 
 std::string TamanhoLegivel(std::uint64_t bytes);   // "1,4 GB"
+std::string DataCurta(const std::string &d);        // "2026-12-04" -> "04/12/2026"; "" se não é uma data
 std::string Numeral(unsigned long n);               // "42": o compilador do PS3 não tem std::to_string
 std::string DuracaoLegivel(std::uint32_t segundos); // "3 min 20 s"
 

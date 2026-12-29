@@ -16,7 +16,12 @@
  *   atual.txt      a sessão em curso, regravada a cada minuto: vale se faltar luz
  *   partida.txt    o módulo começou com o HEN e ainda não provou que está estável; se sobrar da vez anterior, ele
  *                  travou ali, e desta vez não faz nada sozinho
+ *   travou.txt     a partida.txt sobrou: o launcher lê isto e oferece tirar o Martini do início do console
+ *   emulador.txt   só no emulador de testes (ferramentas/menu-ps3.ps1): ver encerrarTarefa
  *   tentativas.txt aberturas sem o launcher confirmar; com duas, para de tentar
+ *   voltando.txt   um jogo acabou e o Martini está sendo aberto; some quando ele confirma, ou se o módulo desiste
+ *   volta-travou.txt o voltando.txt sobrou de antes de desligar: a volta travou o console, e fica desligada até a
+ *                  pessoa ligar de novo em Ajustes
  *   chamada.txt    o launcher pergunta se há alguém aqui; a resposta é regravar o estado.txt
  *   estado.txt     versão deste módulo
  *   usuario.txt    número do usuário ligado
@@ -81,10 +86,12 @@ static u32 usuario(void)
 }
 static int menu(const char *comando)
 {
-	const u32 f = funcao("explore_plugin", 6);
+	u32 f;
+	if (vshmain_get_running_mode() != VSH_RUNNING_XMB) return 0;
+	f = funcao("explore_plugin", 6);
 	if (!f || vshmain_get_running_mode() != VSH_RUNNING_XMB) return 0;
 	chamar(f, (u64)comando, 0, 0);
-	return 1;
+	return 1;  /* comando enviado; não presume o significado do retorno nativo */
 }
 
 /* --- Arquivos --- */
@@ -128,7 +135,10 @@ static void registrar(const char *formato, ...)
 	va_end(a);
 	if (n > (int)sizeof l - 2) n = sizeof l - 2;
 	l[n++] = '\n';
-	gravar(DADOS "modulo.log", l, n, linhas > 1);
+	if (gravar(DADOS "modulo.log", l, n, linhas > 1)) {
+		s32 fd;
+		if (sysLv2FsOpen(DADOS "modulo.log", SYS_O_WRONLY, &fd, 0, 0, 0) == 0) { sysLv2FsFsync(fd); sysLv2FsClose(fd); }
+	}
 }
 static u32 agora(void) { u64 s = 0, n = 0; sysGetCurrentTime(&s, &n); return (u32)s; }
 
@@ -157,6 +167,31 @@ static int esperar(u32 t)
 }
 
 /* --- Abrir o Martini --- */
+/* Modo XMB pode aparecer antes de o jogo terminar de devolver seus recursos ao menu. */
+static const char *menuOcupado(void)
+{
+	if (vshmain_get_running_mode() != VSH_RUNNING_XMB) return "outro programa em curso";
+	if (paf_view_find("game_plugin")) return "game_plugin ainda presente";
+	if (paf_view_find("game_ext_plugin")) return "game_ext_plugin ainda presente";
+	if (paf_view_find("webbrowser_plugin") || paf_view_find("webrender_plugin")) return "navegador ainda presente";
+	if (!funcao("explore_plugin", 6)) return "explore_plugin sem interface";
+	if (!usuario()) return "nenhum usuário ligado";
+	if (vshmain_get_running_mode() != VSH_RUNNING_XMB) return "modo mudou durante a consulta";
+	return 0;
+}
+static int menuDeAbertura(const char *comando)
+{
+	const char *motivo = menuOcupado();
+	if (vshPluginShouldStop(&g_tarefa) || g_recusou || motivo) {
+		registrar("abertura: comando cancelado (%s): %s", comando, motivo ? motivo : g_recusou ? "a pessoa cancelou" : "módulo parando");
+		return 0;
+	}
+	registrar("abertura: antes de %s", comando);
+	if (!menu(comando)) { registrar("abertura: não enviado: %s", comando); return 0; }
+	registrar("abertura: enviado: %s", comando);
+	return 1;
+}
+
 static s32 mapear(const char *de, const char *para)
 {
 	u32 a[1], b[1];
@@ -178,6 +213,7 @@ static const char *preparar(void)
 	sysFSStat s;
 	char *d, *p;
 	int n;
+	if (menuOcupado()) return 0;
 	if (sysLv2FsStat(MENU, &s) != 0 || s.st_size > 512 * 1024) return 0;
 	d = malloc((u32)s.st_size + sizeof item + 1);
 	if (!d) return 0;
@@ -191,9 +227,7 @@ static const char *preparar(void)
 		memcpy(p, item, sizeof item - 1);
 		if (gravar(COPIA, d, n + sizeof item - 1, 0) && mapear(MENU, COPIA) == 0) {
 			g_mapeou |= 2;
-			menu("reload_category_items game");
-			esperar(1500);
-			r = "focus_segment_index seg_martini";
+			if (menuDeAbertura("reload_category_items game") && esperar(1500) && !menuOcupado()) r = "focus_segment_index seg_martini";
 		}
 	}
 	free(d);
@@ -207,50 +241,58 @@ static void desfazer(void)
 	g_mapeou = 0;
 }
 
+static int g_mandou;  /* a última abertura chegou a mandar o console abrir o Martini */
 static int tentativas(void) { char t[4]; return ler(DADOS "tentativas.txt", t, sizeof t) ? t[0] - '0' : 0; }
 
 static void abrir(void)
 {
 	const char *foco;
-	int volta, i;
+	int i;
 	char t[4];
+	const char *motivo = menuOcupado();
+	if (motivo) { registrar("abertura: cancelada antes de preparar: %s", motivo); return; }
 	if (!existe(JOGO "/USRDIR/EBOOT.BIN")) return;
 	i = tentativas();
 	registrar("abrir o Martini, tentativa %d", i + 1);
 	if (i >= 2) { vshNotify("O Martini não abriu nas últimas vezes. Abra pelo menu para tentar de novo."); return; }
 	t[0] = '1' + i; t[1] = 0;
 	texto(DADOS "tentativas.txt", t);
+	registrar("abertura: preparando item do menu");
 	foco = preparar();
 	registrar("item do menu: %s", foco ? foco : "nenhum");
-	for (volta = 0; foco && volta < 2; ++volta) {
-		const u32 passo = 200 + volta * 400;
-		g_vigiar = 1;
-		menu("close_all_list");
-		if (!esperar(passo)) return;
-		menu("focus_category game");
-		if (!esperar(passo)) return;
-		menu(foco);
-		if (!esperar(passo + 100)) return;
-		if (g_recusou) { apagar(DADOS "tentativas.txt"); break; }
-		menu("exec_push");
-		g_vigiar = 0;
-		for (i = 0; i < 100; ++i) {
-			if (!esperar(100)) return;
-			if (vshmain_get_running_mode() != VSH_RUNNING_XMB) { registrar("o Martini abriu"); return; }
-		}
+	if (!foco) { registrar("abertura: nenhum item; ficando no menu"); desfazer(); return; }
+	g_vigiar = 1;
+	if (!menuDeAbertura("close_all_list") || !esperar(200) || !menuDeAbertura("focus_category game") || !esperar(200) ||
+		!menuDeAbertura(foco) || !esperar(300)) goto cancelada;
+	if (g_recusou) goto cancelada;
+	g_vigiar = 0;
+	/* Uma execução por tentativa: a primeira pode estar em transição sem ter mudado o modo ainda. */
+	g_mandou = 1;
+	if (!menuDeAbertura("exec_push")) { g_mandou = 0; goto cancelada; }
+	for (i = 0; i < 100; ++i) {
+		if (!esperar(100)) { registrar("abertura: módulo parou esperando confirmação"); return; }
+		if (!existe(DADOS "tentativas.txt")) { registrar("abertura: Martini confirmou os primeiros quadros"); return; }
+		if (vshmain_get_running_mode() != VSH_RUNNING_XMB) { registrar("abertura: transição de programa; aguardando confirmação do launcher"); return; }
 	}
-	registrar(g_recusou ? "a pessoa quis ficar no menu" : "o Martini não abriu");
+	registrar("abertura: sem confirmação em 10 s; não vai repetir exec_push");
+	desfazer();
+	return;
+cancelada:
+	g_vigiar = 0;
+	if (g_recusou) apagar(DADOS "tentativas.txt");
+	registrar("abertura: sequência cancelada; ficando no menu");
 	desfazer();
 }
 
 /* O HEN carrega a lista de início de dentro do navegador, ainda aberto e no meio do desbloqueio. Até ele fechar, este
- * módulo só espera: não chama o menu nem lê o controle. */
+ * módulo só espera: não chama o menu nem lê o controle. A primeira espera (SILENCIO) vem antes até de tocar no disco. */
+#define SILENCIO 10000
 static int esperarHen(void)
 {
 	u32 calmo = 0;
-	if (!esperar(5000)) return 0;
-	while (calmo < 4000) {
+	while (calmo < 5000) {
 		if (!esperar(500)) return 0;
+		if (vshmain_get_running_mode() != VSH_RUNNING_XMB) return 1;  /* a pessoa já abriu um programa: o HEN acabou */
 		calmo = paf_view_find("webbrowser_plugin") || paf_view_find("webrender_plugin") || !paf_view_find("explore_plugin") ? 0 : calmo + 500;
 	}
 	return 1;
@@ -261,27 +303,52 @@ static void cuidarDoCalor(void);
 static int menuPronto(u32 t, int vigia)
 {
 	u32 calmo = 0;
+	const u64 inicio = ms();
+	const char *motivo = "prontidão ainda não confirmada";
+	registrar("abertura: esperando menu estável por %u ms; prazo 30000 ms", t);
 	while (calmo < t) {
-		if (!esperar(200) || g_recusou || vshmain_get_running_mode() != VSH_RUNNING_XMB) return 0;
-		calmo = !paf_view_find("webbrowser_plugin") && !paf_view_find("webrender_plugin") && funcao("explore_plugin", 6) && usuario() ? calmo + 200 : 0;
+		if (ms() - inicio >= 30000) { g_vigiar = 0; registrar("abertura: prazo do menu esgotado: %s", motivo); return 0; }
+		if (!esperar(200) || g_recusou || vshmain_get_running_mode() != VSH_RUNNING_XMB) {
+			g_vigiar = 0;
+			registrar("abertura: espera cancelada: %s", g_recusou ? "a pessoa cancelou" : vshPluginShouldStop(&g_tarefa) ? "módulo parando" : "outro programa abriu");
+			return 0;
+		}
+		motivo = menuOcupado();
+		calmo = motivo ? 0 : calmo + 200;
+		if (!motivo) motivo = "menu ainda sem estabilidade contínua";
 		g_vigiar = vigia && calmo;
 		cuidarDoCalor();
 	}
+	registrar("abertura: menu estável; espera %u ms", (u32)(ms() - inicio));
 	return 1;
 }
 static int padrao(void) { char t[4]; return ler(DADOS "padrao.txt", t, sizeof t) && t[0] == '1'; }
-static int volta(void) { char t[4]; return !ler(DADOS "voltar.txt", t, sizeof t) || t[0] != '0'; }
+static int volta(void) { char t[4]; return !existe(DADOS "volta-travou.txt") && (!ler(DADOS "voltar.txt", t, sizeof t) || t[0] != '0'); }
 
 /* Abre o Martini, a não ser que a pessoa recuse no caminho. */
 static void abrirSozinho(u32 calma, int avisar)
 {
 	g_recusou = 0;
-	if (menuPronto(calma, !avisar)) {
+	if (menuPronto(calma, 0)) {
 		if (avisar) vshNotify("Abrindo o Martini. Aperte R2 para ficar no menu do PS3.");
 		if (!avisar || menuPronto(2500, 1)) abrir();
 	}
 	g_vigiar = 0;
 	if (g_recusou) { desfazer(); vshNotify("Certo, ficando no menu do PS3."); }
+}
+
+/* Logo depois de um jogo. O modo já diz que o menu está no ar enquanto ele ainda se refaz, com a tela preta: mandar abrir
+ * outro programa nessa hora é o que se suspeita que trava. Se travar mesmo assim, a marca que sobra impede a repetição. */
+#define CALMA_DEPOIS_DE_JOGO 5000
+static void voltarDoJogo(void)
+{
+	char t[12];
+	snprintf(t, sizeof t, "%u", agora() - (u32)(ms() / 1000));  /* quando o console ligou: diz se a marca é desta vez */
+	texto(DADOS "voltando.txt", t);
+	g_mandou = 0;
+	abrirSozinho(CALMA_DEPOIS_DE_JOGO, 0);
+	/* Desistiu, até porque a pessoa abriu outro programa antes, ou mandou e o menu segue vivo: não travou. */
+	if (!g_mandou || vshmain_get_running_mode() == VSH_RUNNING_XMB) apagar(DADOS "voltando.txt");
 }
 
 /* --- Sessão em curso --- */
@@ -312,9 +379,15 @@ static void terminar(void)
 static const char *titulo(void)
 {
 	static u8 info[0x120];
-	const u32 f = funcao("game_plugin", 8);
+	u32 v, t, f;
 	memset(info, 0, sizeof info);
-	if (f) chamar(f, (u64)info, 0, 0);
+	if (vshmain_get_running_mode() != VSH_RUNNING_GAME) return "";
+	v = paf_view_find("game_plugin");
+	if (!v || vshmain_get_running_mode() != VSH_RUNNING_GAME) return "";
+	t = paf_plugin_get_interface(v, 1);
+	f = t ? ((u32 *)(u64)t)[8] : 0;
+	if (!f || vshmain_get_running_mode() != VSH_RUNNING_GAME || paf_view_find("game_plugin") != v) return "";
+	chamar(f, (u64)info, 0, 0);
 	info[14] = 0;
 	return strlen((char *)info + 4) == 9 ? (char *)info + 4 : "";
 }
@@ -920,9 +993,13 @@ static void rodar(vsh_plugin_thread *t)
 	int antes = VSH_RUNNING_XMB, meu = 0;  /* meu: o que está aberto é o próprio Martini */
 	u32 vistoUsuario = 0;
 	u64 partida = 0;
-	const int noMenu = vshmain_get_running_mode() == VSH_RUNNING_XMB, falhou = noMenu && existe(DADOS "partida.txt");
+	const int noMenu = vshmain_get_running_mode() == VSH_RUNNING_XMB;
+	int falhou;
+	if (noMenu && !esperar(SILENCIO)) return;
+	falhou = noMenu && existe(DADOS "partida.txt");
 	sysLv2FsMkdir(JOGO "/USRDIR/residente", 0777);
 	if (noMenu) { texto(DADOS "partida.txt", "1"); partida = 1; }
+	if (falhou) texto(DADOS "travou.txt", "1");
 	apagar(DADOS "modulo-antes.log");  /* o registro da partida anterior fica: é ele que conta o que travou */
 	sysLv2FsRename(DADOS "modulo.log", DADOS "modulo-antes.log");
 	registrar("módulo " VERSAO ", %s%s", noMenu ? "com o HEN" : "pelo launcher", falhou ? ", a partida anterior não terminou" : "");
@@ -940,6 +1017,12 @@ static void rodar(vsh_plugin_thread *t)
 	apagar(DADOS "montado.txt");  /* disco montado não sobrevive a desligar o console */
 	lerDesempenho();
 	texto(DADOS "estado.txt", VERSAO);
+	if (noMenu && existe(DADOS "voltando.txt")) {
+		apagar(DADOS "voltando.txt");
+		texto(DADOS "volta-travou.txt", "1");
+		registrar("a volta depois de um jogo não terminou: desligada");
+		vshNotify("A volta ao Martini não terminou da última vez e foi desligada. Ligue de novo em Ajustes, Jogos.");
+	}
 	if (falhou) vshNotify("A última partida do Martini não terminou. Desta vez ele não abre sozinho: abra pela coluna Jogo.");
 	else if (noMenu && padrao()) abrirSozinho(2000, 1);
 	if (!noMenu) antes = VSH_RUNNING_GAME, meu = 1;
@@ -1001,9 +1084,11 @@ static void rodar(vsh_plugin_thread *t)
 				/* Quem abriu o jogo pelo menu do PS3 só volta para cá se o Martini é a tela inicial. */
 				const int voltar = !meu && g_s.jogo[0] && volta() && (g_s.pedido || padrao());
 				registrar("de volta ao menu, %s", voltar ? "abrindo o Martini" : "fica aqui");
+				registrar("retorno: antes de encerrar sessão; jogo %u, instalador %u, tela cortada %d", paf_view_find("game_plugin"), paf_view_find("game_ext_plugin"), g_t.cortado);
 				terminar();
+				registrar("retorno: sessão encerrada");
 				if (!voltar) desfazer();
-				else abrirSozinho(1500, 0);
+				else voltarDoJogo();
 				meu = 0;
 				antes = vshmain_get_running_mode() == VSH_RUNNING_XMB ? VSH_RUNNING_XMB : -1;
 				continue;
@@ -1028,14 +1113,14 @@ static void rodar(vsh_plugin_thread *t)
 	apagar(DADOS "estado.txt");
 }
 
-/* O Cobra e o HEN criam uma tarefa só para chamar estas duas, e ela acaba na syscall 41, sem voltar: é o que fazem o
- * módulo do próprio HEN ("or we will crash") e o webMAN MOD. No emulador quem chama é o menu, e aí é preciso voltar. */
+/* O Cobra e o HEN criam uma tarefa só para chamar estas duas e ficam parados até ela acabar, na syscall 41. Se a função
+ * voltar, a tarefa cai e o HEN não sai mais de "tentando desbloquear". Por isso nada aqui depende de perguntar ao HEN
+ * (a syscall 8 pode responder erro no meio do desbloqueio): o módulo do próprio HEN e o webMAN MOD também encerram
+ * sempre. Só no emulador quem chama é o menu, e aí é preciso voltar; quem diz que é o emulador é o arquivo do teste. */
 static void encerrarTarefa(void)
 {
-	u16 versao = 0;
-	lv2syscall2(8, 0x7001, (u64)&versao);
-	if ((s32)p1 != 0) return;
+	if (existe(DADOS "emulador.txt")) return;
 	{ lv2syscall1(41, 0); (void)p1; }
 }
-int iniciar(size_t n, void *a) { vshPluginThreadStart(&g_tarefa, rodar, 1500, 0x4000, "martini"); encerrarTarefa(); return SYS_PRX_RESIDENT; }
+int iniciar(size_t n, void *a) { vshPluginThreadStart(&g_tarefa, rodar, 3000, 0x4000, "martini"); encerrarTarefa(); return SYS_PRX_RESIDENT; }
 int parar(size_t n, void *a) { vshPluginThreadStop(&g_tarefa); encerrarTarefa(); return SYS_PRX_STOP_OK; }

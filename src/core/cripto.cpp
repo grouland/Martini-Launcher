@@ -63,33 +63,61 @@ void Aes128::Cifrar(const std::uint8_t e[16], std::uint8_t saida[16]) const {
 #undef FIM
 }
 
-void Sha1(const void *dados, std::size_t n, std::uint8_t saida[20]) {
-    std::uint8_t m[128];
-    if(n > 119) n = 119;
-    std::memset(m, 0, sizeof m);
-    std::memcpy(m, dados, n);
-    m[n] = 0x80;
-    const std::size_t blocos = n < 56 ? 1 : 2;
-    Gravar(std::uint32_t(n * 8), m + blocos * 64 - 4);
-    std::uint32_t h[5] = {0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0};
-    for(std::size_t x = 0; x < blocos; ++x) {
-        std::uint32_t w[80];
-        for(int i = 0; i < 16; ++i) w[i] = Be32(m + x * 64 + i * 4);
-        for(int i = 16; i < 80; ++i) w[i] = Rol(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
-        std::uint32_t a = h[0], b = h[1], c = h[2], d = h[3], e = h[4];
-        for(int i = 0; i < 80; ++i) {
-            std::uint32_t f, k;
-            if(i < 20) { f = (b & c) | (~b & d); k = 0x5A827999; }
-            else if(i < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
-            else if(i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
-            else { f = b ^ c ^ d; k = 0xCA62C1D6; }
-            const std::uint32_t t = Rol(a, 5) + f + e + k + w[i];
-            e = d; d = c; c = Rol(b, 30); b = a; a = t;
-        }
-        h[0] += a; h[1] += b; h[2] += c; h[3] += d; h[4] += e;
-    }
-    for(int i = 0; i < 5; ++i) Gravar(h[i], saida + 4 * i);
+SomaSha1::SomaSha1() : nresto_(0), total_(0) {
+    static const std::uint32_t i[5] = {0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0};
+    std::memcpy(h_, i, sizeof h_);
 }
+
+void SomaSha1::Bloco(const std::uint8_t *p) {
+    std::uint32_t w[80];
+    for(int i = 0; i < 16; ++i) w[i] = Be32(p + i * 4);
+    for(int i = 16; i < 80; ++i) w[i] = Rol(w[i - 3] ^ w[i - 8] ^ w[i - 14] ^ w[i - 16], 1);
+    std::uint32_t a = h_[0], b = h_[1], c = h_[2], d = h_[3], e = h_[4];
+    for(int i = 0; i < 80; ++i) {
+        std::uint32_t f, k;
+        if(i < 20) { f = (b & c) | (~b & d); k = 0x5A827999; }
+        else if(i < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
+        else if(i < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
+        else { f = b ^ c ^ d; k = 0xCA62C1D6; }
+        const std::uint32_t t = Rol(a, 5) + f + e + k + w[i];
+        e = d; d = c; c = Rol(b, 30); b = a; a = t;
+    }
+    h_[0] += a; h_[1] += b; h_[2] += c; h_[3] += d; h_[4] += e;
+}
+
+void SomaSha1::Juntar(const void *dados, std::size_t n) {
+    const std::uint8_t *p = (const std::uint8_t *)dados;
+    total_ += n;
+    while(n) {
+        if(!nresto_ && n >= 64) { Bloco(p); p += 64; n -= 64; continue; }
+        const std::size_t k = n < 64 - nresto_ ? n : 64 - nresto_;
+        std::memcpy(resto_ + nresto_, p, k);
+        nresto_ += k; p += k; n -= k;
+        if(nresto_ == 64) { Bloco(resto_); nresto_ = 0; }
+    }
+}
+
+void SomaSha1::Fechar(std::uint8_t saida[20]) {
+    const std::uint64_t bits = total_ * 8;
+    const std::uint8_t um = 0x80, zero = 0;
+    Juntar(&um, 1);
+    while(nresto_ != 56) Juntar(&zero, 1);
+    std::uint8_t t[8];
+    Gravar(std::uint32_t(bits >> 32), t);
+    Gravar(std::uint32_t(bits), t + 4);
+    Juntar(t, 8);
+    for(int i = 0; i < 5; ++i) Gravar(h_[i], saida + 4 * i);
+}
+
+std::string SomaSha1::Fechar() {
+    std::uint8_t s[20];
+    Fechar(s);
+    std::string r;
+    for(std::uint8_t b : s) { r += "0123456789abcdef"[b >> 4]; r += "0123456789abcdef"[b & 15]; }
+    return r;
+}
+
+void Sha1(const void *dados, std::size_t n, std::uint8_t saida[20]) { SomaSha1 s; s.Juntar(dados, n); s.Fechar(saida); }
 
 namespace {
 const std::uint32_t K256[64] = {

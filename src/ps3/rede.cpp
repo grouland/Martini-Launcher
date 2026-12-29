@@ -2,6 +2,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <vector>
 #include <curl/curl.h>
 #include <net/net.h>
 #include <sysmodule/sysmodule.h>
@@ -17,17 +18,44 @@ volatile bool g_tentou = false, g_pronta = false;
 // A rede liga em uma tarefa, para não atrasar a abertura; quem precisar dela antes espera aqui.
 bool Pronta() { while(!g_tentou) Dormir(20); return g_pronta; }
 
-CURL *Novo(const std::string &url) {
-    CURL *c = curl_easy_init();
+// Conexões de Buscar que terminaram bem. Abrir uma conexão segura custa mais ao PS3 que baixar uma capa; a próxima ao
+// mesmo servidor continua nela. O cURL descarta sozinho a que o servidor já fechou.
+struct Livre { std::string servidor; CURL *c; };
+std::vector<Livre> g_livres;
+const std::size_t kLivres = 5;
+Trava &TravaDasLivres() { static Trava t; return t; }
+
+CURL *Reusar(const std::string &url) {
+    Guarda g(TravaDasLivres());
+    const std::string s = ServidorDe(url);
+    for(std::size_t i = 0; i < g_livres.size(); ++i) if(g_livres[i].servidor == s) { CURL *c = g_livres[i].c; g_livres.erase(g_livres.begin() + i); curl_easy_reset(c); return c; }
+    return 0;
+}
+void Devolver(const std::string &url, CURL *c) {
+    CURL *velha = 0;
+    {
+        Guarda g(TravaDasLivres());
+        const Livre l = {ServidorDe(url), c};
+        g_livres.push_back(l);
+        if(g_livres.size() > kLivres) { velha = g_livres[0].c; g_livres.erase(g_livres.begin()); }
+    }
+    if(velha) curl_easy_cleanup(velha);
+}
+
+CURL *Novo(const std::string &url, bool reusar = false) {
+    CURL *c = reusar ? Reusar(url) : 0;
+    if(!c) c = curl_easy_init();
     if(!c) return 0;
     static const std::string ca = std::string(kPasta) + "/cacert.pem";
+    // A lista oficial de atualizações usa um certificado da própria Sony; a raiz dele está em todo PS3 e vale só para ela.
+    const bool sony = ComecaCom(url, "https://a0.ww.np.dl.playstation.net/");
     curl_easy_setopt(c, CURLOPT_URL, url.c_str());
     curl_easy_setopt(c, CURLOPT_USERAGENT, "MartiniLauncher/" MARTINI_VERSAO);
-    curl_easy_setopt(c, CURLOPT_CAINFO, ca.c_str());
+    curl_easy_setopt(c, CURLOPT_CAINFO, sony ? "/dev_flash/data/cert/CA05.cer" : ca.c_str());
     curl_easy_setopt(c, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
     curl_easy_setopt(c, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
     curl_easy_setopt(c, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
-    curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, sony ? 0L : 1L);
     curl_easy_setopt(c, CURLOPT_MAXREDIRS, 10L);
     curl_easy_setopt(c, CURLOPT_FAILONERROR, 1L);
     curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);
@@ -105,7 +133,7 @@ void IniciarRede() {
 }
 
 bool Buscar(const std::string &url, std::string &corpo, std::string &urlFinal, std::string &erro, u32 limite, int *http) {
-    CURL *c = Pronta() ? Novo(url) : 0;
+    CURL *c = Pronta() ? Novo(url, true) : 0;
     if(!c) { erro = "A rede do PS3 não está disponível."; return false; }
     corpo.clear();
     EmTexto t = {&corpo, limite};
@@ -122,8 +150,9 @@ bool Buscar(const std::string &url, std::string &corpo, std::string &urlFinal, s
     long codigo = 0;
     curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &codigo);
     if(http) *http = int(codigo);
-    if(r != CURLE_OK) { erro = r == CURLE_WRITE_ERROR ? "A lista é grande demais." : Explicar(c, r); Registrar("buscar %s: curl %d", ServidorDe(url).c_str(), int(r)); }
-    curl_easy_cleanup(c);
+    if(r != CURLE_OK) { erro = r == CURLE_WRITE_ERROR ? "A lista é grande demais." : Explicar(c, r); if(codigo != 404) Registrar("buscar %s: curl %d, http %ld", ServidorDe(url).c_str(), int(r), codigo); }
+    // Um 404 também deixa a conexão inteira.
+    if(r == CURLE_OK || r == CURLE_HTTP_RETURNED_ERROR) Devolver(url, c); else curl_easy_cleanup(c);
     return r == CURLE_OK;
 }
 

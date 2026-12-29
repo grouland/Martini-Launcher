@@ -7,22 +7,31 @@
 
 namespace martini {
 
+// O que o arquivo é, na ordem em que aparece na página do jogo. |ItemOutro|: tema, avatar ou algo que não se sabe o que é.
+enum TipoDoItem { ItemJogo, ItemDemo, ItemDlc, ItemAtualizacao, ItemOutro };
+
 struct ItemLoja {
-    ItemLoja() : tamanho(0), downloads(0), nota(0), pasta(false), soCfw(false), portado(false) {}
+    ItemLoja() : tamanho(0), downloads(0), nota(0), tipo(ItemJogo), pasta(false), soCfw(false), portado(false), caseiro(false) {}
     std::string nome, url, arquivo, versao, descricao, autor, categoria, icone, fundo;
     std::string titulo_id;  // NP0APOLLO: diz se já está instalado
     std::string versaoApp;  // APP_VER do pacote (01.00), a que se compara com a instalada; vazia = usar |versao|
-    std::string sha256;
+    std::string conteudo;   // o Content ID inteiro (UP4049-NPUB30133_00-BRAID00000000001): acha a ficha oficial
+    std::string sha256, sha1;  // a de 40 dígitos só vem na lista oficial de atualizações
     std::string sistema;    // "PS1", "PS2", "PSP" ou "PS3": diz para que pasta vai um disco; vazio = pela extensão
     std::string data;       // da versão, "2026-12-04"; vazia = desconhecida
     std::string etiquetas;  // as da loja, entre vírgulas: ",port,racing,"
     std::string genero;     // só no acervo
+    std::string capas;      // só no acervo: endereços de capa, inclusive os das outras regiões, um por linha
+    std::string busca;      // só no acervo: o texto em que a busca procura, já sem acento
+    std::string loja;       // nome da loja de onde veio
     std::uint64_t tamanho;  // 0 = desconhecido
     std::uint32_t downloads;  // 0 = desconhecido
     int nota;               // do Metacritic, 0 = sem nota; num portado, a do jogo original
+    int tipo;               // TipoDoItem
     bool pasta;             // leva a outro índice
     bool soCfw;             // a loja diz que não serve para o HEN
     bool portado;           // só no acervo: jogo de outro aparelho trazido para o PS3
+    bool caseiro;           // só no acervo: homebrew ou portado; false = jogo oficial de PS3
 };
 
 // Aceita os formatos:
@@ -41,7 +50,7 @@ bool CatalogoSemLicencas(const std::string &corpo, std::string &saida);
 
 // Arquivo de configuração das lojas: {"lojas": [{"nome", "endereco", "ativa", "jogos"}]}.
 struct LojaDeArquivo {
-    LojaDeArquivo() : ativa(true), jogos(false) {}
+    LojaDeArquivo() : ativa(true), jogos(true) {}
     std::string nome, endereco;  // endereço http(s), caminho /dev_..., ou o nome de um arquivo ao lado deste
     std::string guardada;        // só no do pacote: a cópia da lista, para abrir sem internet
     bool ativa;
@@ -55,16 +64,6 @@ std::string PastaDoItem(const ItemLoja &it);
 bool DiscoEmZip(const ItemLoja &it);
 // Instalador que pode trocar arquivos do próprio PS3: numa versão de firmware errada, o console pode não ligar mais.
 bool MexeNoSistema(const ItemLoja &it);
-
-// --- Acervo: os jogos de vários catálogos numa lista só, para as telas Jogos e Portados ---
-// Junta as repetições (mesmo código): nome e descrição da primeira lista que os tem, arquivo da versão mais nova.
-// |tabela| é a generos.tsv; quem não está nela é classificado pelas etiquetas e pela descrição.
-std::vector<ItemLoja> MontarAcervo(const std::vector<std::vector<ItemLoja> > &listas, const std::string &tabela);
-enum Ordem { MelhorNota, PiorNota, MaisBaixados, MenosBaixados, Novidades, Menores, Maiores, PorNome, OrdemTotal };
-// Quem não tem o dado que decide a ordem vai para o fim, e não para o começo. Notas iguais: o mais baixado primeiro.
-void Ordenar(std::vector<int> &quais, const std::vector<ItemLoja> &acervo, int ordem);
-// Todas as palavras precisam aparecer no nome, no autor, no gênero ou na descrição, em qualquer ordem.
-bool CasaBusca(const ItemLoja &it, const std::string &busca);
 
 // "UP0001-NP0APOLLO_00-0000000000000000" -> "NP0APOLLO"; "" se não parece um.
 std::string TituloDoConteudo(const std::string &conteudo);
