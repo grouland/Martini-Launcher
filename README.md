@@ -61,9 +61,9 @@
 
 ### 📥 Seu primeiro download
 
-1. Aperte <img src="docs/imagens/botoes/r2.svg" height="24" align="center" alt="R2"> até chegar em **Homebrews**.
-2. Aperte <img src="docs/imagens/botoes/select.svg" height="24" align="center" alt="SELECT"> e busque um programa, como o Apollo Save Tool.
-3. Abra com <img src="docs/imagens/botoes/x.svg" height="24" align="center" alt="X"> e escolha **Instalar**.
+1. Aperte <img src="docs/imagens/botoes/r2.svg" height="24" align="absmiddle" alt="R2"> até chegar em **Homebrews**.
+2. Aperte <img src="docs/imagens/botoes/select.svg" height="24" align="absmiddle" alt="SELECT"> e busque um programa, como o Apollo Save Tool.
+3. Abra com <img src="docs/imagens/botoes/x.svg" height="24" align="absmiddle" alt="X"> e escolha **Instalar**.
 4. Escolha **Instalar agora**. O Martini fecha, o PS3 instala e o Martini volta.
 
 <p align="center">
@@ -94,9 +94,9 @@ Quem abre é o [webMAN MOD](https://github.com/aldostools/webMAN-MOD). O Martini
 | ➕ Não tem | **Instalar o webMAN MOD** e depois **Instalar e reiniciar**. O instalador já vem no pacote |
 | 🔄 Tem a edição Lite | Aceite a troca pela completa: a Lite não abre o Martini |
 
-> ⚠️ Não aperte nada até o console reiniciar: com <img src="docs/imagens/botoes/x.svg" height="24" align="center" alt="X"> ou <img src="docs/imagens/botoes/circulo.svg" height="24" align="center" alt="Círculo">, entra a edição Lite. Depois, ative o HEN.
+> ⚠️ Não aperte nada até o console reiniciar: com <img src="docs/imagens/botoes/x.svg" height="24" align="absmiddle" alt="X"> ou <img src="docs/imagens/botoes/circulo.svg" height="24" align="absmiddle" alt="Círculo">, entra a edição Lite. Depois, ative o HEN.
 
-> 💡 Para ficar no menu do PS3, segure <img src="docs/imagens/botoes/r1.svg" height="24" align="center" alt="R1"> quando aparecer "Abrindo o Martini".
+> 💡 Para ficar no menu do PS3, segure <img src="docs/imagens/botoes/r1.svg" height="24" align="absmiddle" alt="R1"> quando aparecer "Abrindo o Martini".
 
 ## 🧭 Menus
 
@@ -120,7 +120,7 @@ Quem abre é o [webMAN MOD](https://github.com/aldostools/webMAN-MOD). O Martini
   <img src="docs/imagens/homebrews.png" alt="Homebrews: destaque do dia, gêneros e os mais baixados" width="49%">
 </p>
 
-**📁 Organizar:** aperte <img src="docs/imagens/botoes/triangulo.svg" height="24" align="center" alt="Triângulo"> em um jogo e escolha **Mover para outra aba** ou **Coleções**.
+**📁 Organizar:** aperte <img src="docs/imagens/botoes/triangulo.svg" height="24" align="absmiddle" alt="Triângulo"> em um jogo e escolha **Mover para outra aba** ou **Coleções**.
 
 **⭐ Notas do Metacritic:** 🟢 75 ou mais · 🟡 50 a 74 · 🔴 abaixo de 50 · **–** sem nota
 
@@ -128,28 +128,28 @@ Quem abre é o [webMAN MOD](https://github.com/aldostools/webMAN-MOD). O Martini
 
 | Botão | O que faz |
 |:---:|---|
-| <img src="docs/imagens/botoes/x.svg" height="24" align="center" alt="X"> <img src="docs/imagens/botoes/circulo.svg" height="24" align="center" alt="Círculo"> | Confirma / volta |
-| <img src="docs/imagens/botoes/l2.svg" height="24" align="center" alt="L2"> <img src="docs/imagens/botoes/r2.svg" height="24" align="center" alt="R2"> | Troca de tela |
-| <img src="docs/imagens/botoes/l1.svg" height="24" align="center" alt="L1"> <img src="docs/imagens/botoes/r1.svg" height="24" align="center" alt="R1"> | Troca a aba, o filtro ou o gênero |
-| <img src="docs/imagens/botoes/triangulo.svg" height="24" align="center" alt="Triângulo"> | Opções do jogo; filtros em Jogos e Homebrews |
-| <img src="docs/imagens/botoes/quadrado.svg" height="24" align="center" alt="Quadrado"> | Favorita; ordena em Jogos e Homebrews; limpa os terminados em Downloads |
-| <img src="docs/imagens/botoes/select.svg" height="24" align="center" alt="SELECT"> | Detalhes no Início; busca nas outras telas |
-| <img src="docs/imagens/botoes/start.svg" height="24" align="center" alt="START"> | Ajustes |
-| <img src="docs/imagens/botoes/cima.svg" height="24" align="center" alt="Para cima"> <img src="docs/imagens/botoes/baixo.svg" height="24" align="center" alt="Para baixo"> | Barra de ícones, no alto da tela / botões do jogo, no Início |
+| <img src="docs/imagens/botoes/x.svg" height="24" align="absmiddle" alt="X"> <img src="docs/imagens/botoes/circulo.svg" height="24" align="absmiddle" alt="Círculo"> | Confirma / volta |
+| <img src="docs/imagens/botoes/l2.svg" height="24" align="absmiddle" alt="L2"> <img src="docs/imagens/botoes/r2.svg" height="24" align="absmiddle" alt="R2"> | Troca de tela |
+| <img src="docs/imagens/botoes/l1.svg" height="24" align="absmiddle" alt="L1"> <img src="docs/imagens/botoes/r1.svg" height="24" align="absmiddle" alt="R1"> | Troca a aba, o filtro ou o gênero |
+| <img src="docs/imagens/botoes/triangulo.svg" height="24" align="absmiddle" alt="Triângulo"> | Opções do jogo; filtros em Jogos e Homebrews |
+| <img src="docs/imagens/botoes/quadrado.svg" height="24" align="absmiddle" alt="Quadrado"> | Favorita; ordena em Jogos e Homebrews; limpa os terminados em Downloads |
+| <img src="docs/imagens/botoes/select.svg" height="24" align="absmiddle" alt="SELECT"> | Detalhes no Início; busca nas outras telas |
+| <img src="docs/imagens/botoes/start.svg" height="24" align="absmiddle" alt="START"> | Ajustes |
+| <img src="docs/imagens/botoes/cima.svg" height="24" align="absmiddle" alt="Para cima"> <img src="docs/imagens/botoes/baixo.svg" height="24" align="absmiddle" alt="Para baixo"> | Barra de ícones, no alto da tela / botões do jogo, no Início |
 
-**⌨ No teclado:** <img src="docs/imagens/botoes/quadrado.svg" height="24" align="center" alt="Quadrado"> apaga, <img src="docs/imagens/botoes/triangulo.svg" height="24" align="center" alt="Triângulo"> dá espaço, <img src="docs/imagens/botoes/l2.svg" height="24" align="center" alt="L2"> é maiúscula e <img src="docs/imagens/botoes/r2.svg" height="24" align="center" alt="R2"> conclui. Segure <img src="docs/imagens/botoes/x.svg" height="24" align="center" alt="X"> em uma letra para ver os acentos.
+**⌨ No teclado:** <img src="docs/imagens/botoes/quadrado.svg" height="24" align="absmiddle" alt="Quadrado"> apaga, <img src="docs/imagens/botoes/triangulo.svg" height="24" align="absmiddle" alt="Triângulo"> dá espaço, <img src="docs/imagens/botoes/l2.svg" height="24" align="absmiddle" alt="L2"> é maiúscula e <img src="docs/imagens/botoes/r2.svg" height="24" align="absmiddle" alt="R2"> conclui. Segure <img src="docs/imagens/botoes/x.svg" height="24" align="absmiddle" alt="X"> em uma letra para ver os acentos.
 
 ## 🛒 Cadastrar uma loja
 
 Já vêm a **NoPayStation**, em Jogos, e o **Homebrew Catalog** e os **Homebrews essenciais**, em Homebrews. Para incluir a sua:
 
-**1.** Aperte <img src="docs/imagens/botoes/start.svg" height="24" align="center" alt="START">, vá até **Lojas** e escolha **Adicionar loja**.
+**1.** Aperte <img src="docs/imagens/botoes/start.svg" height="24" align="absmiddle" alt="START">, vá até **Lojas** e escolha **Adicionar loja**.
 
 <p align="center">
   <img src="docs/imagens/ajustes.png" alt="Ajustes, seção Lojas, com Adicionar loja selecionado" width="70%">
 </p>
 
-**2.** Escolha **Digitar o endereço**, escreva o endereço inteiro da lista e conclua com <img src="docs/imagens/botoes/r2.svg" height="24" align="center" alt="R2">.
+**2.** Escolha **Digitar o endereço**, escreva o endereço inteiro da lista e conclua com <img src="docs/imagens/botoes/r2.svg" height="24" align="absmiddle" alt="R2">.
 
 <p align="center">
   <img src="docs/imagens/loja-adicionar.png" alt="Digitar o endereço ou ler o lojas.json de um pendrive" width="49%">
@@ -165,7 +165,7 @@ Já vêm a **NoPayStation**, em Jogos, e o **Homebrew Catalog** e os **Homebrews
 | 💻 Lista no seu computador | `http://192.168.0.10:8080/lista.json` |
 | 💾 Lista no disco do PS3 | `/dev_hdd0/lista.json` |
 
-**Desativar, renomear ou remover:** abra a loja com <img src="docs/imagens/botoes/x.svg" height="24" align="center" alt="X"> em **Ajustes → Lojas**.
+**Desativar, renomear ou remover:** abra a loja com <img src="docs/imagens/botoes/x.svg" height="24" align="absmiddle" alt="X"> em **Ajustes → Lojas**.
 
 <p align="center">
   <img src="docs/imagens/loja-opcoes.png" alt="Opções da loja: Desativar, Mudar o nome, Mudar o endereço e Remover" width="70%">
