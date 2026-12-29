@@ -81,6 +81,78 @@ static void JsonECatalogo() {
     CONFERE(v.size() == 3 && v[0].pasta && v[2].tamanho == 10); IGUAL(v[0].url, "https://x.com/mais/"); IGUAL(v[1].nome, "Alfa"); IGUAL(v[2].url, "https://x.com/b.pkg"); IGUAL(v[2].titulo_id, "NP0APOLLO");
     CONFERE(LerCatalogo("UP0001-NP00PKGI3_00-0000000000000000,1,PKGi,\"baixa, instala\",,http://x.com/p.pkg,1234,\n", "http://x.com/pkgi.txt", v, e));
     CONFERE(v.size() == 1 && v[0].tamanho == 1234); IGUAL(v[0].descricao, "baixa, instala"); IGUAL(v[0].titulo_id, "NP00PKGI3");
+    CONFERE(LerCatalogo("UP0001-NP00PKGI3_00-0000000000000000\t1\tPKGi TSV\ttexto\t\thttps://x.com/p.pkg\t42\t\n", "https://x.com/pkgi.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].tamanho == 42); IGUAL(v[0].nome, "PKGi TSV"); IGUAL(v[0].categoria, "");
+    // NoPayStation: o cabeçalho decide as colunas; RAP nunca vira descrição, soma ou URL.
+    const std::string cabNps = "Title ID\tRegion\tName\tPKG direct link\tRAP\tContent ID\tLast Modification Date\tDownload .RAP file\tFile Size\tSHA256\r\n";
+    const std::string somaNps(64, 'A');
+    const std::string linhaNps = "AAAA00001\tUS\tAlfa\thttps://x.com/alfa.pkg\tignorar-rap\tUP0001-AAAA00001_00-0000000000000000\t2024-02-29\thttps://x.com/ignorar.rap\t123456789012\t" + somaNps + "\r\n";
+    CONFERE(LerCatalogo("\xEF\xBB\xBF" + cabNps + linhaNps +
+        "BBBB00001\tUS\tAusente\tMISSING\t\thttps://x.com/nao-e-coluna-pkgi.pkg\r\n"
+        "CCCC00001\tUS\tSem URL\t\r\ncurta\r\nhttps://x.com/linha-solta.pkg\r\n", "https://nopaystation.com/tsv/PS3_GAMES.tsv", v, e));
+    CONFERE(v.size() == 1); if(v.size() != 1) return;
+    IGUAL(v[0].nome, "Alfa"); IGUAL(v[0].url, "https://x.com/alfa.pkg"); IGUAL(v[0].titulo_id, "AAAA00001");
+    CONFERE(v[0].tamanho == 123456789012ull); IGUAL(v[0].sha256, std::string(64, 'a')); IGUAL(v[0].data, "2024-02-29");
+    IGUAL(v[0].categoria, "Jogos"); IGUAL(v[0].sistema, "PS3"); IGUAL(v[0].descricao, "");
+    CONFERE(LerCatalogo(cabNps + linhaNps, "/dev_hdd0/game/MARTINI00/USRDIR/interno/nps-jogos.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].categoria == "Jogos" && v[0].sistema == "PS3");
+    CONFERE(LerCatalogo(cabNps + linhaNps, "https://x.com/PS3_DLCS.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].categoria.empty() && v[0].sistema.empty());
+    // Tabs de campos vazios nas duas pontas não podem deslocar as colunas.
+    CONFERE(LerCatalogo(cabNps + "\tUS\tSem codigo\thttps://x.com/vazio.pkg\t\tUP0001-VVVV00001_00-0000000000000000\t\t\t\t\r\n", "https://x.com/PS3_GAMES.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].titulo_id == "VVVV00001" && v[0].nome == "Sem codigo" && !v[0].tamanho && v[0].sha256.empty());
+    // Aspas no meio de um campo cru são texto, como no catálogo oficial.
+    const std::string aspasNps = cabNps + "QQQQ00001\tUS\tTeste 10\" extra\thttps://x.com/q.pkg\tnao-gravar\t\t\turl-de-licenca\t42\t\n";
+    CONFERE(LerCatalogo(aspasNps, "https://x.com/PS3_DLCS.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].nome == "Teste 10\" extra" && v[0].url == "https://x.com/q.pkg" && v[0].tamanho == 42);
+    CONFERE(LerCatalogo("UP0001-NP00PKGI3_00-0000000000000000,1,\"Teste \"\"aspas\"\", nome\",\"texto, separado\",,https://x.com/p.pkg,42,\n", "https://x.com/pkgi.txt", v, e));
+    CONFERE(v.size() == 1 && v[0].nome == "Teste \"aspas\", nome" && v[0].descricao == "texto, separado");
+    std::string semLicencas;
+    CONFERE(CatalogoSemLicencas(aspasNps, semLicencas));
+    CONFERE(semLicencas.find("nao-gravar") == std::string::npos && semLicencas.find("url-de-licenca") == std::string::npos);
+    CONFERE(LerCatalogo(semLicencas, "https://x.com/PS3_DLCS.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].nome == "Teste 10\" extra" && v[0].tamanho == 42);
+    // Remover a primeira/última coluna preserva tabs vazios, aspas escapadas e CRLF.
+    const std::string tsvLicencas = "\xEF\xBB\xBF# cabecalho\r\n RaP \tTitle ID\tName\tPKG direct link\tSHA256\t Download .RaP File \r\n"
+        "nao-gravar\t\t\"Alfa\t\"\"aspas\"\"\"\thttps://x.com/alfa.pkg\t\turl-de-licenca\r\n";
+    const std::string tsvEsperado = "\xEF\xBB\xBF# cabecalho\r\nTitle ID\tName\tPKG direct link\tSHA256\r\n"
+        "\t\"Alfa\t\"\"aspas\"\"\"\thttps://x.com/alfa.pkg\t\r\n";
+    CONFERE(CatalogoSemLicencas(tsvLicencas, semLicencas)); IGUAL(semLicencas, tsvEsperado);
+    CONFERE(LerCatalogo(semLicencas, "https://x.com/PS3_GAMES.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].nome == "Alfa\t\"aspas\"" && v[0].titulo_id.empty() && v[0].sha256.empty());
+    std::string deNovo;
+    CONFERE(CatalogoSemLicencas(semLicencas, deNovo)); IGUAL(deNovo, semLicencas);
+    // Avisos antes do cabeçalho são aceitos pelo leitor e não podem deixar RAP no cache.
+    CONFERE(CatalogoSemLicencas("aviso\n" + tsvLicencas.substr(3), semLicencas));
+    IGUAL(semLicencas, "aviso\n" + tsvEsperado.substr(3));
+    CONFERE(semLicencas.find("nao-gravar") == std::string::npos && semLicencas.find("url-de-licenca") == std::string::npos);
+    // Sem esquema NPS, até um TSV inválido volta byte por byte; NPS ambíguo não é gravável.
+    const std::string outros[] = {"{\"files\":[\"a.pkg\"]}", "id,1,nome,texto,,https://x.com/a.pkg,12,\n", "sem\tRAP\n\"quebrado\tvalor\n", "https://x.com/a.pkg\r\n", ""};
+    for(const std::string &outro : outros) { CONFERE(CatalogoSemLicencas(outro, semLicencas)); IGUAL(semLicencas, outro); }
+    const std::string jsonComTsv = "{\n\"texto\":\"\n" + cabNps + linhaNps + "\"\n}";
+    CONFERE(CatalogoSemLicencas(jsonComTsv, semLicencas)); IGUAL(semLicencas, jsonComTsv);
+    CONFERE(!CatalogoSemLicencas(cabNps + "AAAA00001\tUS\t\"sem fechar\thttps://x.com/a.pkg\tnao-gravar\n", semLicencas) && semLicencas.empty());
+    CONFERE(!CatalogoSemLicencas(cabNps + linhaNps + "0\t1\t2\t3\t4\t5\t6\t7\t8\t9\tfora\n", semLicencas) && semLicencas.empty());
+    // Ordem diferente, colunas opcionais ausentes, tamanho negativo/com sufixo/overflow e data impossível.
+    const std::string outroCabNps = "Name\tFile Size\tPKG direct link\tSHA256\tTitle ID\tContent ID\tLast Modification Date\n";
+    CONFERE(LerCatalogo(outroCabNps +
+        "Beta\t-3\thttps://x.com/b.pkg\tnao-e-soma\t\tUP0001-BBBB00001_00-0000000000000000\t2023-02-29\n"
+        "Gama\t12MB\thttps://x.com/c.pkg\t\tCCCC00001\t\t2024-13-01\n"
+        "Delta\t18446744073709551616\thttps://x.com/d.pkg\t\tDDDD00001\t\t2024-01-00\n", "https://x.com/PS3_GAMES.tsv", v, e));
+    CONFERE(v.size() == 3); if(v.size() != 3) return;
+    for(const ItemLoja &it : v) CONFERE(it.tamanho == 0 && it.sha256.empty() && it.data.empty());
+    IGUAL(v[0].titulo_id, "BBBB00001");
+    CONFERE(LerCatalogo("Name\tTitle ID\tPKG direct link\nMinimo\tEEEE00001\thttps://x.com/e.pkg\ncurta\n", "https://x.com/lista.tsv", v, e));
+    CONFERE(v.size() == 1 && !v[0].tamanho && v[0].sha256.empty() && v[0].data.empty());
+    const std::string dataCabNps = "Name\tTitle ID\tPKG direct link\tLast Modification Date\n";
+    CONFERE(LerCatalogo(dataCabNps + "Data\tEEEE00001\thttps://x.com/e.pkg\t2018-02-17 01:59:45\n", "https://x.com/lista.tsv", v, e));
+    CONFERE(v.size() == 1 && v[0].data == "2018-02-17");
+    CONFERE(LerCatalogo(dataCabNps + "Data\tEEEE00001\thttps://x.com/e.pkg\t2018-02-17 lixo\n"
+        "Hora\tEEEE00001\thttps://x.com/e.pkg\t2018-02-17 24:00:00\n", "https://x.com/lista.tsv", v, e));
+    CONFERE(v.size() == 2 && v[0].data.empty() && v[1].data.empty());
+    std::string muitosNps = "Name\tTitle ID\tPKG direct link\n";
+    for(int n = 0; n < 20003; ++n) muitosNps += "Teste\tFFFF00001\thttps://x.com/f.pkg\n";
+    CONFERE(LerCatalogo(muitosNps, "https://x.com/PS3_GAMES.tsv", v, e) && v.size() == 20000);
     CONFERE(LerCatalogo("# lista\r\nhttp://x.com/a.pkg\r\nhttp://x.com/b.iso\r\n", "http://x.com/l.txt", v, e) && v.size() == 2);
     CONFERE(LerCatalogo("[{\"url\":\"http://x.com/a.pkg\",\"icon\":\"loja/a.png\",\"banner\":\"../../b.png\"}]", "/dev_hdd0/m/l.json", v, e));
     IGUAL(v[0].icone, "/dev_hdd0/m/loja/a.png"); IGUAL(v[0].fundo, "");

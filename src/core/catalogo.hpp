@@ -32,8 +32,12 @@ struct ItemLoja {
 //  - JSON com "DATA", um objeto em que a chave é o endereço (PS3 Homebrew Catalog);
 //  - JSON com "packages" e "zipped", com o arquivo de cada item em "package" (Crossflow);
 //  - texto separado por vírgula do PKGi (contentid,tipo,nome,descrição,rap,url,tamanho,sha256);
+//  - TSV do NoPayStation, pelas colunas do cabeçalho, sem ler RAP/licenças;
 //  - texto com um endereço por linha.
 bool LerCatalogo(const std::string &corpo, const std::string &base, std::vector<ItemLoja> &saida, std::string &erro);
+// Remove colunas RAP do TSV NoPayStation antes do cache; outros formatos voltam idênticos.
+// false: TSV NPS malformado; saída vazia e o chamador não deve gravar o cache.
+bool CatalogoSemLicencas(const std::string &corpo, std::string &saida);
 
 // Arquivo de configuração das lojas: {"lojas": [{"nome", "endereco", "ativa", "jogos"}]}.
 struct LojaDeArquivo {

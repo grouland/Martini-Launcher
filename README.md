@@ -34,6 +34,10 @@
 
 O pendrive só é preciso na primeira vez. Depois, o Martini se atualiza sozinho pela internet.
 
+Nas pré-releases com o download adicional `MartiniLauncher-interno.pkg`, esse pacote traz listas extras para testar as lojas e usa
+uma configuração separada, `config-interno.json`. Ele ocupa o mesmo lugar do Martini: instale um dos dois pacotes.
+O atualizador usa `MartiniLauncher.pkg`, o pacote padrão; o perfil interno é instalado manualmente.
+
 ## Martini como tela inicial
 
 Na primeira abertura com o HEN ativo, o Martini pergunta se deve ser a tela inicial. Com "Sim":
@@ -213,7 +217,9 @@ Uma loja é um arquivo JSON, em qualquer servidor ou no próprio console:
 ```
 
 Só `url` é obrigatório. Sem `icon` e `banner`, as imagens saem de dentro do pacote, se o servidor aceitar
-download em partes; com `title_id` de um jogo comercial, a capa e os dados vêm da GameTDB. Também servem listas CSV e TSV do PKGi e um texto com um endereço por linha.
+download em partes; com `title_id` de um jogo comercial, a capa e os dados vêm da GameTDB. Também servem listas CSV e TSV do PKGi, TSV do NoPayStation identificado pelo cabeçalho e um texto com um endereço por linha.
+As colunas RAP e de download de RAP não são importadas e são removidas antes de guardar o cache de uma lista NoPayStation.
+Títulos que exigem licença dependem da licença já disponível no console.
 Um `.pkg` é instalado, um `.iso` vai para `PS3ISO` e o resto vai para `/dev_hdd0/packages`. De um `.zip`, o Martini tira o `.pkg` e o instala; se houver vários, guarda todos para você escolher em Ajustes → Pacotes. Com `"system": "PS1"`, um `.bin`, `.iso` ou
 `.zip` com a imagem vai para `PSXISO`, e a folha `.cue` é criada se faltar.
 

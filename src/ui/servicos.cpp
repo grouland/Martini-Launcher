@@ -308,6 +308,7 @@ void TarefaFila() {
 }
 
 std::vector<LojaDeArquivo> g_fabrica;  // o lojas.json do pacote; só muda em CarregarConfig, antes das tarefas
+const char *g_arquivoConfig = "config.json";
 
 std::string EnderecoNoConsole(const std::string &e) { return EhHttp(e) || e[0] == '/' ? e : Local(e.c_str()); }
 const LojaDeArquivo *DoPacote(const std::string &endereco) {
@@ -371,9 +372,11 @@ void LerCatalogoGuardado(Pagina &p, const std::string &guardada, bool rede, cons
     porIcones(u);
     p.itens.swap(u);
     p.estado = ListaPronta;
+    std::string semLicencas;
+    if(!CatalogoSemLicencas(corpo, semLicencas)) { Registrar("catálogo: cache não gravado; TSV de licenças malformado"); return; }
     static Trava gravando;  // a Loja e o acervo podem baixar a mesma lista ao mesmo tempo
     Guarda g(gravando);
-    if(corpo != antes) GravarArquivo(ultima, corpo);
+    if(semLicencas != antes) GravarArquivo(ultima, semLicencas);
 }
 
 // Lida na primeira tarefa que precisar; depois disso não muda mais.
@@ -547,13 +550,27 @@ void CarregarConfig() {
     std::string s, e;
     Json j;
     Config c;
+    g_arquivoConfig = "config.json";
     if(LerGravado(Local("usos.json"), s)) LerUsos(s, g_usos);
     if(!LerArquivo(Local("lojas.json"), s)) s.clear();
     if(!LerLojas(s, g_fabrica, e)) { g_inclusao.pronta = true; g_inclusao.erro = e; Registrar("lojas.json: %s", e.c_str()); }  // alguém o mudou por FTP e errou
+#ifdef MARTINI_TESTE
+    if(LerArquivo(Local("teste-lojas-internas.txt"), s, 16) && Aparar(s) == "1") {
+        g_arquivoConfig = "config-interno.json";
+        std::vector<LojaDeArquivo> internas;
+        e.clear();
+        if(!LerArquivo(Local("lojas-internas.json"), s, 1024 * 1024)) e = "Não achei o arquivo lojas-internas.json, ou ele passou de 1 MiB.";
+        else if(LerLojas(s, internas, e)) {
+            for(const LojaDeArquivo &l : internas) if(std::none_of(g_fabrica.begin(), g_fabrica.end(), [&l](const LojaDeArquivo &f) { return f.endereco == l.endereco; })) g_fabrica.push_back(l);
+            Registrar("lojas internas: %d lojas; configuração em %s", int(internas.size()), g_arquivoConfig);
+        }
+        if(!e.empty()) { g_inclusao.pronta = true; g_inclusao.erro = e; Registrar("lojas-internas.json: %s", e.c_str()); }
+    }
+#endif
     // As sessões que o módulo residente anotou desde a última vez.
     const std::string sessoes = RecolherSessoes();
     if(!sessoes.empty() && (!SomarSessoes(sessoes, g_usos) || SalvarUsos())) EsquecerSessoes();
-    if(LerGravado(Local("config.json"), s) && Json::Ler(s, j, e)) {
+    if(LerGravado(Local(g_arquivoConfig), s) && Json::Ler(s, j, e)) {
         c.discoDireto = j["disco_direto"].Log(true);
         c.apagarPkg = j["apagar_pkg"].Log(true);
         c.atualizarSozinho = j["atualizar_sozinho"].Log();
@@ -626,7 +643,7 @@ void SalvarConfig() {
         l.Juntar(o);
     }
     j.Por("lojas", l);
-    GravarArquivo(Local("config.json"), j.Escrever());
+    GravarArquivo(Local(g_arquivoConfig), j.Escrever());
 }
 bool SalvarUsos() { return GravarArquivo(Local("usos.json"), EscreverUsos(g_usos)); }
 
